@@ -5,194 +5,211 @@ description: Deploying Pigsty on an Ubuntu VM
 
 Pigsty is a PostgreSQL infrastructure stack that provides HA, monitoring, backup, and automation out of the box. It can be deployed easily on a single Ubuntu VM, making it ideal for homelab setups.  
 
+# perpare accounts
+```
+DC01 - Active Directory
+ad.greenhuang.com
+│
+├── Users
+│   ├── green                  (Normal user)
+│   └── adm-green              (Administrator)
+│
+└── Groups/Databases
+    ├── SG-DB-Admins
+    ├── SG-DB-ReadWrite
+    └── SG-DB-ReadOnly
+                │
+                │ LDAP / Kerberos authentication
+                ▼
+PGSQL01 - PostgreSQL
+│
+├── Human access (AD authenticated)
+│   ├── adm-green → DB administration
+│   └── green     → Read-only access
+│
+└── Application access (PostgreSQL native)
+    │
+    ├── Database: n8n
+    │   └── Role: app_n8n
+    │       └── Access to n8n database only
+    │
+    ├── Database: bitwarden
+    │   └── Role: app_bitwarden
+    │       └── Access to bitwarden database only
+    │
+    └── Database: future_app
+        └── Role: app_future
+            └── Access to future_app database only
+```
+
+
 # deploy and config vm 
 ## proxmox vm config
-using this template with cloudinit to create ubuntu 24.04 vm.  
-[Everything I've seen on optimizing Postgres on ZFS](https://vadosware.io/post/everything-ive-seen-on-optimizing-postgres-on-zfs-on-linux/) 
+```bash
+# in case you dont have cloudimg iso
+cd /var/lib/vz/template/iso/
+
+wget https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-amd64.img
+```
+### Create a new VM 
+```bash
+qm create 500 \
+  --name db-pg-01 \
+  --ostype l26 \
+  --machine q35 \
+  --cpu x86-64-v3 \
+  --sockets 1 \
+  --cores 4 \
+  --memory 8192 \
+  --balloon 0 \
+  --onboot 1 \
+  --scsihw virtio-scsi-single \
+  --net0 virtio,bridge=vmbr1 \
+  --agent enabled=1 \
+  --serial0 socket \
+  --vga serial0 \
+  --ipconfig0 ip=192.168.1.50/24,gw=192.168.1.1 \
+  --nameserver "192.168.1.20" \
+  --searchdomain ad.greenhuang.com
+```
+
+Import the Ubuntu cloud image as the OS disk and attach to scsi0  
+
+```bash 
+
+qm set 500 \
+  --scsi0 local-zfs:0,import-from=/var/lib/vz/template/iso/ubuntu-26.04-server-cloudimg-amd64.img,discard=on,iothread=1,ssd=1
+
+# Resize the OS disk to 32 GB
+qm disk resize 500 scsi0 32G
+```
+
+```bash
+VM 500 - db-pg-01
+├── scsi0: 32 GB  (Ubuntu OS)
+├── scsi1: 100 GB (PostgreSQL data)
+└── ide2: Cloud-Init drive
+
+qm set 500 \
+  --scsi1 local-zfs:100,discard=on,iothread=1,ssd=1 \
+  --boot order=scsi0
+```
+
+
+
+
+inside `/var/lib/vz/snippets`  
+
 ```yaml
-agent: 1
-balloon: 0
-boot: order=scsi0
-bootdisk: scsi0
-cipassword: 
-ciuser: greenhuang
-cores: 6
-cpu: host
-ide0: local-zfs:vm-110-cloudinit,media=cdrom,size=4M
-ipconfig0: ip=192.168.0.100/24,gw=192.168.0.1,ip6=dhcp
-ipconfig1: ip=dhcp,ip6=dhcp
-memory: 15000
-meta: creation-qemu=10.1.2,ctime=1771158916
-name: pgsql-server
-nameserver: 1.1.1.1
-net0: virtio=BC:24:11:B0:79:32,bridge=vmbr0,firewall=1
-net1: virtio=BC:24:11:A2:45:D9,bridge=vmbr1,firewall=1
-numa: 1
-ostype: l26
-scsi0: local-zfs:vm-110-disk-0,discard=on,iothread=1,size=85504M,ssd=1
-scsihw: virtio-scsi-single
-serial0: socket
-smbios1: uuid=fa8745a6-91c8-4b56-ada7-117e0c8c5069
-sockets: 1
-sshkeys: 
-vmgenid: 3433e848-070b-4097-ba79-ad5439f1f40b
 
+#cloud-config
+
+hostname: db-pg-01
+fqdn: db-pg-01.infra.greenhuang.com
+prefer_fqdn_over_hostname: false
+manage_etc_hosts: true
+
+users:
+  - name: greenhuang
+    groups:
+      - sudo
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-rsa AAAAB3N
+
+
+
+ssh_pwauth: false
+disable_root: true
+package_update: true
+package_upgrade: true
+
+packages:
+  - qemu-guest-agent
+  - curl
+  - wget
+  - vim
+  - git
+  - htop
+  - ca-certificates
+
+  # Network troubleshooting
+  - dnsutils
+  - iputils-ping
+  - netcat-openbsd
+  - traceroute
+  - tcpdump
+  - openssl
+
+  # LDAP client tools
+  - ldap-utils
+
+  # Database infrastructure
+  - python3
+  - python3-pip
+  - python3-venv
+  - rsync
+  - acl
+  - xfsprogs
+  - sysstat
+  - lsof
+
+timezone: Australia/Melbourne
+
+runcmd:
+  # Enable Proxmox QEMU Guest Agent
+  - systemctl enable --now qemu-guest-agent
+
+  # Remove all installed Snap packages
+  - |
+    if command -v snap >/dev/null 2>&1; then
+      snap list | awk 'NR>1 {print $1}' | xargs -r -n1 snap remove --purge || true
+    fi
+
+  # Remove snapd itself
+  - apt-get purge -y snapd
+
+  # Remove leftover Snap directories
+  - rm -rf /snap
+  - rm -rf /var/snap
+  - rm -rf /var/lib/snapd
+  - rm -rf /home/greenhuang/snap
+
+  # Prevent snapd being installed again accidentally
+  - |
+    cat >/etc/apt/preferences.d/nosnap.pref <<'EOF'
+    Package: snapd
+    Pin: release a=*
+    Pin-Priority: -10
+    EOF
+
+  # Create database mount point
+  - mkdir -p /data
+
+  # Cleanup
+  - apt-get autoremove -y
+  - apt-get clean
+
+final_message: "DB-PG-01 provisioning completed after $UPTIME seconds."
 ```
 
-which will create seperate disk for DB  
+attach `cloud-init` drive  
+```bash
+qm set 500 --cicustom "user=local:snippets/db-pg-01.yaml"
+
+qm set 500 --ide2 local-zfs:cloudinit
+
+# Generate cloud-init configuration
+qm cloudinit update 500
+
+# Display final configuration
+qm config 500
+
+qm start 500
+# access vm through serial console
+qm terminal 500
 ```
-/dev/sda
- ├── /var/lib/postgresql/data (disk0)
- └── /var/lib/postgresql/wal (disk1)
-```
-[PostgreSQL WAL: Boost Performance with a Dedicated Disk](https://stormatics.tech/blogs/understanding-postgresql-wal-and-optimizing-it-with-a-dedicated-disk?utm_source=chatgpt.com)  
-## login vm and mount the disk
-```shell
-greenhuang@pgsql-server:~$ lsblk
-NAME    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
-sda       8:0    0 83.5G  0 disk 
-├─sda1    8:1    0 82.5G  0 part /
-├─sda14   8:14   0    4M  0 part 
-├─sda15   8:15   0  106M  0 part /boot/efi
-└─sda16 259:0    0  913M  0 part /boot
-sdb       8:16   0   50G  0 disk 
-sr0      11:0    1    4M  0 rom  
-greenhuang@pgsql-server:~$ lsblk -f
-NAME    FSTYPE FSVER   LABEL           UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
-sda                                                                                        
-├─sda1  ext4   1.0     cloudimg-rootfs 9e367d2b-90cc-4fb8-a760-383572199c1a   77.2G     3% /
-├─sda14                                                                                    
-├─sda15 vfat   FAT32   UEFI            9D7E-EADD                              98.2M     6% /boot/efi
-└─sda16 ext4   1.0     BOOT            0e754cb4-dba4-4a1f-898c-415e7e1b70a6  702.3M    13% /boot
-sdb                                                                                        
-sr0     iso966 Joliet  cidata          2026-04-05-20-10-42-00    
-```
-we can find that disk have been detected but `WAL` disk havent mounted yet. 
-### create partition
-we can use `sudo fdisk /dev/sdb` to create partition 
-
-```shell
-greenhuang@pgsql-server:~$ sudo fdisk /dev/sdb
-
-Welcome to fdisk (util-linux 2.39.3).
-Changes will remain in memory only, until you decide to write them.
-Be careful before using the write command.
-
-Device does not contain a recognized partition table.
-Created a new DOS (MBR) disklabel with disk identifier 0x7a9fc2c8.
-
-Command (m for help): n
-Partition type
-   p   primary (0 primary, 0 extended, 4 free)
-   e   extended (container for logical partitions)
-Select (default p): 
-
-Using default response p.
-Partition number (1-4, default 1): 
-First sector (2048-104857599, default 2048): 
-Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-104857599, default 104857599): 
-
-Created a new partition 1 of type 'Linux' and of size 50 GiB.
-
-Command (m for help): w
-The partition table has been altered.
-Calling ioctl() to re-read partition table.
-Syncing disks.
-
-greenhuang@pgsql-server:~$ lsblk -f
-NAME   FSTYPE  FSVER   LABEL           UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
-sda                                                                                        
-├─sda1 ext4    1.0     cloudimg-rootfs 9e367d2b-90cc-4fb8-a760-383572199c1a   77.2G     3% /
-├─sda14
-│                                                                                          
-├─sda15
-│      vfat    FAT32   UEFI            9D7E-EADD                              98.2M     6% /boot/efi
-└─sda16
-       ext4    1.0     BOOT            0e754cb4-dba4-4a1f-898c-415e7e1b70a6  702.3M    13% /boot
-sdb                                                                                        
-└─sdb1                                                           
-```
-
-### format disk
-use `sudo mkfs.ext4 /dev/sdb1`   
-
-```shell
-greenhuang@pgsql-server:~$ sudo mkfs.ext4 /dev/sdb1
-mke2fs 1.47.0 (5-Feb-2023)
-Discarding device blocks: done                            
-Creating filesystem with 13106944 4k blocks and 3276800 inodes
-Filesystem UUID: f8d5c0c0-ef0d-4979-82c4-06fbc4eae42c
-Superblock backups stored on blocks: 
-        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
-        4096000, 7962624, 11239424
-
-Allocating group tables: done                            
-Writing inode tables: done                            
-Creating journal (65536 blocks): done
-Writing superblocks and filesystem accounting information: done   
-
-greenhuang@pgsql-server:~$ lsblk -f
-NAME   FSTYPE  FSVER   LABEL           UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
-sda                                                                                        
-├─sda1 ext4    1.0     cloudimg-rootfs 9e367d2b-90cc-4fb8-a760-383572199c1a   77.2G     3% /
-├─sda14
-│                                                                                          
-├─sda15
-│      vfat    FAT32   UEFI            9D7E-EADD                              98.2M     6% /boot/efi
-└─sda16
-       ext4    1.0     BOOT            0e754cb4-dba4-4a1f-898c-415e7e1b70a6  702.3M    13% /boot
-sdb                                                                                        
-└─sdb1 ext4    1.0                     f8d5c0c0-ef0d-4979-82c4-06fbc4eae42c                
-sr0    iso9660 Joliet  cidata          2026-04-05-20-10-42-00           
-```
-
-### create mount point and mount it
-`sudo mkdir -p /pgwal` or other path if you want  
-and mount it `sudo mount /dev/sdb1 /pgwal` 
-
-```shell
-greenhuang@pgsql-server:~$ sudo mkdir -p /pgwal
-greenhuang@pgsql-server:~$ sudo mount /dev/sdb1 /pgwal
-
-greenhuang@pgsql-server:~$ df -h
-Filesystem      Size  Used Avail Use% Mounted on
-tmpfs           1.5G  1.1M  1.5G   1% /run
-/dev/sda1        80G  2.7G   78G   4% /
-tmpfs           7.2G     0  7.2G   0% /dev/shm
-tmpfs           5.0M     0  5.0M   0% /run/lock
-/dev/sda16      881M  117M  703M  15% /boot
-/dev/sda15      105M  6.2M   99M   6% /boot/efi
-tmpfs           1.5G   12K  1.5G   1% /run/user/1000
-/dev/sdb1        49G   24K   47G   1% /pgwal
-```
-
-### make it persistent
-```shell
-sudo blkid
-
-greenhuang@pgsql-server:~$ sudo blkid
-/dev/sdb1: UUID="f8d5c0c0-ef0d-4979-82c4-06fbc4eae42c" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="7a9fc2c8-01"
-```
-Copy UUID, then: `sudo nano /etc/fstab`  
-add `UUID=xxxx  /pgwal  ext4  defaults  0 2`  
-
-# Install Pigsty 
-```shell
-curl -fsSL https://repo.pigsty.io/get | bash;
-
-# Enter Pigsty directory
-cd ~/pigsty    
-```
-
-## Generate Configuration
-```shell
-# Generate config file (optional, skip if you know how to configure)
-./configure -g 
-```
-Generates a default config file (`pigsty.yml`)  
-Automatically sets passwords and basic settings  
-You can edit this file later to customize PostgreSQL version, extensions, or cluster layout.
-
 ## Deploy Pigsty
 ```shell
 # Execute deployment playbook based on generated config
