@@ -139,7 +139,7 @@ sudo realm join \
   ad.greenhuang.com
 ```
 Replace Administrator with your actual AD administrative account. You only need this privileged account during enrollment. Afterward, Ubuntu uses its own computer account and Kerberos keytab to maintain the domain trust.   
-![](/img/linux-join-domain-1796041681760.png)
+![linux join domain 1796041681760](https://s3.greenhuang.com/docs/linux-join-domain-1796041681760.png)
 
 ```bash
 greenhuang@db-pg-01:~$ realm list
