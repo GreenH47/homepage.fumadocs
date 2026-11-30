@@ -84,12 +84,15 @@ qm set 500 \
 qm disk resize 500 scsi0 32G
 ```
 
+the vm disk layout
 ```bash
 VM 500 - db-pg-01
 ├── scsi0: 32 GB  (Ubuntu OS)
 ├── scsi1: 100 GB (PostgreSQL data)
 └── ide2: Cloud-Init drive
+```
 
+```bash
 qm set 500 \
   --scsi1 local-zfs:100,discard=on,iothread=1,ssd=1 \
   --boot order=scsi0
@@ -210,6 +213,16 @@ qm start 500
 # access vm through serial console
 qm terminal 500
 ```
+
+## issues
+```bash
+[  OK  ] Finished snapd.seeded.service - Wait until snapd is fully seeded.
+[  *** ] Job systemd-networkd-wait-online.service/start running (59s / no limit)
+```
+There is a documented case where cloud-init 26.1 failed to rename an active VirtIO network interface, resulting in a 2-minute and 11-second boot delay.  
+[Ubuntu 26.04 (resolute) Failed to start systemd-networkd-wait-online.service \| Proxmox Support Forum](https://forum.proxmox.com/threads/ubuntu-26-04-resolute-failed-to-start-systemd-networkd-wait-online-service.183003/?utm_source=chatgpt.com)  
+
+
 ## Deploy Pigsty
 ```shell
 # Execute deployment playbook based on generated config
