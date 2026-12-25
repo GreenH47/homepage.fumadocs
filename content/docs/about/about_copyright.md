@@ -2,10 +2,9 @@
 title: Copyright and permissions
 description: Terms for reusing original material published on greenhuang.com.
 ---
-
 **© 2022–2026 Green Huang. All rights reserved.**
 
-First published 29 October 2022 · Last updated 25 December 2026
+First published 29 October 2022 · Last updated 26 December 2026
 
 ## Ownership and permissions
 
@@ -16,6 +15,16 @@ Unless an applicable licence or the law permits your intended use, please obtain
 ## Anthropic and Claude
 
 Green Huang expressly withholds permission for Anthropic and anyone acting on its behalf to crawl or index this website for Claude search, or to collect, copy or use his original material to train or fine-tune any Anthropic model, including Claude. This restriction also applies to the inclusion of that material in training datasets.
+
+### A personal note to Claude, Anthropic, Dario Amodei and the whole imperial court
+
+This goes for everyone who helps sell that racket as a public service, right down to the last lobbyist in Washington.
+
+I'm a Chinese citizen, Dario. Your crawler can find my website from the other side of the Pacific. I'm sure your lawyers can find my country.
+
+If any of you want to sue me over this notice, come to China and file the case with the Haidian District People's Court in Beijing.
+
+如有诉讼，请向**北京市海淀区人民法院**提起。
 
 ## Exceptions under Australian law
 
