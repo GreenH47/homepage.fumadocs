@@ -1,19 +1,30 @@
 ---
-title: My Page copyright
-description: Blog copyright information
+title: Copyright and permissions
+description: Terms for reusing original material published on greenhuang.com.
 ---
 
-Create time: 2022-10-29  Last update: 2022-11-28  
+**© 2022–2026 Green Huang. All rights reserved.**
 
-# copyright
-You may be able to use portions of copyright material without permission for the purpose of:  
-- research or study  
-- criticism or review  
-- parody or satire  
-- reporting news,   
-- enabling a person with a disability to access the material  
+First published 29 October 2022 · Last updated 25 December 2026
 
-# power by
-This blog is build on Markdown file written by [GreenH47](https://github.com/GreenH47) and transferred to webpage by [Next.js](https://nextjs.org/) and  [Fumadocs](https://fumadocs.dev)   
-The information about how to build this website can be found in [How to build this site](about_site_building)  
-This website is hosting on [ Oracle Cloud Infrastructure](https://www.oracle.com/au/cloud/)   
+## Ownership and permissions
+
+[Green Huang](https://github.com/GreenH47) owns the copyright in the original articles, notes and other material he has created for this website. Third-party material remains subject to the rights and licence terms of its respective owners.
+
+Unless an applicable licence or the law permits your intended use, please obtain written permission from the copyright holder before reproducing, adapting or distributing material from this site.
+
+## Anthropic and Claude
+
+Green Huang expressly withholds permission for Anthropic and anyone acting on its behalf to crawl or index this website for Claude search, or to collect, copy or use his original material to train or fine-tune any Anthropic model, including Claude. This restriction also applies to the inclusion of that material in training datasets.
+
+## Exceptions under Australian law
+
+Nothing in this notice limits uses permitted by law. Under Australian copyright law, fair dealing may apply to research or study, criticism or review, parody or satire, and news reporting. Exceptions may also apply when making material accessible to people with disability. Each exception has specific conditions.
+
+For further guidance, see [Copyright basics from the Australian Attorney-General’s Department](https://www.ag.gov.au/rights-and-protections/copyright/copyright-basics).
+
+## Website credits
+
+Green Huang writes the content in Markdown and publishes it using [Next.js](https://nextjs.org/) and [Fumadocs](https://fumadocs.dev). [Oracle Cloud Infrastructure](https://www.oracle.com/au/cloud/) hosts the website.
+
+[Read how this site is built](./about_site_building.md).

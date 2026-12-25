@@ -1,20 +1,143 @@
 ---
-title: My Page copyright
-description: Blog copyright information
+title: Table of contents
+description: Homelab guides, Microsoft 365, certification prep, programming exercises and university notes.
 ---
 
-Create time: 2022-10-29  Last update: 2022-11-28  
+## About this site
 
-# copyright
-You may be able to use portions of copyright material without permission for the purpose of:  
-- research or study  
-- criticism or review  
-- parody or satire  
-- reporting news,   
-- enabling a person with a disability to access the material  
+- [Copyright and permissions](./about/about_copyright.md)
+- [How this site is built](./about/about_site_building.md)
 
-# power by
-This blog is build on Markdown file written by [GreenH47](https://github.com/GreenH47) and transferred to webpage by [Next.js](https://nextjs.org/) and  [Fumadocs](https://fumadocs.dev)   
-The information about how to build this website can be found in [how to build this website](about/about_site_building.md)
-This website is hosting on [ Oracle Cloud Infrastructure](https://www.oracle.com/au/cloud/)   
+## Homelab
 
+### Linux
+
+- [Set up GLPI with Docker Compose and Active Directory](./homelab/linux/install-and-setup-GLPI.md)
+- [Join a Linux VM to Active Directory](./homelab/linux/linux-join-domain.md)
+- [How to Set Up SSH on Linux (and Troubleshoot Common Errors)](./homelab/linux/setup-ssh.md)
+- [Set up an Ubuntu VM in Proxmox](./homelab/linux/setup-ubuntu.md)
+- [Fixing Oracle Cloud Agent sudo Errors on Ubuntu 26.04 LTS ARM64](./homelab/linux/sudo-rs-issue.md)
+- [Update an Ubuntu VM](./homelab/linux/update-ubuntu.md)
+
+### PostgreSQL
+
+- [Deploying Pigsty on an Ubuntu VM](./homelab/postgresql/pigsty-dbaas.md)
+
+### Proxmox
+
+- [Install Dell iDRAC Service Module (iSM) on Proxmox VE 9 / Debian 13 (Trixie)](./homelab/proxmox/Install-Dell-iDRAC-Service-Module-on-ProxmoxVE9.md)
+- [Using OPNsense as virtual router and switch in Proxmox](./homelab/proxmox/OPNsense.md)
+- [Using cloud-init to automate provisioning VM in Proxmox](./homelab/proxmox/cloud-init.md)
+- [Proxmox backup server setup](./homelab/proxmox/proxmox-backup-server-setup.md)
+- [Connect Proxmox VE to Proxmox Datacenter Manager with a Read-Only API Token](./homelab/proxmox/pve-pdm.md)
+- [Configure Trusted HTTPS and Port 443 for Proxmox VE Using Native ACME](./homelab/proxmox/pve-ssl.md)
+- [Upgrading Mellanox ConnectX-4 Lx Firmware on Proxmox VE 9.2](./homelab/proxmox/pve-update-mellonax-firmware.md)
+- [How I Checked SSD Health, Updated Samsung Firmware and Rebuilt a ZFS Mirror on Proxmox VE](./homelab/proxmox/replace-ssd-rebuild-zpool.md)
+- [Set up Proxmox with Wi-Fi](./homelab/proxmox/setup-proxmox-wifi.md)
+- [Set up a VLAN in Proxmox using a second NIC](./homelab/proxmox/setup-vlan-using-second-NIC.md)
+- [Upgrade my Proxmox server from 8.4.0 to 9.0](./homelab/proxmox/upgrade-proxmox8to9.md)
+- [Set up Proxmox with ZFS](./homelab/proxmox/zfs.md)
+
+### Self-hosted applications
+
+- [Self-hosted Bitwarden-Lite](./homelab/self-hosted/Bitwarden-Lite.md)
+- [Publish a self-hosted application to the Internet using Cloudflare Access](./homelab/self-hosted/Cloudflare-Access.md)
+- [Self-Hosting WireGuard with WGDashboard Using Docker](./homelab/self-hosted/WGDashboard.md)
+- [Publish a self-hosted application to the Internet using Cloudflare Mesh](./homelab/self-hosted/cloudflare-mesh.md)
+- [Using Microsoft Entra ID as authentication for Cloudflare Zero Trust (Cloudflare Access)](./homelab/self-hosted/entraid-cloudflare-access.md)
+- [Self-hosted n8n](./homelab/self-hosted/n8n.md)
+
+### Windows Server and Active Directory
+
+- [AdminDroid Installation and Troubleshooting Guide](./homelab/windows-server/AdminDroid.md)
+- [Repair Exchange Server after a forest change](./homelab/windows-server/Fix-exchange-server.md)
+- [Install SPICE on Windows VM to replace Proxmox default VNC](./homelab/windows-server/SPICE.md)
+- [Convert a Physical Windows 7 Computer to a Hyper-V Virtual Machine](./homelab/windows-server/convert-win7-to-hyperv.md)
+- [Exchange Server installation and configuration](./homelab/windows-server/exchange-server.md)
+- [Add a second domain controller to an existing forest](./homelab/windows-server/join-second-dc.md)
+- [Rebuild an Active Directory forest](./homelab/windows-server/rebuild-ad-forest.md)
+- [Set up a file server for Active Directory](./homelab/windows-server/setup-fileserver.md)
+- [Raise Active Directory domain and forest functional levels](./homelab/windows-server/update-domain-forest.md)
+- [Exchange Server update](./homelab/windows-server/update-exchange-server.md)
+- [Windows lab and Active Directory configuration](./homelab/windows-server/windows_lab.md)
+
+## Microsoft 365
+
+- [Microsoft 365 Tenant Security](./M365/m365-tenant-security.md)
+- [Microsoft 365 Tenant Setup and Getting Started](./M365/setup-m365-tenant.md)
+
+## Certifications
+
+- [CompTIA A+ Core 1 (220-1201)](./certification/CompTIA/A-plus/220-1201-Core1.md)
+- [CKA study notes](./certification/K8s/CKA_learning_note.md)
+- <props.components.a href="./certification/Microsoft/sc-300/sc-300 Identity and Access Administrator Associate.md">SC-300 Identity and Access Administrator Associate exam note</props.components.a>
+- [AWS Certified Solutions Architect Associate (SAA) Exam preparation](./certification/aws/saa_c03.md)
+- [Cisco CCNA 200-301](./certification/cisco/CCNA/CCNA.md)
+
+## Computer science
+
+### Git and Redis
+
+- [Git learning notes](./computer-science-note/Git.md)
+- [Git learning notes (duplicate)](./computer-science-note/Git/Git.md)
+
+### LeetCode
+
+- [4Sum](./computer-science-note/LeetCode/4sum.md)
+- [Add Two Numbers](./computer-science-note/LeetCode/add-two-numbers.md)
+- [Best Time to Buy and Sell Stock with Transaction Fee](./computer-science-note/LeetCode/best-time-to-buy-and-sell-stock-with-transaction-fee.md)
+- [Combinations](./computer-science-note/LeetCode/combinations.md)
+- [Confirmation Rate](./computer-science-note/LeetCode/confirmation-rate.md)
+- [Container With Most Water](./computer-science-note/LeetCode/container-with-most-water.md)
+- [Count Good Nodes in Binary Tree](./computer-science-note/LeetCode/count-good-nodes-in-binary-tree.md)
+- [Counting Bits](./computer-science-note/LeetCode/counting-bits.md)
+- [Determine If Two Strings Are Close](./computer-science-note/LeetCode/determine-if-two-strings-are-close.md)
+- [Factorial Trailing Zeroes](./computer-science-note/LeetCode/factorial-trailing-zeroes.md)
+- [Greatest Common Divisor of Strings](./computer-science-note/LeetCode/greatest-common-divisor-of-strings.md)
+- [Is Subsequence](./computer-science-note/LeetCode/is-subsequence.md)
+- [Jump Game VII](./computer-science-note/LeetCode/jump-game-vii.md)
+- [Kids With the Greatest Number of Candies](./computer-science-note/LeetCode/kids-with-the-greatest-number-of-candies.md)
+- [Koko Eating Bananas](./computer-science-note/LeetCode/koko-eating-bananas.md)
+- [Kth Largest Element in an Array](./computer-science-note/LeetCode/kth-largest-element-in-an-array.md)
+- [Maximum Average Subarray I](./computer-science-note/LeetCode/maximum-average-subarray-i.md)
+- [Merge Strings Alternately](./computer-science-note/LeetCode/merge-strings-alternately.md)
+- [Palindrome Number](./computer-science-note/LeetCode/palindrome-number.md)
+- [Path Sum II](./computer-science-note/LeetCode/path-sum-ii.md)
+- [Removing Stars from a String](./computer-science-note/LeetCode/removing-stars-from-a-string.md)
+- [Reverse Linked List](./computer-science-note/LeetCode/reverse-linked-list.md)
+- [Reverse Vowels of a String](./computer-science-note/LeetCode/reverse-vowels-of-a-string.md)
+- [Reverse Words in a String](./computer-science-note/LeetCode/reverse-words-in-a-string.md)
+- [Search Suggestions System](./computer-science-note/LeetCode/search-suggestions-system.md)
+- [Single Number](./computer-science-note/LeetCode/single-number.md)
+- [String Compression](./computer-science-note/LeetCode/string-compression.md)
+- [Two Sum](./computer-science-note/LeetCode/two-sum.md)
+- [Zigzag Conversion](./computer-science-note/LeetCode/zigzag-conversion.md)
+
+### Git and Redis
+
+- [Getting started with Redis](./computer-science-note/redis/redis_initial.md)
+
+## University courses
+
+- [Intro FIT5147 - Data exploration and visualisation](./Uni-course-notes/Rintro.md)
+- [CS61A](./Uni-course-notes/cs61a.md)
+- [FIT5032](./Uni-course-notes/fit5032.md)
+- [FIT5046 - Mobile and distributed computing systems](./Uni-course-notes/fit5046.md)
+- [FIT5046 assignment](./Uni-course-notes/fit5046_assignment.md)
+- [FIT5120 Industry experience studio project - S2 2023](./Uni-course-notes/fit5120.md)
+- [FIT5122 - Professional practice](./Uni-course-notes/fit5122.md)
+- [FIT5125 - IT research methods](./Uni-course-notes/fit5125.md)
+- [FIT5136 - Software engineering handbook](./Uni-course-notes/fit5136.md)
+- [FIT5137 Advanced Database Technology](./Uni-course-notes/fit5137.md)
+- [FIT5147 - Data exploration and visualisation](./Uni-course-notes/fit5147.md)
+- [FIT5171 System validation and verification, quality and standards](./Uni-course-notes/fit5171.md)
+- [FIT5171 assignment](./Uni-course-notes/fit5171_note.md)
+- [FIT5225 Cloud computing and security](./Uni-course-notes/fit5225.md)
+- [FIT5225 assignment](./Uni-course-notes/fit5225_note.md)
+- [FIT9132 - Introduction to databases](./Uni-course-notes/fit9132.md)
+
+## Interviews
+
+- [Junior System Administrator role interview questions](./interview/ARB-junior-System-Administrator.md)
+- [IT support interview questions](./interview/It-support-interview.md)
+- [Swazzy IT support interview questions](./interview/swazzy-it-support.md)

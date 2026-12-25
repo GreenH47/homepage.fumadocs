@@ -2,7 +2,7 @@
 
 import Button from '@/components/general/button';
 
-const resumeUrl = 'https://download.greenhuang.com/GreenHuang-IT-Support.pdf';
+const resumeUrl = 'https://s3.greenhuang.com/GreenHuang-IT-Support.pdf';
 
 const DownloadCV = () => {
   return (

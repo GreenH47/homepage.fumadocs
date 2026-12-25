@@ -37,22 +37,22 @@ jobs:
           push: true
           tags: greenh47/homepage-fumadocs:nextjs
 
-      - name: Update docker image
-        id: update-ec2
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.HOST_IP }}
-          username: ubuntu
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
-            cd /home/ubuntu/homepage-fumadocs
+      # - name: Update docker image
+      #   id: update-ec2
+      #   uses: appleboy/ssh-action@master
+      #   with:
+      #     host: ${{ secrets.HOST_IP }}
+      #     username: ubuntu
+      #     key: ${{ secrets.SSH_PRIVATE_KEY }}
+      #     script: |
+      #       cd /home/ubuntu/homepage-fumadocs
             
-            # stop docker compose
-            sudo docker compose down home_page
+      #       # stop docker compose
+      #       sudo docker compose down home_page
 
-            # pull the latest image
-            sudo docker compose pull home_page
+      #       # pull the latest image
+      #       sudo docker compose pull home_page
 
-            # start the docker compose
-            sudo docker compose up -d home_page
+      #       # start the docker compose
+      #       sudo docker compose up -d home_page
             
