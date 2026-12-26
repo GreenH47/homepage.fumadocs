@@ -1,6 +1,6 @@
 ---
-title: setup a proxmox with wifi
-description: configure wifi nic on proxmox
+title: Use Wi-Fi as the primary Proxmox VE connection
+description: Configure wireless networking with a static management address and keep a wired interface available for manual fallback.
 ---
 [Wi-fi on Proxmox Backup Server \| Ketan Vijayvargiya](https://ketanvijayvargiya.com/662-wi-fi-on-proxmox-backup-server/?utm_source=chatgpt.com)  
 # enable wifi

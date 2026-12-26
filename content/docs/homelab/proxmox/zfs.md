@@ -1,6 +1,6 @@
 ---
-title: Setup proxmox with zfs
-description: Setup proxmox with zfs
+title: Proxmox ZFS installation references
+description: Links and screenshots for switching a Dell PERC controller to HBA mode and installing Proxmox with ZFS.
 ---
 
 [How To Convert RAID mode to HBA Mode on Dell PERC \| Dell US](https://www.dell.com/support/contents/en-us/videos/videoplayer/how-to-convert-raid-mode-to-hba-mode-on-dell-perc/6079781997001)  

@@ -1,6 +1,6 @@
 ---
-title: setup a vlan in proxmox using second NIC
-description: setup a vlan in proxmox using second NIC
+title: Create a separate Proxmox VM network with a second NIC
+description: Bridge the second network adapter to lab VMs and configure the domain controller to provide DHCP.
 ---
 Create an isolated VM network (192.168.1.0/24) on Proxmox via the second NIC (eno2) connected to an old router (gateway 192.168.1.1). Keep DHCP/DNS provided by Windows Server (DC) at 192.168.0.201. 
 

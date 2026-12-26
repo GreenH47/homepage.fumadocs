@@ -1,6 +1,6 @@
 ---
-title: How I Checked SSD Health, Updated Samsung Firmware and Rebuilt a ZFS Mirror on Proxmox VE
-description: Check SSD health with smartctl, update Samsung firmware with Ventoy and replace a 980 PRO in a Proxmox ZFS mirror, even when NVMe device names change.
+title: Replace an SSD and rebuild a ZFS mirror on Proxmox VE
+description: Check SMART data, update Samsung SSD firmware and track the ZFS mirror rebuild after replacing an M.2 drive.
 ---
 
 Before I shut down my Proxmox host, the Samsung 980 PRO I wanted to remove was `/dev/nvme0n1`. When I powered it back on, **that same device name belonged to the only SSD left holding my VM data**.

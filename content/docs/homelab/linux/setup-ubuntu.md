@@ -1,6 +1,6 @@
 ---
-title: setup a Ubuntu VM in Proxmox
-description: A concise run-book to set up a Ubuntu VM in Proxmox, configure networking with Netplan, and install Nginx.
+title: Configure networking and SSH on an Ubuntu VM in Proxmox
+description: Set a static address with Netplan, resolve .local names through DNS and install Nginx and SSH.
 ---
 
 [Create a Ubuntu VM in Proxmox and setup networking | Snel.com](https://www.snel.com/support/ubuntu-vm-in-proxmox-and-networking-setup/)  

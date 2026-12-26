@@ -1,6 +1,6 @@
 ---
-title: setup GLPI with Docker Compose with windows AD integration
-description: setup GLPI with Docker Compose with windows AD integration
+title: Deploy GLPI with Docker Compose and Active Directory
+description: Configure Nginx, sync user accounts from Active Directory and set up GLPI for support tickets.
 ---
 
 # GLPI project

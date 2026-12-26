@@ -1,6 +1,6 @@
 ---
-title: Search Suggestions System
-description: Leetcode problem description and solution for Search Suggestions System.
+title: Search Suggestions System in Java
+description: Use sorted product names and a TreeMap to find up to three suggestions for each prefix of a search term.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/search-suggestions-system/?envType=study-plan-v2&envId=leetcode-75)  
 You are given an array of strings `products` and a string `searchWord`.  

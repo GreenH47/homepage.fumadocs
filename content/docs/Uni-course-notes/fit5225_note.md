@@ -1,6 +1,6 @@
 ---
-title: FIT5225 assignment
-description: assignment and mock exam for studying FIT5225 Cloud computing and security
+title: FIT5225 - Docker, Kubernetes and image tagging assignments
+description: Review deployment requirements, Kubernetes experiments and the design of an application for managing image tags.
 ---
 # Quiz 2
 

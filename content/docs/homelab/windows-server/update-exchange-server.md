@@ -1,6 +1,6 @@
 ---
-title: Exchange Server update
-description: apply lastest exchange server CU 
+title: Apply an Exchange Server cumulative update
+description: Identify the installed Exchange build, apply the update and recover services that fail to restart.
 ---
 
 check exchange server version  

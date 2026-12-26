@@ -1,6 +1,6 @@
 ---
-title: Using cloud-init to automate provisioning VM in proxmox 
-description: Using cloud-init to automate provisioning VM in proxmox 
+title: Provision Proxmox VMs with cloud-init
+description: Import a cloud image, attach a cloud-init drive and supply SSH keys and network settings for the first boot.
 ---
 [Proxmox Cloud-Init Made Easy: Automating VM Provisioning Like the Cloud - Virtualization Howto](https://www.virtualizationhowto.com/2025/10/proxmox-cloud-init-made-easy-automating-vm-provisioning-like-the-cloud/)  
 

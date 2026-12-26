@@ -1,6 +1,6 @@
 ---
-title: Determine If Two Strings Are Close
-description: problem description and solution for LeetCode problem "is-subsequence"
+title: Is Subsequence in Java
+description: Check whether the characters of one string appear in order in another, allowing gaps between matches.
 ---
 
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/is-subsequence/?envType=study-plan-v2&envId=leetcode-75)  

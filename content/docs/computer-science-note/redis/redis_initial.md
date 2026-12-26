@@ -1,6 +1,6 @@
 ---
-title: redis initial
-description: Initial setup and configuration of Redis server
+title: Install, configure and back up Redis on Ubuntu
+description: Set a Redis password, configure listening interfaces, test the connection and back up the database.
 ---
 # install
 ```bash

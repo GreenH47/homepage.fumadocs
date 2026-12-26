@@ -1,6 +1,6 @@
 ---
-title: String Compression
-description: Leetcode problem description and solution for String Compression.
+title: String Compression problem
+description: Compress consecutive runs of characters in place and return the length of the compressed array.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/string-compression/?envType=study-plan-v2&envId=leetcode-75)  
 Given an array of characters `chars`, compress it using the following algorithm:  

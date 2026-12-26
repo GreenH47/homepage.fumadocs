@@ -1,6 +1,6 @@
 ---
-title: rebuild ad forest
-description: urebuild ad forest
+title: Rebuild and verify an Active Directory forest
+description: Check DNS, Kerberos discovery and time services, then enable the Active Directory Recycle Bin and review account security.
 ---
 [Configure Security Baselines for Windows Server 2025 \| Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines?utm_source=chatgpt.com&tabs=online%2Cconfigure)  
 
@@ -118,7 +118,7 @@ w32tm /query /source
 w32tm /query /status
 ```
 
-![](/img/rebuild-ad-forest-1795693579566.png)
+![rebuild ad forest 1795693579566](https://s3.greenhuang.com/docs/rebuild-ad-forest-1795693579566.png)
 # enable Active Directory Recycle
 Open **Server Manager → Tools → Active Directory Administrative Center**.打开**服务器管理器 → 工具 → Active Directory 管理中心** 。
 
@@ -155,7 +155,7 @@ For your homelab, I suggest the following initial settings:对于您的家庭实
 |Reset lockout counter重置锁定计数器|15 minutes15分钟|
 |Routine password expiration例行密码过期|Avoid unless required by policy除非政策要求，否则应避免。|
 
-![](/img/rebuild-ad-forest-1795693560802.png)
+![rebuild ad forest 1795693560802](https://s3.greenhuang.com/docs/rebuild-ad-forest-1795693560802.png)
 
 Strong passphrases and unique passwords are preferable to frequent forced password changes without evidence of compromise.比起频繁强制更改密码而没有证据表明密码已被泄露，使用强密码短语和唯一密码是更可取的。
 

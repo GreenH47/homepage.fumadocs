@@ -1,6 +1,6 @@
 ---
-title: windows lab and Active Directory configuration
-description: A guide to setting up a Windows lab environment for testing and learning purposes.
+title: Build a Windows Server 2022 lab with Active Directory
+description: Set up a domain, shared folders and printing, then check Group Policy results and deploy software with PDQ.
 ---
 [IT: Entry Level Helpdesk (Installing Virtualbox and Server 2016) New Techs Part 1 - YouTube](https://www.youtube.com/watch?v=h7XwFtM938I&list=PLdh13bXVc6-k_u2RPqYAp8R8HtYT_ONht)  
 [GitHub - massgravel/Microsoft-Activation-Scripts: Open-source Windows and Office activator featuring HWID, Ohook, TSforge, KMS38, and Online KMS activation methods, along with advanced troubleshooting.](https://github.com/massgravel/Microsoft-Activation-Scripts)   

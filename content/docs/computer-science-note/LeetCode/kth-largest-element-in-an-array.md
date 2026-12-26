@@ -1,6 +1,6 @@
 ---
-title: Kth Largest Element in an Array
-description: Leetcode problem description and solution for "Kth Largest Element in an Array".
+title: Kth Largest Element in an Array with a Java min-heap
+description: Keep the largest k values in a priority queue so the smallest retained value gives the answer.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/kth-largest-element-in-an-array/?envType=study-plan-v2&envId=leetcode-75)  
 Given an integer array `nums` and an integer `k`, return _the_ `kth` _largest element in the array_.  

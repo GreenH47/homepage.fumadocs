@@ -1,6 +1,6 @@
 ---
-title: Git learning notes
-description: Git learning notes
+title: Git branching, rebasing and undoing changes
+description: Follow Git examples for moving HEAD, combining branches and choosing between reset, revert and cherry-pick.
 ---
 
 # git reset to removed from the staging area

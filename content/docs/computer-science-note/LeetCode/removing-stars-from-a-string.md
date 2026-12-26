@@ -1,6 +1,6 @@
 ---
-title: Removing Stars from a String
-description: Leetcode problem description and solution for "Removing Stars from a String".
+title: Removing Stars From a String in Java
+description: Build the result from left to right, removing the last retained character whenever a star appears.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/removing-stars-from-a-string/?envType=study-plan-v2&envId=leetcode-75)  
 You are given a string `s`, which contains stars `*`.  

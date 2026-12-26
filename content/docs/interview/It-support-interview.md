@@ -1,6 +1,6 @@
 ---
-title: it support interview questions
-description: most common IT-support and MSP-specific questions
+title: IT support interview questions and sample answers
+description: Practise explaining troubleshooting steps to end users and answering behavioural questions about support work.
 ---
 
 

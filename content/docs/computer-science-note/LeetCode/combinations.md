@@ -1,6 +1,6 @@
 ---
-title: Combinations - LeetCode Problem Solution
-description: problem description and solution for the LeetCode problem "Combinations"
+title: Combinations with Python backtracking
+description: Build every selection of k numbers from 1 to n by adding a candidate, exploring the remaining choices and backtracking.
 ---
 
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/combinations/)  

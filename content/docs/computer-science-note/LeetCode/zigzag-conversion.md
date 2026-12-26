@@ -1,6 +1,6 @@
 ---
-title: Zigzag Conversion
-description: Leetcode problem description and solution for Zigzag Conversion.
+title: Zigzag Conversion in Java
+description: Arrange characters across a given number of rows in a zigzag pattern and read the rows in order.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/zigzag-conversion/)  
 pattern on a given number of rows like this: (you may want to display this pattern in a fixed font for better legibility)  

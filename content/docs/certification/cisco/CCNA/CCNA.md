@@ -1,6 +1,6 @@
 ---
-title: Cisco CCNA 200-301
-description: how to perpare Cisco CCNA 200-301 exam with Jeremy’s IT Lab
+title: CCNA 200-301 networking fundamentals
+description: Compare network devices, copper and fibre cabling, Ethernet standards and the layers of the OSI and TCP/IP models.
 ---
 
 [Cisco Certified Network Associate - Cisco](https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html)  

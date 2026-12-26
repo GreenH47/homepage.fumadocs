@@ -1,6 +1,6 @@
 ---
-title: Confirmation Rate - LeetCode Problem Solution
-description: problem description and solution for the Confirmation Rate problem on LeetCode.
+title: Confirmation Rate in MySQL
+description: Calculate each user's share of confirmed requests and include users who never requested a confirmation.
 ---
 
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/confirmation-rate/description/)  

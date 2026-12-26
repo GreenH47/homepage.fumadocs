@@ -1,6 +1,6 @@
 ---
-title: Join second domain controller inside existing AD forest
-description: Join second domain controller inside existing AD forest
+title: Add Windows Server 2025 as a second domain controller
+description: Check domain health and functional levels, promote the new server and verify time synchronisation.
 ---
 # health check
 ```powershell

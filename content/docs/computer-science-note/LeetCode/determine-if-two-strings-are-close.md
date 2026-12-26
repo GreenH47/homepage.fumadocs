@@ -1,6 +1,6 @@
 ---
-title: Determine If Two Strings Are Close
-description: problem description and solution for "Determine If Two Strings Are Close" on LeetCode.
+title: Determine If Two Strings Are Close in Java
+description: Compare character sets and sorted frequency counts to decide whether the allowed swaps can transform one string into the other.
 ---
 
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/determine-if-two-strings-are-close/?envType=study-plan-v2&envId=leetcode-75)  

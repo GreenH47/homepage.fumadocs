@@ -1,6 +1,6 @@
 ---
-title: Upgrading Mellanox ConnectX-4 Lx Firmware on Proxmox VE 9.2
-description: This note records the process of identifying, backing up, and upgrading the firmware on a Mellanox ConnectX-4 Lx 25GbE SFP28 network adapter installed in a Proxmox VE 9.2 host. The upgrade was performed while troubleshooting a 25GbE NIC connected to a 10GbE SFP+ switch through a DAC cable.
+title: Update Mellanox ConnectX-4 Lx firmware on Proxmox VE 9.2
+description: Identify the 25 GbE adapter, back up its firmware, apply the update and test the link after rebooting.
 ---
 
 # System information

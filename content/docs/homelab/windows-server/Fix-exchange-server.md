@@ -1,6 +1,6 @@
 ---
-title: Fix exchange server to new forest
-description: Fix exchange server to new forest
+title: Restore Exchange connectivity after an Active Directory forest change
+description: Check replication, correct site and subnet mappings, refresh Netlogon and restart Exchange services.
 ---
 ### **Context**
 

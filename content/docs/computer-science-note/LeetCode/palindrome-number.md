@@ -1,6 +1,6 @@
 ---
-title: Palindrome Number
-description: Leetcode problem description and solution for Palindrome Number.
+title: Palindrome Number in Python
+description: Reject negative numbers and compare mirrored digits in the string representation of each remaining number.
 ---
 
 

@@ -1,6 +1,6 @@
 ---
-title: Kids With the Greatest Number of Candies
-description: Leetcode problem description and solution for Kids With the Greatest Number of Candies
+title: Path Sum II problem
+description: Find every root-to-leaf path in a binary tree whose node values add up to the target.
 ---
 
 

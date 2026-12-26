@@ -1,6 +1,6 @@
 ---
-title: Self hosted n8n
-description: A guide to Self hosted n8n on arm64v8 vps with postgre 18.
+title: Self-host n8n with Docker Compose and PostgreSQL
+description: Configure the containers and environment files, then troubleshoot SSH key formats and access to the Docker host.
 ---
 [Explore n8n Docs: Your Resource for Workflow Automation and Integrations \| n8n Docs](https://docs.n8n.io/)  
 # files tree

@@ -1,6 +1,6 @@
 ---
-title: upgrade my proxmox server from 8.4.0 to 9.0
-description: A guide to upgrade my proxmox server from 8.4.0 to 9 for testing and learning purposes.
+title: Upgrade Proxmox VE 8.4 to 9.0
+description: Run the upgrade checks, switch Debian repositories from Bookworm to Trixie and upgrade the Proxmox host.
 ---
 
 [How to Upgrade from Proxmox VE 8 to 9 Fast and Hassle-Free - Virtualization Howto](https://www.virtualizationhowto.com/2025/08/how-to-upgrade-from-proxmox-ve-8-to-9-fast-and-hassle-free/)  

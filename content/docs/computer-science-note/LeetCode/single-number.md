@@ -1,6 +1,6 @@
 ---
-title: Single Number
-description: Leetcode problem description and solution for "Single Number".
+title: Single Number with XOR in Java
+description: Cancel pairs of equal values with bitwise XOR to isolate the one number that appears only once.
 ---
 Given a **non-empty** array of integers `nums`, every element appears _twice_ except for one. Find that single one.  
 给定一个非空的整数数组，每个元素出现两次 `nums` ，除了一个。找到那个。

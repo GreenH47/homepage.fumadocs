@@ -1,6 +1,6 @@
 ---
-title: Using Microsoft Entra ID as authentication for Cloudflare Zero Trust (Cloudflare Access)
-description: Use Microsoft Entra ID as an identity provider (IdP) so that all access to self-hosted applications behind Cloudflare requires login (SSO + MFA). This adds an extra authentication layer without exposing the app directly.
+title: Connect Microsoft Entra ID to Cloudflare Access
+description: Register an Entra application, grant API permissions and use Microsoft sign-in to protect a self-hosted app.
 ---
 
 [Microsoft Entra ID · Cloudflare One docs](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/)  

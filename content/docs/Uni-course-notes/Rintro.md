@@ -1,6 +1,6 @@
 ---
-title: Intro FIT5147 - Data exploration and visualisation 
-description: my notes for studying FIT5147 - Data exploration and visualisation
+title: FIT5147 - Getting started with R
+description: Practise variable assignment, package management and common data structures, including vectors, in R.
 ---
 
 # R intro

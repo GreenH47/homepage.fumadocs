@@ -1,6 +1,6 @@
 ---
-title: Microsoft 365 Tenant Security
-description: A basic guide to Microsoft 365 Security Checklist
+title: Restrict Microsoft 365 access and configure email security
+description: Limit Entra and Exchange PowerShell access, flag external mail, block senders and enable audit logging.
 ---
 [Essential Microsoft 365 Security Checklist to Stay Safe in This Cybersecurity Awareness Month - AdminDroid Blog](https://blog.admindroid.com/essential-microsoft-365-security-best-practices-checklist-to-stay-alerted/)  
 

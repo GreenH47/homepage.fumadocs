@@ -1,6 +1,6 @@
 ---
-title: Junior System Administrator role interview questions
-description: Junior System Administrator role
+title: ARB junior system administrator mock interview
+description: Review the ARB role description and practise answering questions about supporting users and managing IT infrastructure.
 ---
 # JD
 Junior System Administrator 初级系统管理员 ARB Corporation ARB 公司 3.0 113 reviews 113条评论 · 

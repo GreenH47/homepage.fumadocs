@@ -1,6 +1,6 @@
 ---
-title: Count Good Nodes in Binary Tree
-description: problem description and solution for the problem "Count Good Nodes in Binary Tree" on LeetCode.
+title: Count Good Nodes in Binary Tree problem
+description: Count nodes whose value is at least as large as every earlier value on the path from the root.
 ---
 
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/count-good-nodes-in-binary-tree/?envType=study-plan-v2&envId=leetcode-75)  

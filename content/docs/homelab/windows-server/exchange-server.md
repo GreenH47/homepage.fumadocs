@@ -1,6 +1,6 @@
 ---
-title: Exchange Server installation and configuration
-description: setup Exchange Server in homelab
+title: Set up Exchange Server in a Windows lab
+description: Follow the installation notes and screenshots through to a user signing in to Outlook on the web.
 ---
 
 ![exchange server 20250527 4](https://s3.greenhuang.com/docs/exchange-server-20250527-4.png)

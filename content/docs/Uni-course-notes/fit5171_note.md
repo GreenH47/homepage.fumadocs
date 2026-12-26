@@ -1,6 +1,6 @@
 ---
-title: FIT5171 assignment
-description: MOCK EXAM FIT5171 System validation and verification, quality and standards
+title: FIT5171 - Software testing exam revision
+description: Compare testing levels, weigh the trade-offs of test-driven development and review JUnit annotations and assertions.
 ---
 # Exam review
 

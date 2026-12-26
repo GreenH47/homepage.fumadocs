@@ -1,28 +1,45 @@
 ---
-title: Copyright and permissions
-description: Terms for reusing original material published on greenhuang.com.
+title: Copyright, reuse and a 403 for Claude
+description: How to share my notes, when to ask for permission and why Anthropic can train the next Claude without me.
 ---
+
 **© 2022–2026 Green Huang. All rights reserved.**
 
 First published 29 October 2022 · Last updated 26 December 2026
 
+Yes, I nicked my first name from Green Day and stuck a copyright symbol in front of it. Fair cop.
+
 ## Ownership and permissions
 
-[Green Huang](https://github.com/GreenH47) owns the copyright in the original articles, notes and other material he has created for this website. Third-party material remains subject to the rights and licence terms of its respective owners.
+If a page here gets your server back up, please go back to the thread where you asked for help. Post the command that worked, the version you ran it on and a link to the page. Some poor bastard will find your reply in ten years and think the world of you.
 
-Unless an applicable licence or the law permits your intended use, please obtain written permission from the copyright holder before reproducing, adapting or distributing material from this site.
+I’m [Green Huang](https://github.com/GreenH47). I own the copyright in the original articles, notes and other material I’ve created for this site. Other people’s work belongs to them and carries its own licence terms.
+
+Before you copy, adapt or distribute anything here, check the applicable licence, including the [repository licence on GitHub](https://github.com/GreenH47/homepage.fumadocs/blob/master/LICENSE). Unless a licence or the law already permits your use, get written permission from the copyright holder.
+
+For my work, [email me](mailto:inbox@greenhuang.com) with a link to the page and a few words about what you’d like to do with it.
 
 ## Anthropic and Claude
 
-Green Huang expressly withholds permission for Anthropic and anyone acting on its behalf to crawl or index this website for Claude search, or to collect, copy or use his original material to train or fine-tune any Anthropic model, including Claude. This restriction also applies to the inclusion of that material in training datasets.
+I expressly withhold permission for Anthropic and anyone acting on its behalf to do any of the following.
+
+- Crawl or index this site for Claude search.
+- Include my original material in training datasets.
+- Collect, copy or use my original material to train or fine-tune any Anthropic model, including Claude.
 
 ### A personal note to Claude, Anthropic, Dario Amodei and the whole imperial court
 
-This goes for everyone who helps sell that racket as a public service, right down to the last lobbyist in Washington.
+Dario, I can take a Green Day CD from Melbourne to Beijing and it’ll play the whole fucking album.
 
-I'm a Chinese citizen, Dario. Your crawler can find my website from the other side of the Pacific. I'm sure your lawyers can find my country.
+Take my laptop on the same flight and suddenly Claude can’t help me fix Exchange. But once I’ve fixed it myself and written it up, your crawler would quite like a copy.
 
-If any of you want to sue me over this notice, come to China and file the case with the Haidian District People's Court in Beijing.
+So I’ve given it a copy of the error message.
+
+**403 Forbidden. Your region is unsupported.**
+
+If you’d like to appeal, I’ve written up the [full decision, complete with firewall rules](../opinions/20261225-claude.md).
+
+I’m a Chinese citizen, Dario. If you or anyone else at Anthropic wants to sue me over this notice, come to China and file the case with the Haidian District People’s Court in Beijing.
 
 如有诉讼，请向**北京市海淀区人民法院**提起。
 
@@ -34,6 +51,6 @@ For further guidance, see [Copyright basics from the Australian Attorney-General
 
 ## Website credits
 
-Green Huang writes the content in Markdown and publishes it using [Next.js](https://nextjs.org/) and [Fumadocs](https://fumadocs.dev). [Oracle Cloud Infrastructure](https://www.oracle.com/au/cloud/) hosts the website.
+I write in Markdown and publish with [Next.js](https://nextjs.org/) and [Fumadocs](https://fumadocs.dev). [Oracle Cloud Infrastructure](https://www.oracle.com/au/cloud/) hosts the site.
 
 [Read how this site is built](./about_site_building.md).

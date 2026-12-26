@@ -1,6 +1,6 @@
 ---
-title: Reverse Vowels of a String
-description: Leetcode problem description and solution for "Reverse Vowels of a String".
+title: Reverse Vowels of a String in Python
+description: Use two pointers to swap vowels from opposite ends while leaving consonants in place.
 ---
 
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/reverse-vowels-of-a-string/?envType=study-plan-v2&envId=leetcode-75)  

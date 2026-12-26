@@ -1,6 +1,6 @@
 ---
-title: Add Two Numbers
-description: problem description and solution for LeetCode problem "Add Two Numbers"
+title: Add Two Numbers in Python
+description: Add two integers stored in reverse-order linked lists and carry extra digits into the next node.
 ---
 
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/add-two-numbers/) 

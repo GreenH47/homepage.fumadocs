@@ -1,6 +1,6 @@
 ---
-title: Using OPNsense as virtual router and switch in proxmox
-description: A guide to Using OPNsenseas virtual router and switch in proxmox
+title: Configure OPNsense routing and firewall rules in Proxmox
+description: Troubleshoot web console access and check DHCP, DNS and outbound NAT when lab VMs cannot reach the internet.
 ---
 [Virtualizing OPNsense on Proxmox as Your Primary Router - YouTube](https://www.youtube.com/watch?v=VcTGKBHcqmk)  
 

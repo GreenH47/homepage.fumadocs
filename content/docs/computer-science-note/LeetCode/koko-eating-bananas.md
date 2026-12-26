@@ -1,6 +1,6 @@
 ---
-title: Koko Eating Bananas
-description: Leetcode problem description and solution for Koko Eating Bananas.
+title: Koko Eating Bananas problem
+description: Find the smallest whole-number eating speed that lets Koko finish every pile before the deadline.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/koko-eating-bananas/?envType=study-plan-v2&envId=leetcode-75)  
 Koko loves to eat bananas. There are `n` piles of bananas, the `ith` pile has `piles[i]` bananas. The guards have gone and will come back in `h` hours.  

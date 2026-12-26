@@ -1,6 +1,6 @@
 ---
-title: Git learning notes
-description: Git learning notes
+title: Git branching, rebasing and undoing changes (duplicate)
+description: A second copy of the Git notes on navigating commit history, merging branches and reversing changes.
 ---
 
 # git reset to removed from the staging area

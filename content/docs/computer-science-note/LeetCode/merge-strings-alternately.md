@@ -1,6 +1,6 @@
 ---
-title: Merge Strings Alternately
-description: Leetcode problem description and solution for "Merge Strings Alternately".
+title: Merge Strings Alternately in Python
+description: Take characters in turn from two strings and append the remaining characters when one runs out.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/merge-strings-alternately/?envType=study-plan-v2&envId=leetcode-75)  
 You are given two strings `word1` and `word2`. Merge the strings by adding letters in alternating order, starting with `word1`. If a string is longer than the other, append the additional letters onto the end of the merged string.  

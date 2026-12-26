@@ -1,6 +1,6 @@
 ---
-title: Two Sum
-description: Leetcode problem description and solution for "Two Sum"
+title: Two Sum with a Python dictionary
+description: Store previously seen values and their indices to find the complement of each number in one pass.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/two-sum/)  
 Given an array of integers `nums` and an integer `target`, return _indices of the two numbers such that they add up to `target`_.  

@@ -1,6 +1,6 @@
 ---
-title: 4Sum - LeetCode
-description: problem description and solution for the 4Sum problem on LeetCode.
+title: 4Sum problem
+description: Find every unique quadruplet that adds up to a target, including cases where the input contains repeated values.
 ---
 
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/4sum/)  

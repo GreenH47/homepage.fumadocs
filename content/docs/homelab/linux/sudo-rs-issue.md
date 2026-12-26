@@ -1,6 +1,6 @@
 ---
-title: Fixing Oracle Cloud Agent sudo Errors on Ubuntu 26.04 LTS ARM64
-description: After deploying Ubuntu 26.04 LTS on an Oracle Cloud Infrastructure (OCI) ARM64 instance, every sudo command produced warnings including wildcards are not allowed in command arguments and unknown setting requiretty. This article explains why Ubuntu transition to Rust based sudo rs causes compatibility issues with Oracle Cloud Agent, and how to resolve them safely by switching to traditional sudo.ws
+title: Fix Oracle Cloud Agent sudo warnings on Ubuntu 26.04 ARM64
+description: Trace sudoers warnings to sudo-rs compatibility issues and test the switch to the original sudo implementation.
 ---
 
 

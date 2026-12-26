@@ -1,6 +1,6 @@
 ---
-title: proxmox backup server setup
-description: proxmox backup server setup
+title: Connect Proxmox VE to Proxmox Backup Server
+description: Configure backup storage, archive ISO files with the backup client and restore a virtual machine.
 ---
 # configure PBS node
 use this script in PBS node [Proxmox VE Helper-Scripts](https://community-scripts.github.io/ProxmoxVE/scripts?id=post-pbs-install&category=Proxmox+%26+Virtualization) and follow this video [Proxmox Backup Server: A Game Changer for HomeLabs! - YouTube](https://www.youtube.com/watch?v=sOUgzPocqFM)  

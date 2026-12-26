@@ -1,6 +1,6 @@
 ---
-title: Container With Most Water
-description: problem description and solution for the LeetCode problem "Container With Most Water"
+title: Container With Most Water in Java
+description: Move two pointers inward while comparing the width and shorter wall of each candidate container.
 ---
 
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/container-with-most-water/?envType=study-plan-v2&envId=leetcode-75)  

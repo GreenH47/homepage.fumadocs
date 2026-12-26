@@ -1,6 +1,6 @@
 ---
-title: swazzy it support interview questions
-description: interview note for swazzy
+title: Swazzy IT support technician phone interview
+description: Prepare for a 30-minute phone interview with the job description, an opening introduction and technical questions.
 ---
 # Job description
 

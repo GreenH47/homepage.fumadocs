@@ -1,6 +1,6 @@
 ---
-title: Best Time to Buy and Sell Stock with Transaction Fee
-description: problem description and solution for Best Time to Buy and Sell Stock with Transaction Fee
+title: Stock trading with a transaction fee in Java
+description: Track the best profit with and without a stock in hand as prices change and each sale incurs a fee.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/?envType=study-plan-v2&envId=leetcode-75)  
 

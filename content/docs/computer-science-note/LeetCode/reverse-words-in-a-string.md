@@ -1,6 +1,6 @@
 ---
-title: Reverse Words in a String
-description: Leetcode problem description and solution for "Reverse Words in a String".
+title: Reverse Words in a String in Java
+description: Reorder words from last to first and reduce extra spaces to a single separator.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/reverse-words-in-a-string/?envType=study-plan-v2&envId=leetcode-75)  
 Given an input string `s`, reverse the order of the **words**.  

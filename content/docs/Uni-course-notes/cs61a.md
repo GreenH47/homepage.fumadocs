@@ -1,6 +1,6 @@
 ---
-title: CS61A
-description: my notes for studying CS61A
+title: CS61A - Python functions and control flow
+description: Work through Python homework and lab exercises on functions, loops, return values and the hailstone sequence.
 ---
 
 Create time: 2023-01-05  Last update: 2023-01-11

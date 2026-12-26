@@ -1,6 +1,6 @@
 ---
-title: Kids With the Greatest Number of Candies
-description: Leetcode problem description and solution for Kids With the Greatest Number of Candies 
+title: Kids With the Greatest Number of Candies (Python)
+description: Compare each child's total after receiving the extra candies with the largest original pile.
 ---
   
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/?envType=study-plan-v2&envId=leetcode-75)  

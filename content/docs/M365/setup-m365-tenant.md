@@ -1,6 +1,6 @@
 ---
-title: Microsoft 365 Tenant Setup and Getting Started
-description: A basic guide to understanding Microsoft 365 plans and creating a new tenant for email hosting and cloud services.
+title: Set up a Microsoft 365 tenant, custom domain and mailboxes
+description: Compare plans, connect a domain and use Exchange Online PowerShell to create mailboxes and grant access.
 ---
 # Get stared
 [Microsoft 365 plan for your business](https://www.microsoft.com/en-au/microsoft-365/business/no-teams-plans-and-pricing)  

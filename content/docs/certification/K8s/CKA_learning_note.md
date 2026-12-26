@@ -1,6 +1,6 @@
 ---
-title: CKA learning note
-description: how to prepare for the Certified Kubernetes Administrator (CKA) exam
+title: Certified Kubernetes Administrator (CKA) study notes
+description: Review cluster setup, workload scheduling, networking, storage and troubleshooting with Kubernetes command examples.
 ---
 
 [Getting started | Kubernetes](https://kubernetes.io/docs/setup/)  

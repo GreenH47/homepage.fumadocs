@@ -1,6 +1,6 @@
 ---
-title: Counting Bits
-description: problem description and solution for the Counting Bits problem on LeetCode
+title: Counting Bits in Java
+description: Reuse the count for half of each integer and add its lowest bit to count set bits from zero through n.
 ---
 
 

@@ -1,6 +1,6 @@
 ---
-title: fit5046 assignment
-description: my notes for studying FIT5046 - Mobile and distributed computing systems
+title: FIT5046 - Research presentation and Android project proposal
+description: Review the research paper assignment and plan an Android app proposal with architecture diagrams, screen mockups and features.
 ---
 # Assignment 1: Research Paper Analysis Presentation (Weight: 15%) - Due 27/03/2023 4:30pm
 ## requirement

@@ -1,6 +1,6 @@
 ---
-title: Greatest Common Divisor of Strings
-description: problem description and solution for LeetCode problem "Greatest Common Divisor of Strings"
+title: Greatest Common Divisor of Strings in Python
+description: Look for the longest substring that can be repeated to form both input strings.
 ---
 
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/greatest-common-divisor-of-strings/?envType=study-plan-v2&envId=leetcode-75)  

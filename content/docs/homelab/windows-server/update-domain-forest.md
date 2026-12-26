@@ -1,6 +1,6 @@
 ---
-title: Update active directory doamin and forest level
-description: Update active directory doamin and forest level
+title: Raise Active Directory domain and forest functional levels
+description: Back up Active Directory, transfer FSMO roles and retire an older domain controller before raising the functional levels.
 ---
 # update plan
 Safest approach: **add DC03 first**, then **move FSMO roles off DC01**, then **demote/retire DC01**, then **raise DFL/FFL to 2025**. This keeps you at **2+ DCs the whole time** and meets the requirement that **all DCs must be Windows Server 2025** before you can raise to the **Windows Server 2025 functional level**. 最稳妥的方法： **先添加 DC03** ，然后**将 FSMO 角色从 DC01 转移出去** ，接着**降级/停用 DC01** ，最后**将域功能级别/功能级别提升到 2025。** 这样可以**始终保持至少 2 个域控制器** ，并满足**所有域控制器都必须是 Windows Server 2025** 才能提升到 **Windows Server 2025 功能级别**的要求。  

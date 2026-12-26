@@ -1,6 +1,6 @@
 ---
-title: How to Set Up SSH on Linux (and Troubleshoot Common Errors)
-description: How to Set Up SSH on Linux (and Troubleshoot Common Errors)
+title: Set up SSH key authentication on Linux
+description: Start the SSH server, generate an Ed25519 key pair and troubleshoot common login errors.
 ---
 # Step 1 — Install and Start the SSH Server
 ```bash

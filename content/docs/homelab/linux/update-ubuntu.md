@@ -1,6 +1,6 @@
 ---
-title: update ubuntu VM
-description: update ubuntu VM
+title: Update Ubuntu packages, kernels and releases
+description: Choose between routine package updates, upgrades that change dependencies and a move to a new Ubuntu release.
 ---
 # update packages
 

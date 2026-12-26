@@ -1,6 +1,6 @@
 ---
-title: AWS Certified Solutions Architect Associate (SAA) Exam preparation
-description: how to perpare AWS Certified Solutions Architect Associate (SAA) Exam
+title: AWS Solutions Architect Associate (SAA-C03) study notes
+description: Review AWS architecture decisions across IAM policies, EC2 placement, storage options and network security.
 ---
 
 # Reference

@@ -1,6 +1,6 @@
 ---
-title: Connect Proxmox VE to Proxmox Datacenter Manager with a Read-Only API Token
-description: Add a standalone PVE host to PDM, verify the API token, and fix the Sys.Audit permission error that stops metric collection.
+title: Monitor Proxmox VE from Datacenter Manager with a read-only token
+description: Grant permissions to the user and API token, test the metrics endpoint and register the Proxmox VE remote.
 ---
 
 After rebuilding my second Proxmox VE host, I could see its name and version in Proxmox Datacenter Manager. Both DNS names resolved, and PDM showed **Trusted** beside each address. One field still said **Last successful metric collection — Never**.

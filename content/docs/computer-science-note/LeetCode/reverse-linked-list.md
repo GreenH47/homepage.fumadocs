@@ -1,6 +1,6 @@
 ---
-title: Reverse Linked List
-description: Leetcode problem description and solution for "Reverse Linked List".
+title: Reverse Linked List problem
+description: Reverse a singly linked list and return its new head, including the cases of an empty list or a single node.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/reverse-linked-list/?envType=study-plan-v2&envId=leetcode-75)  
 Given the `head` of a singly linked list, reverse the list, and return _the reversed list_.  

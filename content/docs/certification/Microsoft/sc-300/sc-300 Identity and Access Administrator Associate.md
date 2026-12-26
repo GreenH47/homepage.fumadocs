@@ -1,6 +1,6 @@
 ---
-title: SC-300 Identity and Access Administrator Associate exam note
-description: how to perpare SC-300 Identity and Access Administrator Associate exam 
+title: SC-300 practice questions for Microsoft identity administrators
+description: Review mock exam answers and explanations for Microsoft Entra identity, authentication and access management scenarios.
 ---
 
 [Microsoft Certified: Identity and Access Administrator Associate - Certifications \| Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/?practice-assessment-type=certification)   

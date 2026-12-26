@@ -1,6 +1,6 @@
 ---
-title: Factorial Trailing Zeroes
-description: problem description and solution for Factorial Trailing Zeroes problem on LeetCode
+title: Factorial Trailing Zeroes problem
+description: Count the zeroes at the end of a factorial and consider how to meet the logarithmic time target.
 ---
 [LeetCode - The World's Leading Online Programming Learning Platform](https://leetcode.com/problems/factorial-trailing-zeroes/)  
 Given an integer `n`, return _the number of trailing zeroes in_ `n!`.  

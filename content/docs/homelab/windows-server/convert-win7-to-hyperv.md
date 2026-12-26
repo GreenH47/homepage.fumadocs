@@ -1,6 +1,6 @@
 ---
-title: Convert a Physical Windows 7 Computer to a Hyper-V Virtual Machine
-description: This procedure converts an existing physical Windows 7 installation into a Hyper-V virtual machine using Microsoft Sysinternals Disk2vhd.
+title: Migrate a physical Windows 7 PC to Hyper-V
+description: Create a virtual disk from the original drive and configure a Hyper-V virtual machine to boot the existing installation.
 ---
 [How to P2V a Windows XP machine, disable SATA boot drivers and enable IDE boot drivers – Ernie Costa](https://www.erniecosta.com/2020/02/26/how-to-p2v-a-windows-xp-machine-disable-sata-boot-drivers-and-enable-ide-boot-drivers/)  
 

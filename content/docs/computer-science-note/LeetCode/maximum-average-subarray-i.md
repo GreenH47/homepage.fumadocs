@@ -1,6 +1,6 @@
 ---
-title: Maximum Average Subarray I
-description: Leetcode problem description and solution for Maximum Average Subarray I
+title: Maximum Average Subarray I in Java
+description: Explore a sliding window that updates the sum as each fixed-length subarray moves one position to the right.
 ---
 
 

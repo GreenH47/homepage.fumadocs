@@ -1,6 +1,6 @@
 ---
-title: Self-Hosting WireGuard with WGDashboard Using Docker
-description: Step-by-step guide to deploying WGDashboard with Docker Compose, exposing the web UI securely on localhost, and managing a WireGuard server on a VPS.
+title: Run WireGuard and WGDashboard in Docker
+description: Start the VPN container, open the management dashboard and verify firewall rules and VPN connectivity on Ubuntu.
 ---
 
 ## Introduction

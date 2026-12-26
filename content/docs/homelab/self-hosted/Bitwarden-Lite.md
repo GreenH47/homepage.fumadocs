@@ -1,6 +1,6 @@
 ---
-title: Self hosted Bitwarden-Lite
-description: A guide to Self hosted Bitwarden-Lite on arm64v8 vps with postgre 18.
+title: Self-host Bitwarden Lite with PostgreSQL on an ARM64 VPS
+description: Prepare the host, configure the password manager and its database, and set up the accompanying n8n workflow.
 ---
 PLEASE check this repo [GitHub - GreenH47/bitwarden-n8n-backup](https://github.com/GreenH47/bitwarden-n8n-backup)  for more details  
 

@@ -1,6 +1,6 @@
 ---
-title: Site Building
-description: Blog site building information
+title: How this site uses Fumadocs and Next.js
+description: Follow a page from its Markdown source to the Next.js app and see where the site keeps components, routes and static assets.
 ---
 # site building
 This project is a Next.js application using [Fumadocs](https://fumadocs.dev) to host the blog/documentation pages. Below is a breakdown of the main folders and files, explaining their purpose and how they fit into the project.
