@@ -6,7 +6,8 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
-  // output: 'standalone',
+  // Only the container runs the standalone server. Local builds use next start.
+  output: process.env.DOCKER_STANDALONE === '1' ? 'standalone' : undefined,
 
 
   images: {

@@ -9,12 +9,18 @@ import { notFound } from 'next/navigation';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/mdx-components';
 
+// Fumadocs 15 stores encoded slugs. Next can pass decoded segments to metadata.
+function getDoc(slug?: string[]) {
+  const page = source.getPage(slug) ?? source.getPage(slug?.map(encodeURI));
+  if (!page) notFound();
+  return page;
+}
+
 export default async function Page(props: {
   params: Promise<{ slug?: string[] }>;
 }) {
   const params = await props.params;
-  const page = source.getPage(params.slug);
-  if (!page) notFound();
+  const page = getDoc(params.slug);
 
   const MDXContent = page.data.body;
 
@@ -47,15 +53,14 @@ export default async function Page(props: {
 }
 
 export async function generateStaticParams() {
-  return source.generateParams();
+  return source.generateParams().map(({ slug }) => ({ slug: slug.map(decodeURI) }));
 }
 
 export async function generateMetadata(props: {
   params: Promise<{ slug?: string[] }>;
 }) {
   const params = await props.params;
-  const page = source.getPage(params.slug);
-  if (!page) notFound();
+  const page = getDoc(params.slug);
 
   return {
     title: page.data.title,

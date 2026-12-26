@@ -153,9 +153,11 @@ A `source.config.ts` config file has been included, you can customise different 
 
 Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
 
-## sitemap generation
-https://dev.to/rajeshkumaryadavdotcom/how-to-install-and-use-next-sitemap-in-a-nextjs-app-a-step-by-step-guide-114l  
+## Sitemap generation
 
+`pnpm build` generates `/sitemap.xml` from [src/app/sitemap.ts](src/app/sitemap.ts).
+The sitemap includes the homepage and every page returned by Fumadocs.
+Next.js serves it from the build output, so there are no XML files to commit.
 
 ## Learn More
 

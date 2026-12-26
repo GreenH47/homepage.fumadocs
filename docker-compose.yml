@@ -1,7 +1,6 @@
 services:
   home_page:
     image: greenh47/homepage-fumadocs:nextjs
-    command: ["pnpm", "start"]
 
     ports:
       - "127.0.0.1:7000:3000"

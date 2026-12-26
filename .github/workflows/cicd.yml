@@ -1,58 +1,67 @@
-
+name: Build and verify ARM64 image
 
 on:
+  pull_request:
+    branches: [master]
   push:
-    branches:
-      - master
+    branches: [master]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: homepage-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: greenh47/homepage-fumadocs
 
 jobs:
-  homepage-fumadocs:
-    runs-on: ubuntu-latest
-
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
     steps:
-      - name: Checkout code repo
-        uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name:  Register QEMU emulators (arm64, etc.)
-        uses: docker/setup-qemu-action@v4
+      # Run outside the layer cache so new advisories are checked on every build.
+      - name: Audit the lockfile with the project's pinned pnpm
+        run: |
+          docker buildx build --pull --load --target toolchain -t homepage-toolchain .
+          docker run --rm homepage-toolchain pnpm audit --audit-level high
 
-      - name: Spin up a Buildx builder (docker-container driver = multi-arch)
-        uses: docker/setup-buildx-action@v4
+      - name: Build the production image
+        run: |
+          docker buildx build --load --platform linux/arm64 \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$IMAGE:$GITHUB_SHA" .
 
+      - name: Test the image with restricted privileges
+        run: |
+          id=$(docker run -d --cap-drop ALL --security-opt no-new-privileges "$IMAGE:$GITHUB_SHA")
+          trap 'docker logs "$id"; docker rm -f "$id"' EXIT
+          docker exec -i "$id" node --input-type=module < .github/smoke-test.mjs
 
-      - name: Log in to Docker Hub (or GHCR, ACR…)
-        uses: docker/login-action@v4
+      - name: Block high and critical vulnerabilities with available fixes
+        run: |
+          docker image save "$IMAGE:$GITHUB_SHA" -o "$RUNNER_TEMP/image.tar"
+          docker run --rm \
+            --mount "type=bind,src=$RUNNER_TEMP/image.tar,dst=/image.tar,readonly" \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --input /image.tar --scanners vuln --severity HIGH,CRITICAL \
+            --ignore-unfixed --exit-code 1 --no-progress
+
+      - name: Log in to Docker Hub
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: greenh47
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
 
-      - name: Build and push the arm64 image
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          #file: Dockerfile.prod
-          file: Dockerfile
-          platforms: linux/arm64            # your target architecture
-          push: true
-          tags: greenh47/homepage-fumadocs:nextjs
-
-      # - name: Update docker image
-      #   id: update-ec2
-      #   uses: appleboy/ssh-action@master
-      #   with:
-      #     host: ${{ secrets.HOST_IP }}
-      #     username: ubuntu
-      #     key: ${{ secrets.SSH_PRIVATE_KEY }}
-      #     script: |
-      #       cd /home/ubuntu/homepage-fumadocs
-            
-      #       # stop docker compose
-      #       sudo docker compose down home_page
-
-      #       # pull the latest image
-      #       sudo docker compose pull home_page
-
-      #       # start the docker compose
-      #       sudo docker compose up -d home_page
-            
+      - name: Publish the tested image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:nextjs"
+          docker push "$IMAGE:nextjs"

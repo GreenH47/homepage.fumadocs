@@ -1,45 +1,40 @@
-# syntax=docker/dockerfile:1.4
+FROM node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS node-base
 
-########## deps: full install, cached ##########
-FROM --platform=linux/arm64 node:24-bookworm-slim AS deps
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable && corepack prepare pnpm@latest --activate
-
+FROM node-base AS toolchain
 WORKDIR /app
-COPY package.json pnpm-lock.yaml source.config.ts next.config.mjs ./
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
-    pnpm install --frozen-lockfile
+ENV COREPACK_HOME=/opt/corepack \
+    COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
+    NEXT_TELEMETRY_DISABLED=1
 
-########## build: compile Next/Fumadocs ##########
-FROM deps AS build
-WORKDIR /app
-COPY tailwind.config.js postcss.config.mjs next-sitemap.config.js ./
-COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
-    pnpm run build
-RUN pnpm prune --prod
+# Corepack verifies the pnpm version and integrity hash in package.json.
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable pnpm && pnpm --version
 
-########## runtime: slim, prod-only ##########
-FROM --platform=linux/arm64 node:24-bookworm-slim AS runtime
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable && corepack prepare pnpm@latest --activate
+FROM toolchain AS build
+RUN --mount=type=cache,target=/pnpm/store \
+    pnpm install --frozen-lockfile --ignore-scripts --store-dir=/pnpm/store
 
+COPY next.config.mjs source.config.ts tsconfig.json postcss.config.mjs tailwind.config.js ./
+COPY src/ ./src/
+COPY content/docs/ ./content/docs/
+COPY public/ ./public/
+ENV DOCKER_STANDALONE=1
+RUN --mount=type=cache,target=/app/.next/cache \
+    pnpm run postinstall && pnpm run build
+
+FROM node-base AS runtime
 WORKDIR /app
 ENV NODE_ENV=production \
-    NEXT_TELEMETRY_DISABLED=1 \
-    LD_LIBRARY_PATH=/usr/lib:/usr/local/lib \
-    npm_config_ignore_scripts=true
-
-COPY package.json pnpm-lock.yaml source.config.ts next.config.mjs ./
-COPY --from=build --chown=node:node /app/.next        ./.next
-COPY --from=build --chown=node:node /app/public       ./public
-COPY --from=build --chown=node:node /app/.source      ./.
-COPY --from=build --chown=node:node /app/node_modules ./node_modules
-
-EXPOSE 3000
+    HOSTNAME=0.0.0.0 \
+    NEXT_TELEMETRY_DISABLED=1
+# Production runs Node directly and never installs packages.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-v* \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY --from=build /app/public ./public
+# Keep application code root-owned. Only the Next.js cache needs runtime writes.
+RUN mkdir -p .next/cache && chown node:node .next/cache
 USER node
-RUN mkdir -p .next/cache/images
-CMD ["pnpm", "start"]
+EXPOSE 3000
+CMD ["node", "server.js"]
