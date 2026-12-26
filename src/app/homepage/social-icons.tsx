@@ -1,0 +1,22 @@
+import { socialIcons } from '../layout.config';
+import { SOCIAL_LINKS } from './data';
+
+export default function SocialIcons() {
+  return (
+    <ul aria-label="Social links" className="flex gap-2">
+      {SOCIAL_LINKS.map(({ label, url }) => (
+        <li key={url}>
+          <a
+            href={url}
+            aria-label={label}
+            target={url.startsWith('https:') ? '_blank' : undefined}
+            rel="noopener noreferrer"
+            className="flex items-center justify-center rounded-lg p-1.5 transition-colors hover:bg-fd-accent active:bg-fd-muted"
+          >
+            {socialIcons[label]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}

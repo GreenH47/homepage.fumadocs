@@ -1,170 +1,64 @@
-# fumadocs
+# Green Huang’s homepage and technical notes
 
-This is a Next.js application generated with
-[Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+[The homepage](https://greenhuang.com/) and [technical notes](https://greenhuang.com/docs) share a Next.js App Router project. Fumadocs handles the Markdown and MDX pages, navigation and search.
 
-Run development server:
+## Run locally
 
-```bash
-pnpm install
+Use the Node.js version in [`.nvmrc`](.nvmrc) and the pnpm version pinned in [`package.json`](package.json).
 
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-
 ```
 
-Open http://localhost:3000 with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). The install script generates the Fumadocs collection in `.source/`. Edit the files in `content/docs/` to change the notes.
 
-# docker command
-```shell
-docker build --platform linux/arm64 -t greenh47/homepage-fumadocs:nextjs .
-docker run -p 8000:3000 greenh47/homepage-fumadocs:nextjs
-docker push greenh47/homepage-fumadocs:nextjs
+To test the production build, stop the development server and run the following commands. The build needs access to Google Fonts for Inter.
 
-
-docker build --platform linux/arm64 -f Dockerfile.exp -t greenh47/homepage-fumadocs:nextjs .
-docker tag greenh47/homepage-fumadocs:nextjs greenh47/homepage-fumadocs:base
-docker push greenh47/homepage-fumadocs:base
+```sh
+pnpm build
+pnpm start
 ```
 
+## Update the homepage
 
-# Project Structure Overview
+Edit the shared URLs in [`src/app/homepage/data.ts`](src/app/homepage/data.ts). The **Resume** navigation link and **Download Resume** button both use `RESUME_URL` for [Green Huang’s resume (PDF)](https://s3.greenhuang.com/GreenHuang-IT-Support.pdf). If the PDF moves, also update the direct links in this README and the [site-building notes](content/docs/about/about_site_building.md).
 
-This project is a Next.js application using [Fumadocs](https://fumadocs.dev) to host the blog/documentation pages. Below is a breakdown of the main folders and files, explaining their purpose and how they fit into the project.
+`FAVICON_URL` points to the [S3 favicon](https://s3.greenhuang.com/favicon.ico). The browser tab, Apple touch icon and docs logo all use this image. For previews on `localhost` and `127.0.0.1`, [`next.config.mjs`](next.config.mjs) sets `Referrer-Policy: same-origin` because the image host rejects local referrers.
 
----
+| To change | Edit |
+| --- | --- |
+| Homepage metadata and section order | [`src/app/page.tsx`](src/app/page.tsx) |
+| Navigation, contact details, social links, resume and favicon URLs | [`src/app/homepage/data.ts`](src/app/homepage/data.ts) |
+| Social icons and docs navigation layout | [`src/app/layout.config.tsx`](src/app/layout.config.tsx) |
+| Introduction, employment display or contact section | [`src/app/homepage/`](src/app/homepage/) |
+| Skills, jobs, projects or recommendations | [`src/app/homepage/data.ts`](src/app/homepage/data.ts) |
+| Cards, section containers or the email copy button | [`src/app/homepage/components/`](src/app/homepage/components/) |
+| Shared fonts, theme and icon metadata | [`src/app/layout.tsx`](src/app/layout.tsx) |
 
-## Root Files
+The route entry stays in `src/app/page.tsx` so the homepage is served at `/`. Its sections render on the server. Employment uses HTML `<details>` and `<summary>` to reveal older roles. The email copy button is the only homepage component marked `'use client'`. Both the homepage and docs use `next/image` for the [local WeChat SVG](public/images/logos/wechat.svg).
 
-- **`package.json`** Project dependencies, scripts, and metadata.  
+## Publish technical notes
 
-- **`tsconfig.json`** TypeScript configuration for path aliases and compiler options.  
+Add a `.md` or `.mdx` file under [`content/docs/`](content/docs/) with a title and description in its front matter. The [docs index](content/docs/index.mdx) provides the landing page at `/docs`.
 
-- **`next.config.mjs`** Next.js configuration, including MDX and image settings.  
+| Route | Implementation |
+| --- | --- |
+| `/docs` and `/docs/…` | [`src/app/docs/`](src/app/docs/) renders the pages loaded by [`src/lib/source.ts`](src/lib/source.ts). |
+| `/api/search` | [`src/app/api/search/route.ts`](src/app/api/search/route.ts) searches the same collection. |
+| `/sitemap.xml` | [`src/app/sitemap.ts`](src/app/sitemap.ts) includes the homepage and every document at build time. |
 
-- **`source.config.ts`** Fumadocs MDX source configuration and schema definitions.  
+[`source.config.ts`](source.config.ts) defines the collection. [`src/mdx-components.tsx`](src/mdx-components.tsx) configures MDX rendering and image zoom.
 
-- **`postcss.config.mjs`** / **`tailwind.config.js`** Tailwind CSS and PostCSS configuration.  
+## Docker
 
-- **`.eslintrc.json`** ESLint configuration for code quality.  
+Build and run the ARM64 production image locally on an ARM64 host or with emulation enabled.
 
-- **`.gitignore`** Files and folders to exclude from git.  
+```sh
+docker build --platform linux/arm64 -t greenh47/homepage-fumadocs:local .
+docker run --rm -p 127.0.0.1:8000:3000 greenh47/homepage-fumadocs:local
+```
 
----
+The [Dockerfile](Dockerfile) enables Next.js standalone output and runs `node server.js`. The [CI workflow](.github/workflows/cicd.yml) runs [smoke tests](.github/smoke-test.mjs) and scans the image before publishing it on pushes to `master`.
 
-## Content
-
-- **`content/docs/`**  
-  Markdown/MDX files for your blog and documentation.
-  - `index.mdx`: Main docs landing page.
-  - `test.mdx`: Example doc with code blocks and custom components.
-  - `chat/`, `img/`: Subfolders for organizing docs and images.
-
----
-
-## Public
-
-- **`public/`**  
-  Static assets served at the root URL (e.g., images, favicons).
-  - `images/`: Contains all project, logo, and avatar images.
-
----
-
-## Source
-
-- **`src/`**  
-  Main application source code.
-
-### App Directory
-
-- **`src/app/`**  
-  Next.js [App Router](https://nextjs.org/docs/app) structure.
-  - `(home)/`: Home/landing page and layout.
-  - `docs/`: Fumadocs-powered documentation routes.
-  - `api/search/`: Search API endpoint for docs.
-
-### Components
-
-- **`src/components/`**  
-  Reusable UI components.
-  - `data-display/`: Components for displaying data (e.g., project cards, testimonials).
-  - `general/`: General-purpose UI (buttons, typography, theme switcher).
-  - `layout/`: Layout primitives (container, footer, card).
-  - `navigation/`: Navigation components (links).
-  - `sections/`: Page sections (hero, about, skills, work, contact, etc.).
-
-### Hooks
-
-- **`src/hooks/`**  
-  Custom React hooks (e.g., window size, scroll position).
-
-### Lib
-
-- **`src/lib/`**  
-  Utilities, types, and data.
-  - `data.tsx`: Centralized data for projects, skills, testimonials, etc.
-  - `types.ts`: TypeScript types for structured data.
-  - `utils.ts`: Utility functions (e.g., class merging, clipboard).
-  - `providers.tsx`: Context providers (e.g., theme).
-  - `source.ts`: Fumadocs content source loader.
-
-### MDX Components
-
-- **`src/mdx-components.tsx`**  
-  Custom MDX components mapping for Fumadocs rendering.
-
----
-
-## Other
-
-- **`README.md`**  
-  Project overview and getting started instructions.
-
-- **`tree.txt`**  
-  Text-based directory tree for quick reference.
-
----
-
-## How Fumadocs is Used
-
-- All documentation/blog content is written in MDX under `content/docs/`.
-- Fumadocs is configured via `source.config.ts` and integrated in `src/lib/source.ts`.
-- The documentation routes are handled in `src/app/docs/` using Fumadocs UI layouts and page components.
-
----
-
-For more details, see the [README.md](README.md) or explore the
-
-## Explore
-
-In the project, you can see:
-
-- `lib/source.ts`: Code for content source adapter, [`loader()`](https://fumadocs.dev/docs/headless/source-api) provides the interface to access your content.
-- `app/layout.config.tsx`: Shared options for layouts, optional but preferred to keep.
-
-| Route                     | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| `app/(home)`              | The route group for your landing page and other pages. |
-| `app/docs`                | The documentation layout and pages.                    |
-| `app/api/search/route.ts` | The Route Handler for search.                          |
-
-### Fumadocs MDX
-
-A `source.config.ts` config file has been included, you can customise different options like frontmatter schema.
-
-Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
-
-## Sitemap generation
-
-`pnpm build` generates `/sitemap.xml` from [src/app/sitemap.ts](src/app/sitemap.ts).
-The sitemap includes the homepage and every page returned by Fumadocs.
-Next.js serves it from the build output, so there are no XML files to commit.
-
-## Learn More
-
-To learn more about Next.js and Fumadocs, take a look at the following
-resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-  features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Fumadocs](https://fumadocs.vercel.app) - learn about Fumadocs
+To run the published `:nextjs` image with [Docker Compose](docker-compose.yml), use `docker compose up -d`. Compose binds the site to [127.0.0.1:7000](http://127.0.0.1:7000).

@@ -1,15 +1,13 @@
 import type { StaticImageData } from 'next/image';
 
 export type TechDetails = {
-  logo: string | StaticImageData;
-  darkModeLogo?: string | StaticImageData;
+  logo: StaticImageData;
   label: string;
   url: string;
 };
 
 export type ExperienceDetails = {
-  logo: string | StaticImageData;
-  darkModeLogo?: string | StaticImageData;
+  logo: StaticImageData;
   logoAlt: string;
   position: string;
   companyUrl: string;
@@ -23,13 +21,13 @@ export type ProjectDetails = {
   name: string;
   description: string;
   url: string;
-  previewImage: string | StaticImageData;
+  previewImage: StaticImageData;
   technologies: string[];
 };
 
 export type TestimonialDetails = {
   personName: string;
-  personAvatar?: string | StaticImageData;
+  personAvatar: StaticImageData;
   link: string;
   testimonial: string;
   title: string;

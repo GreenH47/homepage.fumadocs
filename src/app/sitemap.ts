@@ -1,12 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { source } from '@/lib/source';
-
-const siteUrl = 'https://greenhuang.com';
+import { SITE_URL } from './homepage/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = source.getPages().map(({ url }) => new URL(url, siteUrl).href);
+  const pages = source.getPages().map(({ url }) => new URL(url, SITE_URL).href);
 
-  return [siteUrl, ...pages].map((url) => ({
+  return [SITE_URL, ...pages].map((url) => ({
     url,
     changeFrequency: 'monthly',
     priority: 0.7,

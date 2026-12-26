@@ -1,10 +1,6 @@
 import { source } from '@/lib/source';
-import {
-  DocsPage,
-  DocsBody,
-  DocsDescription,
-  DocsTitle,
-} from 'fumadocs-ui/page';
+import { DOCS_SOURCE_URL } from '@/app/homepage/data';
+import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/page';
 import { notFound } from 'next/navigation';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/mdx-components';
@@ -16,28 +12,22 @@ function getDoc(slug?: string[]) {
   return page;
 }
 
-export default async function Page(props: {
-  params: Promise<{ slug?: string[] }>;
-}) {
+export default async function Page(props: { params: Promise<{ slug?: string[] }> }) {
   const params = await props.params;
   const page = getDoc(params.slug);
 
   const MDXContent = page.data.body;
 
-
   return (
-    <DocsPage
-        toc={page.data.toc}
-        full={page.data.full}
-    >
+    <DocsPage toc={page.data.toc} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
         <a
-            href={`https://github.com/GreenH47/homepage.fumadocs/tree/master/content/docs/${page.path}`}
-            rel="noreferrer noopener"
-            target="_blank"
-            className="w-fit border rounded-xl p-2 font-medium text-sm text-fd-secondary-foreground bg-fd-secondary transition-colors hover:text-fd-accent-foreground hover:bg-fd-accent"
+          href={`${DOCS_SOURCE_URL}/${page.path}`}
+          rel="noreferrer noopener"
+          target="_blank"
+          className="w-fit border rounded-xl p-2 font-medium text-sm text-fd-secondary-foreground bg-fd-secondary transition-colors hover:text-fd-accent-foreground hover:bg-fd-accent"
         >
           Edit on GitHub
         </a>
@@ -56,9 +46,7 @@ export async function generateStaticParams() {
   return source.generateParams().map(({ slug }) => ({ slug: slug.map(decodeURI) }));
 }
 
-export async function generateMetadata(props: {
-  params: Promise<{ slug?: string[] }>;
-}) {
+export async function generateMetadata(props: { params: Promise<{ slug?: string[] }> }) {
   const params = await props.params;
   const page = getDoc(params.slug);
 

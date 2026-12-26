@@ -1,12 +1,10 @@
 import Image from 'next/image';
 import { ExternalLink } from 'lucide-react';
 
-import { ProjectDetails as ProjectDetailsType } from '@/lib/types';
-import { mergeClasses } from '@/lib/utils';
-import Typography from '@/components/general/typography';
-import Link from '@/components/navigation/link';
-import Tag from '@/components/data-display/tag';
-import Card from '@/components/layout/card';
+import type { ProjectDetails as ProjectDetailsType } from '../types';
+import { mergeClasses } from '../utils';
+import Tag from './tag';
+import Card from './card';
 
 type ProjectDetailsProps = ProjectDetailsType & {
   layoutType: 'default' | 'reverse';
@@ -28,43 +26,43 @@ const ProjectDetails = ({
           'flex items-center justify-center border-gray-100 p-8 max-md:rounded-t-xl md:w-1/2 lg:p-12',
           layoutType === 'default'
             ? 'md:rounded-l-xl md:border-r'
-            : 'md:order-last md:rounded-r-xl md:border-l'
+            : 'md:order-last md:rounded-r-xl md:border-l',
         )}
       >
-        <Link noCustomization href={url} externalLink>
+        <a href={url} target="_blank" rel="noopener noreferrer">
           <Image
             src={previewImage}
             alt={`${name} preview`}
+            sizes="(min-width: 1280px) 480px, (min-width: 768px) 45vw, 90vw"
             className="rounded-xl shadow-lg transition-transform duration-500 md:hover:scale-105"
             style={{ objectFit: 'cover' }}
           />
-        </Link>
+        </a>
       </div>
 
       {/* Content */}
       <div
         className={mergeClasses(
           'flex flex-col gap-6 p-8 md:w-1/2 lg:p-12',
-          layoutType === 'default' ? '' : 'md:order-first'
+          layoutType === 'default' ? '' : 'md:order-first',
         )}
       >
-        <Typography variant="subtitle" className="font-semibold">
-          {name}
-        </Typography>
-        <Typography>{description}</Typography>
+        <h3 className="text-lg font-semibold md:text-xl">{name}</h3>
+        <p className="text-fd-muted-foreground">{description}</p>
         <div className="flex flex-wrap gap-2">
-          {technologies?.map((technology, index) => (
-            <Tag key={index} label={technology} />
+          {technologies.map((technology) => (
+            <Tag key={technology} label={technology} />
           ))}
         </div>
-        <Link
+        <a
           href={url}
-          noCustomization
-          className="self-start rounded-lg p-1.5 hover:bg-gray-50 [&_svg]:stroke-gray-500"
-          externalLink
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View ${name}`}
+          className="self-start rounded-lg p-1.5 text-fd-muted-foreground hover:bg-fd-accent"
         >
           <ExternalLink />
-        </Link>
+        </a>
       </div>
     </Card>
   );
