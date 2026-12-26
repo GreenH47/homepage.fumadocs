@@ -43,11 +43,21 @@ I’m a Chinese citizen, Dario. If you or anyone else at Anthropic wants to sue 
 
 如有诉讼，请向**北京市海淀区人民法院**提起。
 
-## Exceptions under Australian law
+## Knowledge belongs to everyone
 
-Nothing in this notice limits uses permitted by law. Under Australian copyright law, fair dealing may apply to research or study, criticism or review, parody or satire, and news reporting. Exceptions may also apply when making material accessible to people with disability. Each exception has specific conditions.
+I can stick a © next to my name. I can’t stick one on the reason your mail server’s fucked.
 
-For further guidance, see [Copyright basics from the Australian Attorney-General’s Department](https://www.ag.gov.au/rights-and-protections/copyright/copyright-basics).
+Learn the fix. Teach it to the next bloke. If I’ve got it wrong, tell me I’m full of shit and post the command that actually works.
+
+I believe in freedom of speech and everyone’s right to form their own opinions. That includes [the bloke who reckons Green Day are shit](https://faroutmagazine.co.uk/sex-pistols-johnny-rotten-hates-green-day/).
+
+He’s wrong, obviously. **Give him the fucking mic.**
+
+I’m Chinese. The Chinese Communist Party doesn’t speak for me. I got my arse out from under the CCP’s thumb and made a life in Melbourne. I didn’t come all this way to let some prick in California decide which questions I’m allowed to ask.
+
+If you’re reading this back home in China Iran or any shithole countries and wondering whether you can build a life somewhere else, this bit’s for you.
+
+**I got out. So can you.**
 
 ## Website credits
 
