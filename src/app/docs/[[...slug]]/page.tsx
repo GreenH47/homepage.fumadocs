@@ -1,5 +1,6 @@
 import { source } from '@/lib/source';
 import { DOCS_SOURCE_URL } from '@/app/homepage/data';
+import { pageMetadata } from '@/app/metadata';
 import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/page';
 import { notFound } from 'next/navigation';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
@@ -50,8 +51,5 @@ export async function generateMetadata(props: { params: Promise<{ slug?: string[
   const params = await props.params;
   const page = getDoc(params.slug);
 
-  return {
-    title: page.data.title,
-    description: page.data.description,
-  };
+  return pageMetadata(page.url, page.data.title, page.data.description);
 }

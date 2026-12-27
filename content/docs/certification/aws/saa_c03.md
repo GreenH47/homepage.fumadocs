@@ -131,7 +131,7 @@ The main function of AWS EFS is to provide a fully managed and scalable file sys
 |Use Cases 使用案例|Object storage, data archiving, backups, data lakes  <br>对象存储、数据归档、备份、数据湖|Shared file system, content management, web serving  <br>共享文件系统、内容管理、Web 服务|
 ## efs vs ebs vs s3
 [Amazon S3 vs EBS vs EFS](https://tutorialsdojo.com/amazon-s3-vs-ebs-vs-efs/)  
-![](https://s3.greenhuang.com/docs/saa_c03-20230818-1.png)
+![Comparison of EFS, EBS and S3 by storage type, access and use case.](https://s3.greenhuang.com/docs/saa_c03-20230818-1.png)
 # Scalability & High Availability
 ## Scalability
 Scalability in AWS refers to the ability of a system or application to handle an increasing workload by adding or removing resources as needed. AWS provides various services and features that enable organizations to scale their infrastructure and applications as their demand grows.  
@@ -180,7 +180,7 @@ Gateway Load Balancer is designed to provide scalable and highly available load 
 网关负载均衡器旨在为 AWS 基础设施边缘的网络流量提供可扩展且高度可用的负载均衡。它主要侧重于虚拟设备（例如防火墙、入侵检测系统和其他安全设备）与 VPC（虚拟私有云）资源之间的流量负载平衡。 
 
 ## Load balancer compare
-![](https://s3.greenhuang.com/docs/saa_c03-20230818-2.png)
+![Feature comparison of AWS load balancer types.](https://s3.greenhuang.com/docs/saa_c03-20230818-2.png)
 ## Sticky Sessions
 Sticky sessions, also known as session affinity or session persistence, is a feature provided by load balancers in AWS to ensure that subsequent requests from a client are directed to the same backend server or instance that served the initial request. It allows the load balancer to maintain a consistent session between the client and the backend server.  
 粘性会话（也称为会话亲和性或会话持久性）是 AWS 中的负载均衡器提供的一项功能，用于确保来自客户端的后续请求定向到为初始请求提供服务的同一后端服务器或实例。它允许负载均衡器在客户端和后端服务器之间保持一致的会话  
@@ -212,7 +212,7 @@ Amazon RDS Auto Scaling 的工作原理是监控 RDS 实例的性能指标，例
 Read Replicas: Apart from Multi-AZ deployments, RDS also supports creating Read Replicas. Read Replicas are additional instances that replicate data from the primary database in an asynchronous manner. Read Replicas can be created in different AZs to distribute read traffic and improve performance. However, note that Read Replicas are not automatically promoted to a primary database in case of a failure like Multi-AZ deployments.
 只读副本：除了多可用区部署外，RDS 还支持创建只读副本。只读副本是以异步方式从主数据库复制数据的附加实例。可以在不同的可用区中创建只读副本，以分配读取流量并提高性能。但是，请注意，如果发生多可用区部署等故障，只读副本不会自动提升为主数据库。
 ![saa c03 20230724](https://s3.greenhuang.com/docs/saa_c03-20230724.png)
-![](https://s3.greenhuang.com/docs/saa_c03-20230817-1.png)
+![Comparison of Multi-AZ deployments, multi-region deployments and read replicas.](https://s3.greenhuang.com/docs/saa_c03-20230817-1.png)
 ## From Single-AZ to Multi-AZ
 Create a new Multi-AZ RDS instance: From the Amazon RDS console, choose "Launch DB instance". Select the desired database engine, version, and instance specifications. In the "Multi-AZ deployment" section, choose the option to enable Multi-AZ. Configure other settings as per your requirements and launch the new Multi-AZ instance.
 创建新的多可用区 RDS 实例：从 Amazon RDS 控制台中选择“启动数据库实例”。选择所需的数据库引擎、版本和实例规格。在“多可用区部署”部分中，选择启用多可用区的选项。根据您的要求配置其他设置并启动新的多可用区实例
@@ -454,7 +454,7 @@ In this specific example, the policy allows public read access to objects in the
 
 ## S3 Storage Classes Comparison
 ![saa c03 20230807](https://s3.greenhuang.com/docs/saa_c03-20230807.png)
-![](https://s3.greenhuang.com/docs/saa_c03-20230817.png)
+![Lifecycle transitions between S3 storage classes.](https://s3.greenhuang.com/docs/saa_c03-20230817.png)
 ## Lifecycle Rules
 + Transition Actions – configure objects to transition to another storage class 转换操作 – 配置对象以转换到另一个存储类别  
 + Expiration actions – configure objects to expire (delete) after some time 过期操作 – 配置对象在一段时间后过期（删除） 
@@ -613,7 +613,7 @@ AWS SQS 是一种完全托管的消息队列服务，使您能够分离和扩展
 
 ##  Key Differences between AWS SNS and AWS SQS
 ![saa c03 20230808 4](https://s3.greenhuang.com/docs/saa_c03-20230808-4.png)
-![](https://s3.greenhuang.com/docs/saa_c03-20230818.png)
+![Throughput, delivery and ordering differences between standard and FIFO queues.](https://s3.greenhuang.com/docs/saa_c03-20230818.png)
 
 |Key Differences 主要区别|AWS SNS |AWS SQS |
 |---|---|---|
@@ -734,7 +734,7 @@ Like DockerHub, ECR allows you to store, manage, and deploy Docker container ima
 ## Amazon Elastic Kubernetes Service (EKS) 
 In summary, Amazon EKS simplifies the deployment, management, scaling, and operation of Kubernetes clusters. It provides a fully managed and highly available Kubernetes control plane, seamless integration with AWS services, compatibility with the Kubernetes ecosystem, and strong security. These features make EKS an attractive choice for organizations wanting to leverage Kubernetes for deploying containerized applications on AWS.
 总之，Amazon EKS 简化了 Kubernetes 集群的部署、管理、扩展和操作。它提供了一个完全托管且高度可用的 Kubernetes 控制平面、与 AWS 服务的无缝集成、与 Kubernetes 生态系统的兼容性以及强大的安全性。这些功能使 EKS 成为希望利用 Kubernetes 在 AWS 上部署容器化应用程序的组织的有吸引力的选择。
-![](https://s3.greenhuang.com/docs/saa_c03-20230809-2.png)
+![An EKS cluster with worker nodes distributed across availability zones.](https://s3.greenhuang.com/docs/saa_c03-20230809-2.png)
 Amazon EKS does not require a file system. By default, EKS uses Amazon Elastic Block Store (EBS) for persistent storage of your containerized applications. Each worker node in an EKS cluster can have its own EBS volumes attached to it, which can be used to store data persistently.  
 Amazon EKS 不需要文件系统。默认情况下，EKS 使用 Amazon Elastic Block Store （EBS） 对容器化应用程序进行持久存储。EKS 集群中的每个工作线程节点都可以附加自己的 EBS 卷，这些卷可用于持久存储数据。
 However, Kubernetes, the underlying container orchestration system used by EKS, supports various storage options other than EBS, such as network file systems like Amazon EFS or distributed storage systems like Amazon S3. These storage options can be integrated with EKS clusters to meet specific application requirements.  
@@ -744,20 +744,20 @@ However, Kubernetes, the underlying container orchestration system used by EKS, 
 Serverless is a new paradigm in which the developers don’t have to manage servers anymore... They just deploy code  
 Serverless does not mean there are no servers... it means you just don’t manage / provision / see them  
 ## Architecture
-![](https://s3.greenhuang.com/docs/saa_c03-20230813-6.png)
+![API Gateway caches mobile app responses before invoking Lambda.](https://s3.greenhuang.com/docs/saa_c03-20230813-6.png)
 + Using Cognito to generate temporary credentials with STS to access S3 bucket with restricted policy. App users can directly access AWS resources this way. Pattern can be applied to DynamoDB, Lambda...  
 + Caching the reads on DynamoDB using DAX  
 + Caching the REST requests at the API Gateway level  
 + Security for authentication and authorization with Cognito, STS
 
-![](https://s3.greenhuang.com/docs/saa_c03-20230813-7.png)
+![Account creation triggers a welcome email through DynamoDB, Lambda and Amazon SES.](https://s3.greenhuang.com/docs/saa_c03-20230813-7.png)
 + static content being distributed using CloudFront with S3  
 + We enabled DynamoDB streams to trigger a Lambda function The lambda function had an IAM role which could use SES
 
-![](https://s3.greenhuang.com/docs/saa_c03-20230813-8.png)
+![An S3 upload triggers Lambda to generate a thumbnail.](https://s3.greenhuang.com/docs/saa_c03-20230813-8.png)
 
 # AWS API Gateway
-![](https://s3.greenhuang.com/docs/saa_c03-20230813-2.png)
+![API Gateway forwards REST requests to Lambda for DynamoDB operations.](https://s3.greenhuang.com/docs/saa_c03-20230813-2.png)
 API Gateway simplifies the process of creating and managing APIs, abstracting away common operational tasks and ensuring scalability, security, and performance. It is a crucial component in building modern serverless architectures, microservices, and API-driven applications on AWS.  
 API 网关简化了创建和管理 API 的过程，抽象出常见的操作任务，并确保可扩展性、安全性和性能。它是在 AWS 上构建现代无服务器架构、微服务和 API 驱动型应用程序的关键组件。
 
@@ -766,11 +766,11 @@ Amazon Cognito is a fully managed service provided by Amazon Web Services (AWS) 
 Amazon Cognito 是由 Amazon Web Services （AWS） 提供的一项完全托管的服务，可简化向应用程序添加身份验证、授权和用户管理的过程。它为开发人员提供了一个安全且可扩展的用户目录，可以轻松集成到 Web、移动和服务器端应用程序中。 
 User Directories and User Management: Cognito provides a flexible and scalable user directory, known as a User Pool, where you can store and manage user profiles, attributes, and groups. User Pools can be used as a standalone directory or integrated with existing identity systems. You can define custom user attributes and control which attributes are required, read-only, or invite-only. Additionally, Cognito provides APIs and SDKs for user management operations like account confirmation, password resets, and user profile updates.
 用户目录和用户管理：Cognito 提供了一个灵活且可扩展的用户目录，称为用户池，您可以在其中存储和管理用户配置文件、属性和组。用户池可以用作独立目录，也可以与现有身份系统集成。您可以定义自定义用户属性并控制哪些属性是必需的、只读的或仅邀请的。此外，Cognito 还提供用于用户管理操作（如帐户确认、密码重置和用户配置文件更新）的 API 和 SDK。
-![](https://s3.greenhuang.com/docs/saa_c03-20230813-3.png)
+![Cognito user pools authenticate requests through API Gateway or an application load balancer.](https://s3.greenhuang.com/docs/saa_c03-20230813-3.png)
 Secure Token Generation: Cognito issues JSON Web Tokens (JWTs) upon successful authentication, which can be securely passed between your application and backend services to authorize subsequent API requests. These tokens contain user identity information and can be used for secure communication between frontend and backend components.
 安全令牌生成：Cognito 在身份验证成功后颁发 JSON Web 令牌 （JWT），可以在应用程序和后端服务之间安全地传递这些令牌，以授权后续 API 请求。这些令牌包含用户标识信息，可用于前端和后端组件之间的安全通信。
 
-![](https://s3.greenhuang.com/docs/saa_c03-20230813-4.png)
+![Cognito identity pools exchange sign-in tokens for temporary AWS credentials.](https://s3.greenhuang.com/docs/saa_c03-20230813-4.png)
 
 # Database
 ## db type
@@ -831,10 +831,10 @@ Secure Token Generation: Cognito issues JSON Web Tokens (JWTs) upon successful a
 3. Scalability and Performance: DynamoDB is designed to scale horizontally, allowing you to handle large volumes of traffic and massive amounts of data. It automatically partitions and distributes data across multiple servers to provide near-linear scalability. You can increase or decrease throughput capacity based on your application's needs.  
     可扩展性和性能：DynamoDB 旨在水平扩展，使您能够处理大量流量和大量数据。它自动在多个服务器之间分区和分发数据，以提供近乎线性的可扩展性。您可以根据应用程序的需求增加或减少吞吐容量。
 
-![](https://s3.greenhuang.com/docs/saa_c03-20230813.png) 
+![A DynamoDB composite key combines a user ID with a game ID.](https://s3.greenhuang.com/docs/saa_c03-20230813.png)
 ### DynamoDB Accelerator (DAX)
 Help solve read congestion by caching  
-![](https://s3.greenhuang.com/docs/saa_c03-20230813-1.png)  
+![A DAX cluster caches reads between the application and DynamoDB.](https://s3.greenhuang.com/docs/saa_c03-20230813-1.png)
 
 # Data & Analytics
 ## Amazon Athena
@@ -887,7 +887,7 @@ Amazon Redshift 的使用案例：
 - Data archiving and historical analysis: With its columnar storage and compression capabilities, Redshift can efficiently store and analyze historical data for long-term analysis and regulatory compliance.  
     数据归档和历史分析：凭借其列式存储和压缩功能，Redshift 可以有效地存储和分析历史数据，以实现长期分析和法规遵从性。
 
-![](https://s3.greenhuang.com/docs/saa_c03-20230814.png)
+![Data ingestion routes into Redshift through Firehose, S3 and an EC2 client.](https://s3.greenhuang.com/docs/saa_c03-20230814.png)
 Data Transformation: In this step, raw data is transformed into a structured or processed format suitable for analytics or other downstream processes. This process involves activities like cleaning and validating the data, aggregating or summarizing it, performing schema mapping, or adding additional computed columns. Tools like Apache Spark, Python, or SQL can be used for data transformation.
 数据转换：在此步骤中，原始数据被转换为适合分析或其他下游流程的结构化或处理格式。此过程涉及清理和验证数据、聚合或汇总数据、执行架构映射或添加其他计算列等活动。Apache Spark，Python或SQL等工具可用于数据转换。
 
@@ -900,8 +900,8 @@ Data Analysis and Processing: Once data is prepared and integrated, it can be pr
 ## AWS Glue
 Certainly! AWS Glue is a fully managed extract, transform, and load (ETL) service that makes it easy to prepare and load data for analytics. It provides capabilities for discovering, cataloging, and transforming your data, making it ready for analysis and querying.  
 当然！AWS Glue 是一项完全托管的提取、转换和加载 （ETL） 服务，可让您轻松准备和加载用于分析的数据。它提供了用于发现、编目和转换数据的功能，使其可供分析和查询   
-![](https://s3.greenhuang.com/docs/saa_c03-20230815.png)  
-![](https://s3.greenhuang.com/docs/saa_c03-20230815-1.png)  
+![AWS Glue transforms data from S3 and RDS before loading it into Redshift.](https://s3.greenhuang.com/docs/saa_c03-20230815.png)\
+![An S3 upload triggers a Glue job to convert CSV files to Parquet for Athena queries.](https://s3.greenhuang.com/docs/saa_c03-20230815-1.png)
 
 1. Data Catalog: AWS Glue's central component is the Data Catalog, which acts as a metadata repository for all your data assets. It stores metadata about tables, databases, schemas, and connections. The Data Catalog makes it easy to discover and understand your data assets, enabling you to build data-driven applications more efficiently.  
     数据目录：AWS Glue 的核心组件是数据目录，它充当所有数据资产的元数据存储库。它存储有关表、数据库、架构和连接的元数据。通过数据目录，可以轻松发现和了解数据资产，从而更有效地构建数据驱动的应用程序。

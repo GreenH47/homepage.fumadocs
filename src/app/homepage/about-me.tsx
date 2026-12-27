@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import GreenPose from '@/public/images/green-pose.jpg';
+import GreenPose from '@/assets/green-pose.jpg';
 import Tag from './components/tag';
 import Container from './components/container';
 

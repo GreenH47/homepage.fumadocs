@@ -1,7 +1,17 @@
 ---
 title: Homepage changelog
-description: From MkDocs on GitHub Pages to a Next.js portfolio, a Fumadocs blog and the AI-assisted refactor in v4.0.
+description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
+
+## v4.1 · 2026-12-27 · Link fixes, cleanup and SEO
+
+- Fixed 79 broken section links and three broken page links in the Markdown notes.
+- Removed the duplicate [Git guide](../computer-science-note/Git.md) and updated links to the [SC-300 notes](../certification/Microsoft/sc-300/sc-300.md). Both retired URLs now return 404.
+- Sorted jobs by most recent role, shortened the descriptions and corrected the names shown on recommendations.
+- Removed 34 unused images and moved 33 imported images to `src/assets/` to avoid packaging them twice in Docker.
+- Retired the legacy Tailwind configuration and example Dockerfile. Migrated ESLint to flat config and added `pnpm lint`.
+- Updated the homepage title and description, added image alt text and enabled canonical URLs and social previews across the site.
+- Expanded the Docker smoke test to check every sitemap URL, its canonical link and its Open Graph image.
 
 ## v4.0 · 2026-12-26 · AI-assisted refactor
 

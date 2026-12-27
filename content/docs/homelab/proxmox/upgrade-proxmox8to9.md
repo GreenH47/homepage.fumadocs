@@ -7,7 +7,7 @@ description: Run the upgrade checks, switch Debian repositories from Bookworm to
 
 [Upgrade from 8 to 9 - Proxmox VE](https://pve.proxmox.com/wiki/Upgrade_from_8_to_9)  
 
-![](https://s3.greenhuang.com/docs/upgrade-proxmox8to9-20250812.png)
+![Proxmox terminal showing the installed version and pre-upgrade package and kernel checks.](https://s3.greenhuang.com/docs/upgrade-proxmox8to9-20250812.png)
 
 # Proxmox VE 8.4 → 9.x (Debian 12 “bookworm” → 13 “trixie”) Upgrade Notes
 

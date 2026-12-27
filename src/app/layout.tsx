@@ -3,9 +3,11 @@ import { RootProvider } from 'fumadocs-ui/provider';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { FAVICON_URL } from './homepage/data';
+import { FAVICON_URL, SITE_URL } from './homepage/data';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  creator: 'Green Huang',
   icons: { icon: FAVICON_URL, apple: FAVICON_URL },
 };
 

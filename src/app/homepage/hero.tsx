@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { MapPin } from 'lucide-react';
 
-import GreenFullPose from '@/public/images/green-full-pose.jpg';
+import GreenFullPose from '@/assets/green-full-pose.jpg';
 import { RESUME_URL } from './data';
 import SocialIcons from './social-icons';
 import Container from './components/container';

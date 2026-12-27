@@ -151,8 +151,6 @@ we can check on client side that it using AD server's clock.
 **Computer Configuration Policies** = The GPO computer configuration policies apply to the computer, not the user.  
 **计算机配置策略** = GPO 计算机配置策略适用于计算机，而不是用户。
 
-![group policy computer configuration](https://activedirectorypro.com/wp-content/uploads/2022/09/gpo-computer-configuration.webp "gpo-computer-configuration") 
-
 # Create Active Directory Test Environment 
 [Create Active Directory Test Environment (Complete Guide) - Active Directory Pro](https://activedirectorypro.com/create-active-directory-test-environment/) 
 

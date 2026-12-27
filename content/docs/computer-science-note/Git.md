@@ -5,8 +5,8 @@ description: Follow Git examples for moving HEAD, combining branches and choosin
 
 # git reset to removed from the staging area
 
-![](https://s3.greenhuang.com/docs/img/Git-20230428-1.png)
-![](https://s3.greenhuang.com/docs/img/Git-20230428-2.png)
+![Git status lists unmerged paths, staged changes and untracked files.](https://s3.greenhuang.com/docs/img/Git-20230428-1.png)
+![Git status after resolving conflicts, with a merge still in progress.](https://s3.greenhuang.com/docs/img/Git-20230428-2.png)
 # Git branching learning  
 https://learngitbranching.js.org/?demo=&locale=zh_CN  
 
@@ -75,14 +75,14 @@ git bisect: 通过二分查找搜索历史记录
 
 + 建一个到名为 newImage 的分支。
 `git branch newImage`  
-![](https://s3.greenhuang.com/docs/img/branch/1.png)
+![The newImage and main branches both point to C1. The active branch is main.](https://s3.greenhuang.com/docs/img/branch/1.png)
  
 + 往新分支里提交一些东西  
 `git commit`  
 为什么 main 分支前进了，但 newImage 分支还待在原地呢  
 这是因为我们没有“在”这个新分支上，看到 main 分支上的那个星号（*）了吗？这表示当前所在的分支是 main。  
 
-  ![](https://s3.greenhuang.com/docs/img/branch/2.png)
+  ![Committing on main moves it to C2 while newImage stays at C1.](https://s3.greenhuang.com/docs/img/branch/2.png)
  
   
 + Git 我们想要切换到新的分支上  
@@ -91,7 +91,7 @@ git bisect: 通过二分查找搜索历史记录
 `git checkout newImage; git commit`   
 这就对了！我们的修改已经保存到新的分支里了。  
     
-  ![](https://s3.greenhuang.com/docs/img/branch/2.png)
+  ![The main and newImage branches point to separate commits.](https://s3.greenhuang.com/docs/img/branch/2.png)
 
   
 ```
@@ -105,7 +105,7 @@ git checkout bugFix;
 + 我们准备了两个分支，每个分支上各有一个独有的提交。这意味着没有一个分支包含了我们修改的所有内容。  
 咱们通过合并这两个分支来解决这个问题。  
 `git merge bugFix`    
-![](https://s3.greenhuang.com/docs/img/merge/1.png)
+![Merge commit C4 joins the histories of main and bugFix.](https://s3.greenhuang.com/docs/img/merge/1.png)
 
  我们要把 bugFix 合 main 现在指向了一个拥有两个父节点的提交记录。假如从 main 开始沿着箭头向上看，  
  在到达起点的路上会经过所有的提交记录。这意味着 main 包含了对代码库的所有修改。  
@@ -113,7 +113,7 @@ git checkout bugFix;
 + 把 main 分支合并到 bugFix：
 git checkout bugFix; git merge main  
 因为 main 继承自 bugFix，Git 什么都不用做，只是简单地把 bugFix 移动到 main 所指向的那个提交记录
-![](https://s3.greenhuang.com/docs/img/merge/2.png)
+![Both branch pointers point to the merge commit after a fast-forward.](https://s3.greenhuang.com/docs/img/merge/2.png)
   
   
 ```
@@ -130,13 +130,13 @@ git merge bugFix;
 + 把 bugFix 分支里的工作直接移到 main 分支上。使得两个分支的功能按顺序开发，但实际上它们是并行开发的。  
 `git rebase main`  
 现在 bugFix 分支上的工作在 main 的最顶端，同时我们也得到了一个更线性的提交序列  
-![](https://s3.greenhuang.com/docs/img/rebase/1.png)
+![Rebasing bugFix replays its change on top of main.](https://s3.greenhuang.com/docs/img/rebase/1.png)
 
 
 + 切换到了 main 上。把它 rebase 到 bugFix 分支上  
 git rebase bugFix  
 好了！由于 bugFix 继承自 main，所以 Git 只是简单的把 main 分支的引用向前移动了一下而已  
-![](https://s3.greenhuang.com/docs/img/rebase/2.png)
+![A fast-forward moves main to the rebased bugFix commit.](https://s3.greenhuang.com/docs/img/rebase/2.png)
 
   
 ```
@@ -161,7 +161,7 @@ git commit;
 git checkout C2  
 ```
 
-![](https://s3.greenhuang.com/docs/img/head/1.png)
+![Checking out C2 detaches HEAD from main.](https://s3.greenhuang.com/docs/img/head/1.png)
 
 HEAD 指向了 main，随着提交向前移动。
 （这些命令并不是真的在查看 HEAD 指向，如果想看 HEAD 指向，可以通过 cat .git/HEAD 查看， 如果 HEAD 指向的是一个引用，还可以用 git symbolic-ref HEAD 查看它的指向。）  
@@ -170,7 +170,7 @@ HEAD 指向了 main，随着提交向前移动。
 分离的 HEAD 就是让其指向了某个具体的提交记录而不是分支名。在命令执行之前的状态如下所示  
 HEAD -> main -> C1;  HEAD 指向 main， main 指向 C1  
 `git checkout C1` 
- ![](https://s3.greenhuang.com/docs/img/head/2.png)
+ ![HEAD points directly to C1, the parent of the latest commit on main.](https://s3.greenhuang.com/docs/img/head/2.png)
 
 现在变成了HEAD -> C1  
 
@@ -186,7 +186,7 @@ HEAD -> main -> C1;  HEAD 指向 main， main 指向 C1
 所以 main^ 相当于“main 的父节点”。main^^ 是 main 的第二个父节点
 现在咱们切换到 main 的父节点  
 `git checkout main^`  
- ![](https://s3.greenhuang.com/docs/img/head/3.png)
+ ![Checking out the parent of main moves HEAD back one commit.](https://s3.greenhuang.com/docs/img/head/3.png)
  
 多次移动引用参照  
 ```
@@ -196,21 +196,21 @@ git checkout HEAD^;
 git checkout HEAD^  
 ```
 
- ![](https://s3.greenhuang.com/docs/img/head/4.png)
+ ![Following the parent of HEAD moves it one commit up the chain.](https://s3.greenhuang.com/docs/img/head/4.png)
   
 
 + “~”操作符  
 如果你想在提交树中向上移动很多步的话，该操作符后面可以跟一个数字（可选，不跟数字时与 ^ 相同，向上移动一次），指定向上移动多少次。  
 咱们用 ~<num> 一次后退四步。  
 `git checkout HEAD~4`
-![](https://s3.greenhuang.com/docs/img/head/5.png)
+![HEAD moves back four generations to C0.](https://s3.greenhuang.com/docs/img/head/5.png)
 
 
 + 强制修改分支位置  
 移动分支。可以直接使用 -f 选项让分支指向另一个提交。例如:  
 `git branch -f main HEAD~3`  
 上面的命令会将 main 分支强制指向 HEAD 的第 3 级父提交。  
-![](https://s3.greenhuang.com/docs/img/head/6.png)
+![The main branch moves three commits behind the tip of bugFix.](https://s3.greenhuang.com/docs/img/head/6.png)
 
 
 ```
@@ -225,7 +225,7 @@ git checkout C1;
 ## Git Reset
 通过把分支记录回退几个提交记录来实现撤销改动。git reset 向上移动分支，原来指向的提交记录就跟从来没有提交过一样  
 `git reset HEAD~1`
-![](https://s3.greenhuang.com/docs/img/reset/1.png)
+![Reset moves main to the previous commit.](https://s3.greenhuang.com/docs/img/reset/1.png)
    
  Git 把 main 分支移回到 C1；现在我们的本地代码库根本就不知道有 C2 这个提交了。
 （在reset后， C2 所做的变更还在，但是处于未加入暂存区状态。）  
@@ -233,7 +233,7 @@ git checkout C1;
 ## Git revert  
 为了撤销更改并分享给别人，我们需要使用 git revert。  
 `git revert HEAD`  
-![](https://s3.greenhuang.com/docs/img/reset/2.png)
+![Revert adds a new commit that undoes the preceding change.](https://s3.greenhuang.com/docs/img/reset/2.png)
  
 在我们要撤销的提交记录后面居然多了一个新提交！这是因为新提交记录 C2' 引入了更改  
 这些更改刚好是用来撤销 C2 这个提交的。也就是说 C2' 的状态与 C1 是相同的。 

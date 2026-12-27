@@ -14,7 +14,7 @@ FROM toolchain AS build
 RUN --mount=type=cache,target=/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts --store-dir=/pnpm/store
 
-COPY next.config.mjs source.config.ts tsconfig.json postcss.config.mjs tailwind.config.js ./
+COPY next.config.mjs source.config.ts tsconfig.json postcss.config.mjs ./
 COPY src/ ./src/
 COPY content/docs/ ./content/docs/
 COPY public/ ./public/

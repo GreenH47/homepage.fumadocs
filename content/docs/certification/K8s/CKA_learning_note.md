@@ -136,7 +136,7 @@ Now we have a cluster, but who is responsible for managing the cluster? Were is 
 ## Components
 [Kubernetes Components | Kubernetes](https://kubernetes.io/docs/concepts/overview/components/)  
 When you install Kubernetes on a System, you are actually installing the following components. An API Server. An ETCD service. A kubelet service. A Container Runtime, Controllers and Schedulers 当您在系统上安装 Kubernetes 时，您实际上正在安装以下组件。 API 服务器。 ETCD 服务。 kubelet 服务。容器运行时、控制器和调度程序  
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250322.png)  
+![Kubernetes control plane components manage pods distributed across worker nodes.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250322.png)\
 The API server acts as the front-end for kubernetes. The users, management devices, Command line interfaces all talk to the API server to interact with the kubernetes cluster. API 服务器充当 kubernetes 的前端。用户、管理设备、命令行界面都与API服务器通信以与kubernetes集群交互。  
 ### ETCD
 Next is the ETCD key store. ETCD is a distributed reliable key-value store used by kubernetes to store all data used to manage the cluster. Think of it this way, when you have multiple nodes and multiple masters in your cluster, etcd stores all that information on all the nodes in the cluster in a distributed manner. ETCD is responsible for implementing locks within the cluster to ensure there are no conflicts between the Masters 接下来是 ETCD 密钥存储。 ETCD 是 kubernetes 用来存储用于管理集群的所有数据的分布式可靠键值存储。这样想，当集群中有多个节点和多个主节点时，etcd 以分布式方式将所有信息存储在集群中的所有节点上。 ETCD 负责实现集群内部的锁，保证Master之间不发生冲突  
@@ -144,7 +144,7 @@ Next is the ETCD key store. ETCD is a distributed reliable key-value store used 
 ### kube-apiserver
 Kube-apiserver is responsible for **`authenticating`**, **`validating`** requests, **`retrieving`** and **`Updating`** data in ETCD key-value store. In fact kube-apiserver is the only component that interacts directly to the etcd datastore. The other components such as kube-scheduler, kube-controller-manager and kubelet uses the API-Server to update in the cluster in their respective areas.  
 Kube-apiserver 负责对请求进行 **`authenticating`** 、 **`validating`** ，以及 **`retrieving`** 和 **`Updating`** ETCD 键值存储中的数据。实际上，kube-apiserver 是唯一直接与 etcd 数据存储交互的组件。其他组件（如 kube-scheduler、kube-controller-manager 和 kubelet）使用 API-Server 在集群的各自区域中进行更新。
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250322-1.png)
+![A kubectl request passes through the API server, etcd, scheduler and kubelet.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250322-1.png)
 
 ### # Kube Scheduler
 The scheduler is responsible for distributing work or containers across multiple nodes. It looks for newly created containers and assigns them to Nodes. 调度程序负责跨多个节点分配工作或容器。它查找新创建的容器并将它们分配给节点。    
@@ -157,7 +157,7 @@ The controllers are the brain behind orchestration. They are responsible for not
 The container runtime is the underlying software that is used to run containers 容器运行时是用于运行容器的底层软件  
   
 ## Master vs Worker Nodes  
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250104-1.png)  
+![The API server connects the control plane to kubelet and kube-proxy on the worker node.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250104-1.png)\
 The master server has the kube-apiserver and that is what makes it a master 主服务器有 kube-apiserver，这就是它成为主服务器的原因  
 The worker node (or minion) as it is also known, is were the containers are hosted. For example Docker containers, and to run docker containers on a system 工作节点（或 Minion）也称为容器节点。例如 Docker 容器，以及在系统上运行 docker 容器  
 Similarly the worker nodes have the kubelet agent that is responsible for interacting with the master to provide health information of the worker node and carry out actions requested by the master on the worker nodes 类似地，工作节点有 kubelet 代理，负责与主节点交互，提供工作节点的健康信息，并在工作节点上执行主节点请求的操作  
@@ -525,7 +525,7 @@ REVISION  CHANGE-CAUSE
 
 ```
 
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250310.png)  
+![kubectl commands to create, inspect, update, roll back and check a deployment.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250310.png)
 
 ## Namespaces
 [Namespaces | Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)  
@@ -544,7 +544,7 @@ To create the pod with the pod-definition file in another namespace, use the **
 $ kubectl create -f pod-definition.yaml --namespace=dev
 ```
 ## Networking
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250310-1.png)
+![Pods on separate nodes each have their own IP address.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250310-1.png)
 Kubernetes networking is a foundational concept that enables communication between various components in a cluster, as well as with external clients. Here’s an overview of the key elements:Kubernetes 网络是一个基础概念，它支持集群中各个组件以及外部客户端之间的通信。以下是关键元素的概述：
 
 ---
@@ -637,25 +637,25 @@ Pods in Kubernetes are ephemeral; they can be created and destroyed dynamically,
     
 
 ### Types of Kubernetes Services:
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250325.png)
+![Three Kubernetes service types compared side by side — NodePort, ClusterIP and LoadBalancer.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250325.png)
 
 #### ClusterIP (Default):
 Exposes the Service on an internal IP within the cluster, making it accessible only from within the cluster.​[kubernetes.io](https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/)**ClusterIP（默认）：**在集群内的内部 IP 上公开服务，使其只能从集群内部访问。 [​kubernetes.io](https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/)
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-4.png)
+![A proxy sends requests to a cluster service that distributes traffic across three pods.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-4.png)
 #### NodePort: 
 Exposes the Service on the same port of each selected Node in the cluster using NAT, making it accessible from outside the cluster using `<NodeIP>:<NodePort>`.​[kubernetes.io](https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/)**NodePort：**使用 NAT 在集群中每个选定节点的同一端口上公开服务，从而可以使用`<NodeIP>:<NodePort>`从集群外部访问该服务。 [​kubernetes.io](https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/)
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250325-1.png)
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-5.png)
+![A NodePort forwards traffic through a service port to a pod’s target port.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250325-1.png)
+![The same NodePort on three nodes routes incoming traffic through a shared service.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-5.png)
 #### LoadBalancer:
 Creates an external load balancer (if supported by the cloud provider) and assigns a fixed, external IP to the Service.​[kubernetes.io](https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/)**LoadBalancer：**创建一个外部负载均衡器（如果云提供商支持）并为服务分配一个固定的外部 IP。 [​kubernetes.io](https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/)
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-6.png)
+![An external load balancer forwards requests to a service backed by three pods.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-6.png)
 
 #### ExternalName:
 Maps the Service to the contents of the `externalName` field (e.g., `foo.bar.example.com`), by returning a CNAME record with its value.​[kubernetes.io](https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/)**ExternalName：**通过返回带有其值的 CNAME 记录，将服务映射到`externalName`字段的内容（例如`foo.bar.example.com` ）。 [​kubernetes.io](https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/)
 
 **Example of a Service Definition:服务定义示例：**
 
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250310-2.png)
+![NodePort service manifest with port mappings and a pod selector.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250310-2.png)
 
 ```yaml
 apiVersion: v1
@@ -688,7 +688,7 @@ By leveraging Services, Kubernetes ensures that applications remain accessible, 
 ### cluster ip
 [DNS for Services and Pods | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)  
 
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250320.png)  
+![ClusterIP services connect the frontend, backend and Redis pods.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250320.png)\
 ​In Kubernetes, a **ClusterIP** service is the default method for exposing applications internally within a cluster. It provides a stable internal IP address, allowing pods to communicate with each other without exposing the service outside the cluster. ​[LinkedIn](https://www.linkedin.com/pulse/clusterip-service-kubernetes-christopher-adamson-jvy3c)在 Kubernetes 中， **ClusterIP**服务是集群内部公开应用程序的默认方法。它提供稳定的内部 IP 地址，允许 Pod 相互通信，而无需将服务暴露在集群外部。 [​LinkedIn](https://www.linkedin.com/pulse/clusterip-service-kubernetes-christopher-adamson-jvy3c)
 
 **Key Characteristics of ClusterIP Services: ClusterIP 服务的主要特点：**
@@ -713,20 +713,20 @@ spec :
 ```
 
 ### loadbalancer
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250320-1.png)
+![A load balancer routes external traffic to frontend pods that reach the backend through a service.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250320-1.png)
 A **LoadBalancer** service in Kubernetes automatically provisions an external load balancer (usually provided by a cloud provider) to distribute incoming traffic across your application's pods. This type of service assigns an external IP address that can be used to access your application from outside the cluster. It’s especially useful in production environments where you need to expose your application to the internet without manual load balancer configuration.Kubernetes 中的**LoadBalancer**服务会自动配置外部负载均衡器（通常由云提供商提供），以在应用程序的 Pod 之间分配传入流量。此类服务会分配一个外部 IP 地址，可用于从集群外部访问应用程序。它在生产环境中特别有用，因为您需要在无需手动配置负载均衡器的情况下将应用程序暴露给互联网。
 
 ## Difference between replicaset & deployment & service
 - **ReplicaSet:副本集：**  
     This object is responsible for maintaining a stable set of replica Pods running at any given time. Its main job is to ensure that a specified number of pod replicas are active, restarting any that fail.此对象负责维护一组稳定的 Pod 副本，这些副本在任何给定时间都处于运行状态。其主要工作是确保指定数量的 Pod 副本处于活动状态，并重新启动任何发生故障的 Pod 副本。
-    ![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-1.png)
+    ![A ReplicaSet manifest defines a pod template, a selector and three replicas.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-1.png)
     
 - **Deployment:部署：**  
     A Deployment builds on the ReplicaSet. It provides declarative updates to Pods and ReplicaSets, which means you can easily roll out new versions of your application, roll back to previous versions, and manage updates without downtime. Essentially, a Deployment creates and manages a ReplicaSet behind the scenes.Deployment 建立在 ReplicaSet 之上。它为 Pod 和 ReplicaSet 提供声明式更新，这意味着您可以轻松推出应用程序的新版本、回滚到以前的版本以及管理更新而无需停机。本质上，Deployment 在后台创建和管理 ReplicaSet。
     
 - **Service:服务：**  
     While ReplicaSets and Deployments focus on running your application, a Service defines a stable network endpoint for accessing a group of Pods. It abstracts away the dynamic nature of Pods (which might be created or destroyed) by providing a consistent IP address and DNS name, often also load-balancing traffic across the Pods.虽然 ReplicaSet 和 Deployment 专注于运行您的应用程序，但 Service 定义了一个稳定的网络端点来访问一组 Pod。它通过提供一致的 IP 地址和 DNS 名称来抽象 Pod 的动态特性（可能会被创建或销毁），通常还会在 Pod 之间进行流量负载平衡。
-    ![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-2.png)
+    ![Matching selectors connect a service to pods with the corresponding labels.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-2.png)
     
 
 In summary, a ReplicaSet ensures the right number of Pods are running; a Deployment manages those ReplicaSets and handles application updates; and a Service provides reliable network access to your Pods.总之，ReplicaSet 确保运行正确数量的 Pod；Deployment 管理这些 ReplicaSet 并处理应用程序更新；Service 为您的 Pod 提供可靠的网络访问。
@@ -736,7 +736,7 @@ In summary, a ReplicaSet ensures the right number of Pods are running; a Deploym
 [Kubernetes API Concepts | Kubernetes](https://kubernetes.io/docs/reference/using-api/api-concepts/)  
 ### Labels and Selectors
 Labels and Selectors are standard methods to group things together. 标签和选择器是将事物分组在一起的标准方法。Labels are properties attached to each item. 标签是附加在每个项目上的属性。
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326.png)
+![A pod manifest assigns app and function labels.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326.png)
 Via a _label selector_, the client/user can identify a set of objects. The label selector is the core grouping primitive in Kubernetes.  通过_标签选择器_ ，客户端/用户可以识别一组对象。标签选择器是 Kubernetes 中的核心分组原语。
 ### Taints and Tolerations
 Node affinity is a property of Pods that attracts them to a set of nodes (either as a preference or a hard requirement). Taints are the opposite -- they allow a node to repel a set of pods.节点亲和性 是 Pod 的属性，可将它们吸引到一组节点（作为偏好或硬性要求）。 污点则相反 - 它们允许节点排斥一组 Pod。
@@ -784,7 +784,7 @@ means that if a node is tainted with `app=blue` and has the effect `NoSchedule`,
 [Assigning Pods to Nodes | Kubernetes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/)  
 `nodeSelector` is the simplest recommended form of node selection constraint. You can add the `nodeSelector` field to your Pod specification and specify the [node labels](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#built-in-node-labels) you want the target node to have. Kubernetes only schedules the Pod onto nodes that have each of the labels you specify.  
 `nodeSelector` 是最简单的推荐节点选择约束形式。您可以将 `nodeSelector` 字段添加到 Pod 规范中，并指定 您希望目标节点具有的[节点标签](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#built-in-node-labels) 。Kubernetes 仅将 Pod 调度到具有您指定的每个标签的节点上。
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-3.png)
+![A node selector matches a pod to a node labelled for large workloads.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-3.png)
 ### Node Affinity
 ```yaml
 apiVersion: apps/v1
@@ -823,7 +823,7 @@ When you specify the resource request for containers in a Pod, the kube-schedule
 By default, k8s sets resource limits to 1 CPU and 512Mi of memory 默认情况下，k8s 将资源限制设置为 1 个 CPU 和 512Mi 内存  
 ### DaemonSet
 DaemonSets are like replicasets, as it helps in to deploy multiple instances of pod. But it runs one copy of your pod on each node in your cluster. DaemonSet 类似于副本集，因为它有助于部署 pod 的多个实例。但它会在集群中的每个节点上运行 pod 的一个副本。
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-7.png)
+![DaemonSets place a pod on each eligible node alongside other workloads.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250326-7.png)
 Some typical uses of a DaemonSet are:
 DaemonSet 的一些典型用途包括：
 - running a cluster storage daemon on every node 在每个节点上运行集群存储守护进程  
@@ -845,7 +845,7 @@ An admission controller is a piece of code that intercepts requests to the Kuber
 Admission control mechanisms may be _validating_, _mutating_, or both. Mutating controllers may modify the data for the resource being modified; validating controllers may not.  
 准入控制机制可能是_验证_ 、 _变更_或两者兼而有之。变更控制器可能会修改正在修改的资源的数据；验证控制器则不会。  
 
-![](https://s3.greenhuang.com/docs/img/cka/admission-control-phases.svg)
+![Sequence of admission checks between an API request and storage in etcd.](https://s3.greenhuang.com/docs/img/cka/admission-control-phases.svg)
 ## Logging and Monitoring 
 [Resource metrics pipeline | Kubernetes](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/)
 [Tools for Monitoring Resources | Kubernetes](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-usage-monitoring/)  
@@ -856,7 +856,7 @@ kubectl top node
 kubectl logs webapp-1
 ```
 
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250327-2.png)
+![Resource metrics flow from the kubelet through Metrics Server to clients and autoscalers.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250327-2.png)
 
 ## Application Lifecycle Management
 [Deployments | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)  
@@ -1121,7 +1121,7 @@ $ curl -v -k http://master-node-ip:6443/api/v1/pods -u "user1:password123"
 ### TLS
 The two primary requirements are to have all the various services within the cluster to use server certificates and all clients to use client certificates to verify they are who they say they are.
 两个主要要求是让集群内的所有各种服务使用服务器证书，并让所有客户端使用客户端证书来验证他们的身份。 
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250401.png)  
+![A certificate authority issues client and server certificates for Kubernetes components.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250401.png)\
 ```shell
 ## ## Certificate Authority (CA)
 # Generate Keys
@@ -1211,8 +1211,8 @@ $ echo "<certificate>" |base64 --decode
 Client uses the certificate file and key to query the kubernetes Rest API for a list of pods using curl.
 客户端使用证书文件和密钥通过 curl 向 kubernetes Rest API 查询 pod 列表。
 
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250406-1.png)    
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250406-2.png)  
+![Kubeconfig contexts pair clusters with users.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250406-1.png)\
+![Example kubeconfig file with cluster, context and user entries.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250406-2.png)
 
 ```shell
 # We can move these information to a configuration file called kubeconfig. And the specify this file as the kubeconfig option in the command. 我们可以把这些信息移动到一个名为 kubeconfig 的配置文件中。并在命令中将此文件指定为 kubeconfig 选项。
@@ -1240,14 +1240,14 @@ $ kubectl config use-context prod-user@production
 The kubernetes API is grouped into multiple such groups based on their purpose. Such as one for APIs, one for healthz, metrics and logs etc.
 kubernetes API 根据其用途分为多个这样的组。例如一个用于 APIs ，一个用于 healthz ， metrics 和 logs 等。
 The core group - Where all the functionality exists 核心组 - 所有功能所在的位置  
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250406-3.png)
+![Core Kubernetes resources available under the /api/v1 endpoint.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250406-3.png)
 The Named group - More organized and going forward all the newer features are going to be made available to these named groups. 命名组 - 更加有组织，并且未来所有较新的功能都将提供给这些命名组。  
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250406-4.png)
+![Named API groups organised by group, version, resource and operation.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250406-4.png)
 ### Authorization
 [Authorization | Kubernetes](https://kubernetes.io/docs/reference/access-authn-authz/authorization/)  
 Kubernetes authorization of API requests takes place within the API server. The API server evaluates all of the request attributes against all policies, potentially also consulting external services, and then allows or denies the request.
 Kubernetes 对 API 请求的授权在 API 服务器内进行。API 服务器会根据所有策略评估所有请求属性，可能还会咨询外部服务，然后允许或拒绝该请求。
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250406-5.png)
+![Different kubectl permissions for administrators, developers and automated clients.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250406-5.png)
 There are different authorization mechanisms supported by kubernetes  kubernetes 支持不同的授权机制
 - Node Authorization  节点授权
 - Attribute-based Authorization (ABAC)  基于属性的授权 (ABAC)
@@ -1498,7 +1498,7 @@ A StorageClass provides a way for administrators to describe the classes of stor
 StorageClass 为管理员提供了一种描述其提供的存储类别的方法。不同的类别可能映射到服务质量级别、备份策略或集群管理员确定的任意策略。Kubernetes 本身对于类别代表什么并无意见。
 Now we have a Storage Class, So we no longer to define Persistent Volume. It will create automatically when a Storage Class is created. It's called Dynamic Provisioning.
 现在我们有了存储类，所以我们不再需要定义持久卷。当创建存储类时，它将自动创建。这称为动态配置 。
-![](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250408.png)
+![A storage class dynamically provisions a volume when a pod requests storage through a claim.](https://s3.greenhuang.com/docs/img/cka/CKA_learning_note-20250408.png)
 
 ## Cluster Networking
 [Cluster Networking | Kubernetes](https://kubernetes.io/docs/concepts/cluster-administration/networking/)  

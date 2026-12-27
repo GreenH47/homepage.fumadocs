@@ -4,7 +4,6 @@
 !pnpm-lock.yaml
 !next.config.mjs
 !postcss.config.mjs
-!tailwind.config.js
 !source.config.ts
 !tsconfig.json
 !src/**

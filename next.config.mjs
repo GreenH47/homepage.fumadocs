@@ -19,7 +19,13 @@ const config = {
   },
 
   images: {
-    remotePatterns: [{ protocol: 'https', hostname: 's3.greenhuang.com', pathname: '/**' }],
+    remotePatterns: [
+      new URL('https://s3.greenhuang.com/docs/**'),
+      new URL('https://assets.leetcode.com/uploads/**'),
+      new URL('https://s3-lc-upload.s3.amazonaws.com/uploads/2018/07/17/question_11.jpg'),
+      new URL('https://img-c.udemycdn.com/redactor/raw/practice_test_question/*.png'),
+      new URL('https://i.imgur.com/X4arWge.jpg'),
+    ],
   },
 };
 

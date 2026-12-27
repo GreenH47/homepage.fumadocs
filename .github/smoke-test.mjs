@@ -32,11 +32,18 @@ for (const path of ['/docs', '/api/search?query=Proxmox', '/sitemap.xml']) {
     assert(paths.includes('/') && paths.includes('/docs'));
     assert(paths.some((p) => p.startsWith('/docs/')));
 
-    // Catch double-encoded slugs for filenames containing spaces.
-    for (const encoded of paths.filter((p) => p.includes('%'))) {
-      const page = await fetch(origin + encoded, { signal: AbortSignal.timeout(15_000) });
-      await page.body?.cancel();
-      assert.equal(page.status, 200, encoded);
+    // A stale URL must fail even if it redirects to a working page.
+    for (const url of urls) {
+      const page = await fetch(origin + url.pathname, {
+        redirect: 'manual',
+        signal: AbortSignal.timeout(15_000),
+      });
+      assert.equal(page.status, 200, url.pathname);
+      const html = await page.text();
+      const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+      assert.ok(canonical, `Missing canonical URL for ${url.pathname}`);
+      assert.equal(new URL(canonical).href, url.href, url.pathname);
+      assert.match(html, /<meta property="og:image" content="https:\/\//, url.pathname);
     }
   }
   console.log(path, response.status);
