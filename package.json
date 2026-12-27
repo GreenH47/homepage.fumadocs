@@ -10,6 +10,7 @@
     "dev": "next dev --webpack",
     "lint": "eslint .",
     "start": "next start",
+    "sync:images": "node scripts/sync-note-images.mjs",
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {

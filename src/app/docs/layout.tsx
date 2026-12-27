@@ -1,6 +1,6 @@
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
-import { baseOptions, logo } from '@/app/layout.config';
+import { baseOptions, logo, MobileBlogLink } from '@/app/layout.config';
 import { source } from '@/lib/source';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -8,15 +8,17 @@ export default function Layout({ children }: { children: ReactNode }) {
     <DocsLayout
       {...baseOptions}
       tree={source.pageTree}
+      sidebar={{ prefetch: false }}
       nav={{
         title: (
           <>
             {logo}
-            <span className="font-medium [.uwu_&]:hidden max-md:hidden">
-              Green Huang&apos;s homepage
+            <span className="md:font-medium [.uwu_&]:hidden">
+              Green Huang<span className="max-md:hidden">&apos;s homepage</span>
             </span>
           </>
         ),
+        children: <MobileBlogLink className="md:hidden" />,
         transparentMode: 'top',
       }}
     >

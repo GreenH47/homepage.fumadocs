@@ -2,6 +2,23 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
+#nd-page article {
+  overflow-wrap: anywhere;
+}
+
+/* Keep wide code and tables scrollable inside their own containers. */
+#nd-page .prose :is(pre, table) {
+  overflow-wrap: normal;
+}
+
+/* Skip layout and paint for offscreen blocks in long notes. */
+@media screen {
+  #nd-page .prose :is(figure.shiki, div:has(> table)) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 16rem;
+  }
+}
+
 #nd-home-layout {
   --color-fd-border: color-mix(in srgb, var(--color-fd-foreground) 18%, var(--color-fd-background));
   --color-fd-muted-foreground: color-mix(

@@ -1,6 +1,7 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { CONTACT_LINKS, FAVICON_URL, GITHUB_URL, HOME_LINKS, WECHAT_ICON_URL } from './homepage/data';
 
 export const socialIcons = {
@@ -22,6 +23,18 @@ export const homeLinks: BaseLayoutProps['links'] = [
     url: GITHUB_URL,
   },
 ];
+
+export function MobileBlogLink({ className }: { className: string }) {
+  return (
+    <Link
+      href="/docs"
+      prefetch={false}
+      className={`ms-3 inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium hover:bg-fd-accent ${className}`}
+    >
+      Blog
+    </Link>
+  );
+}
 
 export const baseOptions: BaseLayoutProps = {
   githubUrl: GITHUB_URL,

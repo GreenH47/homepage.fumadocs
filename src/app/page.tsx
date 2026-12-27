@@ -1,6 +1,6 @@
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { pageMetadata } from './metadata';
-import { homeLinks } from './layout.config';
+import { homeLinks, MobileBlogLink } from './layout.config';
 import HeroSection from './homepage/hero';
 import AboutMeSection from './homepage/about-me';
 import SkillsSection from './homepage/skills';
@@ -19,7 +19,7 @@ export const metadata = pageMetadata(
 export default function HomePage() {
   return (
     <HomeLayout
-      nav={{ title: 'Green Huang' }}
+      nav={{ title: 'Green Huang', children: <MobileBlogLink className="sm:hidden" /> }}
       links={homeLinks}
       themeSwitch={{ mode: 'light-dark-system' }}
     >

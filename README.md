@@ -13,5 +13,9 @@ pnpm dev
 
 Open [localhost:3000](http://localhost:3000) or [localhost:3000/docs](http://localhost:3000/docs).
 
+After adding screenshots to a note, run `pnpm sync:images` and include the updated
+`src/lib/note-image-sizes.json` with the note. Only new image URLs are fetched.
+If you replace a screenshot at the same URL, remove its entry before syncing.
+
 - [Setup, production builds and Docker](content/docs/about/about_site_building.md)
 - [Homepage changelog](content/docs/about/about_changelog.md)

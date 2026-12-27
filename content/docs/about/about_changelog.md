@@ -3,6 +3,15 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v4.4 · 2026-12-28 · Mobile blog and faster notes
+
+- Added a Blog link beside my name in the mobile header. Tap my name to return to the homepage from any note.
+- Made long links and inline code wrap on narrow screens. Wide tables and code blocks scroll within the article.
+- Added image dimensions so the browser can reserve space for screenshots as the page loads. Screenshots load at a size suited to the screen and open at full resolution when tapped.
+- Deferred rendering of offscreen code blocks and tables. The sidebar now waits until you select a note before loading it.
+- Checked all 100 pages at four screen widths. At 320px, the number of pages that scrolled sideways fell from 19 to zero.
+- In a local mobile Lighthouse test, the [FIT5046 notes](../Uni-course-notes/fit5046.md) transferred 638 KiB on first load, down from 1,094 KiB.
+
 ## v4.3 · 2026-12-27 · Dark mode and mobile optimisation
 
 - Set the site to follow the device theme by default. The homepage now lets visitors choose Light, Dark or System and remembers their choice.

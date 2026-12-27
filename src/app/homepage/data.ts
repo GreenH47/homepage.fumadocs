@@ -32,7 +32,7 @@ export const ABOUT_IMAGE = sizedImage('green-pose.jpg?v=20261227', 1024, 1536);
 export const WECHAT_ICON_URL = imageUrl('logos/wechat.svg?v=20261227');
 
 export const HOME_LINKS = [
-  { text: 'Blog', url: '/docs', active: 'nested-url' as const },
+  { text: 'Blog', url: '/docs', active: 'nested-url' as const, on: 'nav' as const },
   { text: 'Resume', url: RESUME_URL },
   { text: 'About', url: '#about' },
   { text: 'Employment', url: '#employment' },
