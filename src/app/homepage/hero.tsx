@@ -21,10 +21,10 @@ const HeroSection = () => (
 
       <div className="col-span-full flex min-w-0 flex-col gap-6 md:col-span-1 md:self-start md:gap-8">
         <p className="text-fd-muted-foreground">
-          I’m an IT Support Engineer at Swazzy Pty Ltd, a managed service provider in Melbourne.
-          I handle Level 1 and 2 support requests remotely and at client sites.
-          I set up Windows devices and Microsoft 365 accounts for new starters, fix sign-in
-          problems and troubleshoot networks and phone systems.
+          My background is in IT support and networking. I’ve provided Level 1 and 2 support,
+          from setting up Windows devices and Microsoft 365 accounts to troubleshooting
+          Wi-Fi and VPN connections. I also run a homelab where I experiment with Proxmox
+          and Kubernetes and write about what I learn.
         </p>
 
         <div className="flex flex-col gap-2">

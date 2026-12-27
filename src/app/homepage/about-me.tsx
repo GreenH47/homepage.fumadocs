@@ -20,7 +20,7 @@ const AboutMeSection = () => (
 
       <div className="flex min-w-0 flex-col gap-6">
         <h3 className="text-2xl font-bold tracking-[-0.02em] md:text-3xl">
-          How I work with clients
+          How I troubleshoot
         </h3>
 
         <p className="text-fd-muted-foreground">
@@ -30,9 +30,9 @@ const AboutMeSection = () => (
         </p>
 
         <p className="text-fd-muted-foreground">
-          I use Atera and Splashtop to work through problems remotely, explaining each step
-          in plain language. When a fix needs someone on site, I coordinate with technicians
-          and cablers, keep the client updated and record the fix in the ticket.
+          I’ve used Atera and Splashtop for remote support and worked with technicians
+          and cablers on site. I explain each step in plain language, keep people updated
+          and document the fix.
         </p>
 
         <p className="text-fd-muted-foreground">

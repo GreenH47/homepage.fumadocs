@@ -13,8 +13,8 @@ export default function ContactSection() {
           <Tag label="Get in touch" />
         </h2>
         <p className="max-w-xl text-center text-lg font-bold md:text-xl">
-          Looking for an IT Support Engineer in Melbourne? Get in touch about a role,
-          a project or a question about my lab.
+          Feel free to get in touch about a role, a project or anything I’ve shared
+          from my homelab.
         </p>
       </div>
 

@@ -12,8 +12,8 @@ import Footer from './homepage/footer';
 
 export const metadata = pageMetadata(
   '/',
-  'Green Huang | IT Support Engineer in Melbourne',
-  'Green Huang provides Level 1 and 2 IT support in Melbourne across Microsoft 365, Windows, Entra ID, Active Directory, networking and VoIP.',
+  'Green Huang | IT Support, Networking and Homelab',
+  'Green Huang is based in Melbourne and has experience in Level 1 and 2 IT support, Windows, Microsoft 365 and networking. He writes about Proxmox and Kubernetes in his homelab.',
 );
 
 export default function HomePage() {

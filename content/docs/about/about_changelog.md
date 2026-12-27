@@ -3,18 +3,15 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
-## v4.4 · 2026-12-27 · Homepage introduction and skills
-
-- Updated the introduction and About me section to reflect my Level 1 and 2 IT support work in Melbourne. Added my Monash degree, AWS and Kubernetes certifications, and a link to my Proxmox lab.
-- Grouped the skills by where I use them, from client support and networking to homelab projects, automation and web development.
-- Added VoIP and a short explanation for each of the 24 skills. Select an icon, name or description to open a guide to that technology.
-
 ## v4.3 · 2026-12-27 · Dark mode and mobile optimisation
 
 - Set the site to follow the device theme by default. The homepage now lets visitors choose Light, Dark or System and remembers their choice.
 - Improved text contrast and added borders between sections and around cards in both themes. Kept the skills icons transparent and brightened the dark parts of the AWS and Proxmox logos in dark mode.
 - Moved the portrait beside the introduction on phones to bring the résumé button higher up the page. Adjusted the skills grid, cards and contact details to fit narrow screens.
 - Added smaller image sizes for portraits, logos and avatars. In a local test at 390px wide with a 2× display, the homepage hero image dropped from 108 KB to 17 KB.
+- Updated the introduction and About me section to reflect my Level 1 and 2 IT support work in Melbourne. Added my Monash degree, AWS and Kubernetes certifications, and a link to my Proxmox lab.
+- Grouped the skills by where I use them, from client support and networking to homelab projects, automation and web development.
+- Added VoIP and a short explanation for each of the 24 skills. Select an icon, name or description to open a guide to that technology.
 
 ## v4.2 · 2026-12-27 · S3 images
 
