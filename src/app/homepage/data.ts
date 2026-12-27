@@ -1,50 +1,29 @@
 import type { ExperienceDetails, ProjectDetails, TechDetails, TestimonialDetails } from './types';
 
-// Skill logos. References: https://www.svgrepo.com/vectors/bash/ and https://worldvectorlogo.com/
-import activeDirectoryLogo from '@/assets/skills-logo/logo-active-directory.svg';
-import awsLogo from '@/assets/skills-logo/logo-aws.svg';
-import bashLogo from '@/assets/skills-logo/logo-bash.svg';
-import dockerLogo from '@/assets/skills-logo/logo-docker.svg';
-import documentationLogo from '@/assets/skills-logo/logo-documentation.svg';
-import entraLogo from '@/assets/skills-logo/logo-entra.svg';
-import exchangeLogo from '@/assets/skills-logo/logo-exchange.svg';
-import kubernetesLogo from '@/assets/skills-logo/logo-kubernetes.svg';
-import linuxLogo from '@/assets/skills-logo/logo-linux.svg';
-import m365Logo from '@/assets/skills-logo/logo-m365.svg';
-import n8nLogo from '@/assets/skills-logo/logo-n8n.svg';
-import networkingLogo from '@/assets/skills-logo/logo-networking.svg';
-import nextjsLogo from '@/assets/logos/icon-nextjs.svg';
-import pcRepairLogo from '@/assets/skills-logo/logo-pc-repair.png';
-import postgresqlLogo from '@/assets/logos/icon-postgresql.svg';
-import proxmoxLogo from '@/assets/skills-logo/logo-proxmox.svg';
-import pythonLogo from '@/assets/skills-logo/logo-python.svg';
-import rmmLogo from '@/assets/skills-logo/logo-rmm.svg';
-import shopifyLogo from '@/assets/skills-logo/logo-shopify.svg';
-import ticketingLogo from '@/assets/skills-logo/logo-ticketing.svg';
-import windowsLogo from '@/assets/skills-logo/logo-windows.svg';
-import windowsServerLogo from '@/assets/skills-logo/logo-winserver.svg';
-import wordpressLogo from '@/assets/skills-logo/logo-wordpress.svg';
+const S3_URL = 'https://s3.greenhuang.com';
 
-// Employer logos
-import kingdomTechnologyLogo from '@/assets/work-logo/KingdomTechnology.png';
-import ozworldLogo from '@/assets/work-logo/ozworld.jpg';
-import ransLogo from '@/assets/work-logo/rans.png';
-import swazzyLogo from '@/assets/work-logo/swazzy.png';
+function imageUrl(path: string) {
+  return `${S3_URL}/public/images/${path}`;
+}
 
-// Project and recommendation images
-import danielAvatar from '@/assets/reference-logo/daniel-miao.jpg';
-import homelabPreview from '@/assets/project/project-proxmox.png';
-import jingshengAvatar from '@/assets/reference-logo/jingsheng-chang.jpg';
-import rajAvatar from '@/assets/reference-logo/raj-sachdev.jpg';
+// Supply intrinsic dimensions so Next.js can reserve space before each image loads.
+function sizedImage(path: string, width: number, height: number) {
+  return { src: imageUrl(path), width, height };
+}
 
 // Shared site URLs
 export const SITE_URL = 'https://greenhuang.com';
-export const FAVICON_URL = 'https://s3.greenhuang.com/favicon.ico';
-export const OPEN_GRAPH_IMAGE_URL = 'https://s3.greenhuang.com/green-opengraph.png';
-export const RESUME_URL = 'https://s3.greenhuang.com/GreenHuang-IT-Support.pdf';
+export const FAVICON_URL = `${S3_URL}/favicon.ico`;
+export const OPEN_GRAPH_IMAGE_URL = `${S3_URL}/green-opengraph.png`;
+export const RESUME_URL = `${S3_URL}/GreenHuang-IT-Support.pdf`;
 export const GITHUB_URL = 'https://github.com/GreenH47';
 export const DOCS_SOURCE_URL = `${GITHUB_URL}/homepage.fumadocs/tree/master/content/docs`;
 export const FUMADOCS_URL = 'https://github.com/fuma-nama/fumadocs';
+
+// These files replaced older images at the same CDN paths.
+export const HERO_IMAGE = sizedImage('green-full-pose.jpg?v=20261227', 1024, 1536);
+export const ABOUT_IMAGE = sizedImage('green-pose.jpg?v=20261227', 1024, 1536);
+export const WECHAT_ICON_URL = imageUrl('logos/wechat.svg?v=20261227');
 
 export const HOME_LINKS = [
   { text: 'Blog', url: '/docs', active: 'nested-url' as const },
@@ -61,143 +40,144 @@ export const EMAIL_URL = `mailto:${CONTACT_EMAIL}`;
 export const CONTACT_LINKS = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/greenhuang/' },
   { label: 'Email', url: EMAIL_URL },
-  { label: 'WeChat', url: 'https://s3.greenhuang.com/wechat-card.png' },
+  { label: 'WeChat', url: `${S3_URL}/wechat-card.png` },
 ] as const;
 
 export const SOCIAL_LINKS = [{ label: 'GitHub', url: GITHUB_URL }, ...CONTACT_LINKS] as const;
 
+// Skill logos. References: https://www.svgrepo.com/vectors/bash/ and https://worldvectorlogo.com/
 export const TECHNOLOGIES: TechDetails[] = [
   // Core Microsoft / IT Support
   {
     label: 'Windows',
-    logo: windowsLogo,
+    logo: imageUrl('skills-logo/logo-windows.svg'),
     url: 'https://learn.microsoft.com/en-us/windows/',
   },
   {
     label: 'Windows Server',
-    logo: windowsServerLogo,
+    logo: imageUrl('skills-logo/logo-winserver.svg'),
     url: 'https://learn.microsoft.com/en-us/windows-server/',
   },
   {
     label: 'Active Directory',
-    logo: activeDirectoryLogo,
+    logo: imageUrl('skills-logo/logo-active-directory.svg'),
     url: 'https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview',
   },
   {
     label: 'Entra ID',
-    logo: entraLogo,
+    logo: imageUrl('skills-logo/logo-entra.svg'),
     url: 'https://learn.microsoft.com/en-us/entra/identity/',
   },
   {
     label: 'Microsoft 365',
-    logo: m365Logo,
+    logo: imageUrl('skills-logo/logo-m365.svg'),
     url: 'https://learn.microsoft.com/en-us/microsoft-365/?view=o365-worldwide',
   },
   {
     label: 'Exchange Online',
-    logo: exchangeLogo,
+    logo: imageUrl('skills-logo/logo-exchange.svg'),
     url: 'https://learn.microsoft.com/en-us/exchange/exchange-online',
   },
 
   // ITSM / MSP tooling
   {
     label: 'Ticketing',
-    logo: ticketingLogo,
+    logo: imageUrl('skills-logo/logo-ticketing.svg'),
     url: 'https://www.atlassian.com/software/jira/service-management/ticketing-software',
   },
   {
     label: 'RMM',
-    logo: rmmLogo,
+    logo: imageUrl('skills-logo/logo-rmm.svg'),
     url: 'https://en.wikipedia.org/wiki/Remote_monitoring_and_management',
   },
   {
     label: 'Documentation',
-    logo: documentationLogo,
+    logo: imageUrl('skills-logo/logo-documentation.svg'),
     url: 'https://www.atlassian.com/software/confluence',
   },
   {
     label: 'n8n',
-    logo: n8nLogo,
+    logo: imageUrl('skills-logo/logo-n8n.svg'),
     url: 'https://docs.n8n.io/',
   },
 
   // Infrastructure / Cloud
   {
     label: 'Networking',
-    logo: networkingLogo,
+    logo: imageUrl('skills-logo/logo-networking.svg'),
     url: 'https://learn.microsoft.com/en-us/training/modules/network-fundamentals/',
   },
   {
     label: 'Linux',
-    logo: linuxLogo,
+    logo: imageUrl('skills-logo/logo-linux.svg'),
     url: 'https://www.linuxfoundation.org/',
   },
   {
     label: 'Proxmox',
-    logo: proxmoxLogo,
+    logo: imageUrl('skills-logo/logo-proxmox.svg?v=20261227'),
     url: 'https://www.proxmox.com/en/',
   },
   {
     label: 'Docker',
-    logo: dockerLogo,
+    logo: imageUrl('skills-logo/logo-docker.svg'),
     url: 'https://docs.docker.com/',
   },
   {
     label: 'Kubernetes',
-    logo: kubernetesLogo,
+    logo: imageUrl('skills-logo/logo-kubernetes.svg'),
     url: 'https://kubernetes.io/docs/home/',
   },
   {
     label: 'PostgreSQL',
-    logo: postgresqlLogo,
+    logo: imageUrl('logos/icon-postgresql.svg'),
     url: 'https://www.postgresql.org/docs/',
   },
   {
     label: 'AWS',
-    logo: awsLogo,
+    logo: imageUrl('skills-logo/logo-aws.svg'),
     url: 'https://docs.aws.amazon.com/',
   },
 
   // Scripting
   {
     label: 'Bash',
-    logo: bashLogo,
+    logo: imageUrl('skills-logo/logo-bash.svg'),
     url: 'https://www.gnu.org/software/bash/',
   },
   {
     label: 'Python',
-    logo: pythonLogo,
+    logo: imageUrl('skills-logo/logo-python.svg'),
     url: 'https://docs.python.org/',
   },
 
   // Web / Platforms
   {
     label: 'Next.js',
-    logo: nextjsLogo,
+    logo: imageUrl('logos/icon-nextjs.svg'),
     url: 'https://nextjs.org/docs',
   },
   {
     label: 'WordPress',
-    logo: wordpressLogo,
+    logo: imageUrl('skills-logo/logo-wordpress.svg'),
     url: 'https://developer.wordpress.org/',
   },
   {
     label: 'Shopify',
-    logo: shopifyLogo,
+    logo: imageUrl('skills-logo/logo-shopify.svg'),
     url: 'https://shopify.dev/docs',
   },
 
   // Hardware
   {
     label: 'PC Repair',
-    logo: pcRepairLogo,
+    logo: imageUrl('skills-logo/logo-pc-repair.png'),
     url: 'https://www.comptia.org/en/certifications/a/',
   },
 ];
 
 export const EXPERIENCES: ExperienceDetails[] = [
   {
-    logo: swazzyLogo,
+    logo: sizedImage('work-logo/swazzy.png', 500, 500),
     logoAlt: 'Swazzy Synergy logo',
     position: 'Swazzy Synergy – IT Support Engineer',
     companyUrl: 'https://swazzy.support/',
@@ -213,7 +193,7 @@ export const EXPERIENCES: ExperienceDetails[] = [
   },
 
   {
-    logo: kingdomTechnologyLogo,
+    logo: sizedImage('work-logo/KingdomTechnology.png', 614, 607),
     logoAlt: 'Kingdom Technology logo',
     position: 'Kingdom Technology – Front-End Developer Intern',
     companyUrl: 'https://kingdomtechnology.framer.website/',
@@ -228,7 +208,7 @@ export const EXPERIENCES: ExperienceDetails[] = [
   },
 
   {
-    logo: ransLogo,
+    logo: sizedImage('work-logo/rans.png', 200, 200),
     logoAlt: 'RANS Australia logo',
     position: 'RANS Australia – Website Development and Maintenance Intern',
     companyUrl: 'https://rans.com.au',
@@ -243,7 +223,7 @@ export const EXPERIENCES: ExperienceDetails[] = [
   },
 
   {
-    logo: ozworldLogo,
+    logo: sizedImage('work-logo/ozworld.jpg', 225, 225),
     logoAlt: 'Ozworld logo',
     position: 'Ozworld Timber Flooring – Warehouse Assistant',
     companyUrl: 'https://ozworld.com.au',
@@ -267,7 +247,7 @@ export const PROJECTS: ProjectDetails[] = [
       'Automated nightly backups to Backblaze B2 with restic and achieved a recovery time objective of under 30 minutes. ' +
       'Configured WireGuard on the router and set up role-based access for remote management.',
     url: 'https://www.linkedin.com/posts/greenhuang_homelab-proxmox-activedirectory-activity-7328042741685202944-O529',
-    previewImage: homelabPreview,
+    previewImage: sizedImage('project/project-proxmox.png', 2544, 1401),
     technologies: ['Proxmox', 'Kubernetes', 'Prometheus', 'Grafana', 'Hardware', 'Jenkins'],
   },
 ];
@@ -275,7 +255,7 @@ export const PROJECTS: ProjectDetails[] = [
 export const TESTIMONIALS: TestimonialDetails[] = [
   {
     personName: 'Jingsheng Chang',
-    personAvatar: jingshengAvatar,
+    personAvatar: sizedImage('reference-logo/jingsheng-chang.jpg', 460, 460),
     link: 'https://www.linkedin.com/in/jingsheng-chang-2216381b4/',
     title: 'Co-founder – CPU Education',
     testimonial:
@@ -283,7 +263,7 @@ export const TESTIMONIALS: TestimonialDetails[] = [
   },
   {
     personName: 'Daniel Miao',
-    personAvatar: danielAvatar,
+    personAvatar: sizedImage('reference-logo/daniel-miao.jpg', 640, 640),
     link: 'https://www.linkedin.com/in/daniel-miao-4aa82515a/',
     title: 'Managing Director – Ozworld Timber Flooring',
     testimonial:
@@ -298,7 +278,7 @@ export const TESTIMONIALS: TestimonialDetails[] = [
 
   {
     personName: 'Raj Sachdev',
-    personAvatar: rajAvatar,
+    personAvatar: sizedImage('reference-logo/raj-sachdev.jpg', 640, 640),
     link: 'https://www.linkedin.com/in/raj-sachdev-9997b0120/',
     title: 'Business Development Manager – RANS Australia',
     testimonial:

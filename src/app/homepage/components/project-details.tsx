@@ -31,7 +31,7 @@ const ProjectDetails = ({
       >
         <a href={url} target="_blank" rel="noopener noreferrer">
           <Image
-            src={previewImage}
+            {...previewImage}
             alt={`${name} preview`}
             sizes="(min-width: 1280px) 480px, (min-width: 768px) 45vw, 90vw"
             className="rounded-xl shadow-lg transition-transform duration-500 md:hover:scale-105"

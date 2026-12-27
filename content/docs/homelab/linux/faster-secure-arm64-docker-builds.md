@@ -73,7 +73,6 @@ RUN --mount=type=cache,target=/pnpm/store \
 COPY next.config.mjs source.config.ts tsconfig.json postcss.config.mjs ./
 COPY src/ ./src/
 COPY content/docs/ ./content/docs/
-COPY public/ ./public/
 ENV DOCKER_STANDALONE=1
 RUN --mount=type=cache,target=/app/.next/cache \
     pnpm run postinstall && pnpm run build
@@ -89,7 +88,7 @@ There are three different kinds of reuse here.
 
 A fresh GitHub-hosted runner starts with a fresh builder. I saw `CACHED` on the toolchain steps because the audit had already built them **in the same job**. This workflow doesn’t export a cache between pushes. If I want to measure that next, I’ll compare two Markdown-only changes using [Docker’s external cache options](https://docs.docker.com/build/cache/optimize/).
 
-I also switched [`.dockerignore`](https://github.com/GreenH47/homepage.fumadocs/blob/120d68e97e80d5b9d52eb3c6cd9b1fd2bed013cf/.dockerignore) to an allowlist. Only the manifests, config files, source, docs and public assets go to the builder. I exclude environment files, keys and Obsidian settings inside those directories too. The build context went from 16.70 MB to 16.41 MB. I’d keep the allowlist for the files it keeps out. Saving 0.29 MB hardly explains a ten-minute difference.
+I also switched [`.dockerignore`](https://github.com/GreenH47/homepage.fumadocs/blob/120d68e97e80d5b9d52eb3c6cd9b1fd2bed013cf/.dockerignore) to an allowlist. Only the manifests, config files, source and docs now go to the builder. I exclude environment files, keys and Obsidian settings inside those directories too. The build context went from 16.70 MB to 16.41 MB. I’d keep the allowlist for the files it keeps out. Saving 0.29 MB hardly explains a ten-minute difference.
 
 ## Why I stopped shipping the compiler
 
@@ -120,7 +119,6 @@ The runtime stage starts again from the pinned Node base. I remove the bundled p
 ```dockerfile
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
-COPY --from=build /app/public ./public
 
 RUN mkdir -p .next/cache && chown node:node .next/cache
 USER node
@@ -130,7 +128,7 @@ CMD ["node", "server.js"]
 
 Two details are easy to miss.
 
-1. Standalone output leaves `public` and `.next/static` for you to copy. A working homepage with missing CSS or broken images is still a broken site.
+1. Copy `.next/static` separately so the browser can load the CSS and JavaScript. Sites with local files in `public` also need to copy that directory. This homepage now loads its images from S3.
 2. My [Compose file](https://github.com/GreenH47/homepage.fumadocs/blob/120d68e97e80d5b9d52eb3c6cd9b1fd2bed013cf/docker-compose.yml) used to override the image command with `pnpm start`. I removed that line. Otherwise Compose would ask a package manager I’d just deleted to start the server.
 
 The old runtime copied the application with `--chown=node:node`. Now root owns the code and the server runs as `node`. I give it write access to `.next/cache` so the image optimiser can do its job.

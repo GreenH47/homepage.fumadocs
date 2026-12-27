@@ -12,7 +12,7 @@ Return the number of **good** nodes in the binary tree.
 
 **Example 1: 示例 1：**
 
-**![Four highlighted nodes meet the path maximum condition in the tree rooted at 3.](https://assets.leetcode.com/uploads/2020/04/02/test_sample_1.png)**
+**![Four highlighted nodes meet the path maximum condition in the tree rooted at 3.](https://s3.greenhuang.com/docs/others/test_sample_1.png)**
 
 **Input:** root = [3,1,4,3,null,1,5]
 **Output:** 4
@@ -24,7 +24,7 @@ Node 3 -> (3,1,3) is the maximum value in the path.
 
 **Example 2: 示例 2：**
 
-**![The node with value 2 is smaller than its ancestors. The other three nodes meet the condition.](https://assets.leetcode.com/uploads/2020/04/02/test_sample_2.png)**
+**![The node with value 2 is smaller than its ancestors. The other three nodes meet the condition.](https://s3.greenhuang.com/docs/others/test_sample_2.png)**
 
 **Input:** root = [3,3,null,4,2]
 **Output:** 3

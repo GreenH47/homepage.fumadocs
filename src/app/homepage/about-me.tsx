@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import GreenPose from '@/assets/green-pose.jpg';
+import { ABOUT_IMAGE } from './data';
 import Tag from './components/tag';
 import Container from './components/container';
 
@@ -16,7 +16,7 @@ const AboutMeSection = () => (
       <div className="flex justify-center md:order-first md:justify-end">
         <div className="relative h-[380px] w-[320px] md:h-[460px] md:w-[380px] lg:h-[520px] lg:w-[440px]">
           <Image
-            src={GreenPose}
+            {...ABOUT_IMAGE}
             alt="Full-pose of Green"
             sizes="(min-width: 1024px) 400px, (min-width: 768px) 340px, 280px"
             className="absolute z-10 h-[360px] w-[280px] border-8 border-current max-md:left-5 md:right-0 md:top-0 md:h-[420px] md:w-[340px] lg:h-[480px] lg:w-[400px]"

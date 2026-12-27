@@ -3,6 +3,12 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v4.2 · 2026-12-27 · S3 images
+
+- Moved 34 homepage images to S3 and centralised their URLs in `src/app/homepage/data.ts`. Added versioned URLs for both portraits and the WeChat and Proxmox icons to bypass older cached copies.
+- Updated 12 image links across the LeetCode and SC-300 notes to use 11 files under `s3.greenhuang.com/docs/others/`. Removed the three previous image sources from the Next.js configuration.
+- Removed the last local logo and the Docker steps that copied `public/`. The smoke test now checks image optimisation using an image from the homepage.
+
 ## v4.1 · 2026-12-27 · Link fixes, cleanup and SEO
 
 - Fixed 79 broken section links and three broken page links in the Markdown notes.

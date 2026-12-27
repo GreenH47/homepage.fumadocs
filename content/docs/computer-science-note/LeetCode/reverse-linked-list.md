@@ -8,14 +8,14 @@ Given the `head` of a singly linked list, reverse the list, and return _the r
 
 **Example 1: 示例 1：**
 
-![Reversing the list from 1 through 5 makes 5 the head and 1 the tail.](https://assets.leetcode.com/uploads/2021/02/19/rev1ex1.jpg)
+![Reversing the list from 1 through 5 makes 5 the head and 1 the tail.](https://s3.greenhuang.com/docs/others/rev1ex1.jpg)
 
 **Input:** head = [1,2,3,4,5]
 **Output:** [5,4,3,2,1]
 
 **Example 2: 示例 2：**
 
-![Reversing two nodes changes their order from 1, 2 to 2, 1.](https://assets.leetcode.com/uploads/2021/02/19/rev1ex2.jpg)
+![Reversing two nodes changes their order from 1, 2 to 2, 1.](https://s3.greenhuang.com/docs/others/rev1ex2.jpg)
 
 **Input:** head = [1,2]
 **Output:** [2,1]

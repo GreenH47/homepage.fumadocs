@@ -1,13 +1,17 @@
-import type { StaticImageData } from 'next/image';
+type SizedImage = {
+  src: string;
+  width: number;
+  height: number;
+};
 
 export type TechDetails = {
-  logo: StaticImageData;
+  logo: string;
   label: string;
   url: string;
 };
 
 export type ExperienceDetails = {
-  logo: StaticImageData;
+  logo: SizedImage;
   logoAlt: string;
   position: string;
   companyUrl: string;
@@ -21,13 +25,13 @@ export type ProjectDetails = {
   name: string;
   description: string;
   url: string;
-  previewImage: StaticImageData;
+  previewImage: SizedImage;
   technologies: string[];
 };
 
 export type TestimonialDetails = {
   personName: string;
-  personAvatar: StaticImageData;
+  personAvatar: SizedImage;
   link: string;
   testimonial: string;
   title: string;

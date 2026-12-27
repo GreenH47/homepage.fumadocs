@@ -4,6 +4,20 @@ import { setTimeout as delay } from 'node:timers/promises';
 assert.notEqual(process.getuid(), 0, 'The server must run as a non-root user');
 
 const origin = 'http://127.0.0.1:3000';
+
+async function checkImageOptimisation(html) {
+  // Exercise Sharp with an image the homepage actually serves.
+  const src = html.match(/<img\b[^>]*\ssrc="(\/_next\/image\?[^"]+)"/)?.[1];
+  assert.ok(src, 'Homepage has no optimised image');
+  const url = new URL(src.replaceAll('&amp;', '&'), origin);
+  url.searchParams.set('w', '64');
+  const image = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+  assert.equal(image.status, 200, 'Image optimisation failed');
+  assert.match(image.headers.get('content-type'), /^image\//);
+  assert((await image.arrayBuffer()).byteLength > 0);
+  console.log('Image optimisation', image.status);
+}
+
 const deadline = Date.now() + 60_000;
 while (true) {
   try {
@@ -40,6 +54,7 @@ for (const path of ['/docs', '/api/search?query=Proxmox', '/sitemap.xml']) {
       });
       assert.equal(page.status, 200, url.pathname);
       const html = await page.text();
+      if (url.pathname === '/') await checkImageOptimisation(html);
       const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
       assert.ok(canonical, `Missing canonical URL for ${url.pathname}`);
       assert.equal(new URL(canonical).href, url.href, url.pathname);
@@ -48,13 +63,3 @@ for (const path of ['/docs', '/api/search?query=Proxmox', '/sitemap.xml']) {
   }
   console.log(path, response.status);
 }
-
-// Exercise Sharp and the writable image cache using a local asset.
-const image = await fetch(
-  origin + '/_next/image?url=%2Fimages%2Fwork-logo%2Fjinhuan.png&w=64&q=75',
-  { signal: AbortSignal.timeout(15_000) },
-);
-assert.equal(image.status, 200, 'Image optimisation failed');
-assert.match(image.headers.get('content-type'), /^image\//);
-assert((await image.arrayBuffer()).byteLength > 0);
-console.log('Image optimisation', image.status);

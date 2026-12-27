@@ -1,8 +1,7 @@
 import Image from 'next/image';
 import { MapPin } from 'lucide-react';
 
-import GreenFullPose from '@/assets/green-full-pose.jpg';
-import { RESUME_URL } from './data';
+import { HERO_IMAGE, RESUME_URL } from './data';
 import SocialIcons from './social-icons';
 import Container from './components/container';
 
@@ -13,7 +12,7 @@ const HeroSection = () => (
       <div className="flex items-center justify-center md:order-last md:flex-grow md:justify-end">
         <div className="relative h-[300px] w-[280px] md:h-[360px] md:w-[320px]">
           <Image
-            src={GreenFullPose}
+            {...HERO_IMAGE}
             alt="Headshot of Green Huang"
             sizes="(min-width: 768px) 280px, 240px"
             preload

@@ -90,7 +90,11 @@ The **Resume** link in the navigation and **Download Resume** in the introductio
 
 The root layout uses `FAVICON_URL` from the same file for the browser tab and Apple touch icon. The docs logo uses [that same image on S3](https://s3.greenhuang.com/favicon.ico).
 
-`src/app/layout.config.tsx` pairs the social links with their icons. The homepage and docs display the WeChat icon with `next/image` using `public/images/logos/wechat.svg`. Selecting the icon opens my WeChat contact card.
+`src/app/homepage/data.ts` builds URLs under `https://s3.greenhuang.com/public/images/` for the portraits, skill icons, employer logos, recommendation photos, project preview and WeChat icon. Next.js resizes the photos and PNGs using their original dimensions. Browsers load the SVGs directly from S3.
+
+`src/app/layout.config.tsx` pairs the social links with their icons. Selecting the WeChat icon on the homepage or in the docs opens the WeChat contact card.
+
+The LeetCode and SC-300 notes reference images under `https://s3.greenhuang.com/docs/others/`. Keep the filename and capitalisation consistent with the uploaded file. When replacing an image at the same URL, clear the CDN cache or add a version query such as `?v=20261227`. Next.js checks the query string against `images.remotePatterns` in `next.config.mjs` before optimising a remote image.
 
 ## Search and sitemap
 

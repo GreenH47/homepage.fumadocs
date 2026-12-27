@@ -13,7 +13,7 @@ A **root-to-leaf** path is a path starting from the root and ending at any lea
 
 **Example 1: 示例 1：**
 
-![The paths 5, 4, 11, 2 and 5, 8, 4, 5 both sum to 22.](https://assets.leetcode.com/uploads/2021/01/18/pathsumii1.jpg)
+![The paths 5, 4, 11, 2 and 5, 8, 4, 5 both sum to 22.](https://s3.greenhuang.com/docs/others/pathsumii1.jpg)
 
 **Input:** root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22
 **Output:** [[5,4,11,2],[5,8,4,5]]
@@ -23,7 +23,7 @@ A **root-to-leaf** path is a path starting from the root and ending at any lea
 
 **Example 2: 示例 2：**
 
-![Neither path from the root 1 to its children 2 and 3 sums to 5.](https://assets.leetcode.com/uploads/2021/01/18/pathsum2.jpg)
+![Neither path from the root 1 to its children 2 and 3 sums to 5.](https://s3.greenhuang.com/docs/others/pathsum2.jpg)
 
 **Input:** root = [1,2,3], targetSum = 5
 **Output:** []

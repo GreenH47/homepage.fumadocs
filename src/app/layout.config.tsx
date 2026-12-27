@@ -1,14 +1,14 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import Image from 'next/image';
-import { CONTACT_LINKS, FAVICON_URL, GITHUB_URL } from './homepage/data';
+import { CONTACT_LINKS, FAVICON_URL, GITHUB_URL, WECHAT_ICON_URL } from './homepage/data';
 
 export const socialIcons = {
   GitHub: <Github />,
   LinkedIn: <Linkedin />,
   Email: <Mail />,
   WeChat: (
-    <Image src="/images/logos/wechat.svg" alt="" width={24} height={24} className="dark:invert" />
+    <Image src={WECHAT_ICON_URL} alt="" width={24} height={24} className="dark:invert" />
   ),
 };
 
