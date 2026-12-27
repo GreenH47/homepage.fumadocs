@@ -1,3 +1,5 @@
+import type { LucideIcon } from 'lucide-react';
+
 type SizedImage = {
   src: string;
   width: number;
@@ -5,8 +7,9 @@ type SizedImage = {
 };
 
 export type TechDetails = {
-  logo: string;
+  logo: string | LucideIcon;
   label: string;
+  description: string;
   url: string;
   invertInDarkMode?: boolean;
 };

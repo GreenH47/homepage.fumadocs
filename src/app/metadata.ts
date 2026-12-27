@@ -17,7 +17,7 @@ export function pageMetadata(path: string, title: string, description?: string):
           url: OPEN_GRAPH_IMAGE_URL,
           width: 1224,
           height: 595,
-          alt: 'Green Huang, IT Support & Network Engineer specialising in Microsoft 365, Azure and networking',
+          alt: 'Green Huang, IT Support Engineer in Melbourne',
         },
       ],
     },

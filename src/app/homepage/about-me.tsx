@@ -20,31 +20,30 @@ const AboutMeSection = () => (
 
       <div className="flex min-w-0 flex-col gap-6">
         <h3 className="text-2xl font-bold tracking-[-0.02em] md:text-3xl">
-          Curious about me? Here you have it:
+          How I work with clients
         </h3>
 
         <p className="text-fd-muted-foreground">
-          I&apos;m a curious and dedicated IT support engineer with a background in full-stack
-          development. After starting my career building web applications, I discovered that my true
-          passion lies in IT infrastructure and support. I find great satisfaction in resolving
-          technical issues—whether I&apos;m imaging a fleet of new Windows 11 laptops or
-          troubleshooting a tricky network outage—and helping people stay productive.
+          When someone can’t open a shared drive, I help them work out where access is
+          breaking down. That can mean checking their VPN connection, their group membership
+          in Active Directory or the permissions on a Windows Server file share.
         </p>
 
         <p className="text-fd-muted-foreground">
-          In my work I emphasize clear communication and documentation, writing knowledge base
-          articles and keeping tickets up to date so solutions are shared with the whole team. I
-          also enjoy the challenge of learning new technologies and refining processes to make IT
-          support more efficient. At home, I experiment with new tools in my lab, setting up
-          switches and VLANs or even running a Kubernetes cluster to broaden my skills beyond the
-          helpdesk.
+          I use Atera and Splashtop to work through problems remotely, explaining each step
+          in plain language. When a fix needs someone on site, I coordinate with technicians
+          and cablers, keep the client updated and record the fix in the ticket.
         </p>
 
         <p className="text-fd-muted-foreground">
-          As an aspiring network engineer, I&apos;m continuously building on my IT support
-          foundation to take on larger network projects. I thrive on hands-on problem solving and
-          never stop learning—whether it&apos;s earning new certifications or exploring the latest
-          cloud services.
+          I completed a Master of Information Technology at Monash University in 2023.
+          I earned my AWS Certified Solutions Architect – Associate certification that year
+          and my Certified Kubernetes Administrator (CKA) certification in 2025. At home,
+          I use my{' '}
+          <a href="#projects" className="underline underline-offset-4">
+            Proxmox lab
+          </a>{' '}
+          to test networking, backups and Kubernetes deployments.
         </p>
       </div>
     </div>

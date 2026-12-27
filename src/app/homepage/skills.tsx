@@ -1,27 +1,32 @@
-import { TECHNOLOGIES } from './data';
+import { LAB_AND_WEB_SKILLS, SUPPORT_SKILLS } from './data';
 import Tag from './components/tag';
 import TechDetails from './components/tech-details';
 import Container from './components/container';
 
-const SkillsSection = () => {
+const skillGroups = [
+  { title: 'IT support and networking', skills: SUPPORT_SKILLS },
+  { title: 'Homelab, automation and web development', skills: LAB_AND_WEB_SKILLS },
+];
+
+export default function SkillsSection() {
   return (
     <Container id="Skills">
-      <div className="flex flex-col items-center gap-4">
-        <h2>
-          <Tag label="Skills" />
-        </h2>
-        <p className="max-w-xl text-center text-lg font-bold md:text-xl">
-          The skills, tools and technologies I am really good at:
-        </p>
-      </div>
+      <h2 className="self-center">
+        <Tag label="Skills" />
+      </h2>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(6.75rem,1fr))] gap-x-2 gap-y-6 sm:grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] md:gap-y-8">
-        {TECHNOLOGIES.map((technology) => (
-          <TechDetails {...technology} key={technology.label} />
-        ))}
-      </div>
+      {skillGroups.map(({ title, skills }) => (
+        <div key={title}>
+          <h3 className="mb-6 text-center text-lg font-bold text-balance md:text-xl">{title}</h3>
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:grid-cols-4 md:gap-8 xl:grid-cols-6">
+            {skills.map((skill) => (
+              <li key={skill.label}>
+                <TechDetails {...skill} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </Container>
   );
-};
-
-export default SkillsSection;
+}

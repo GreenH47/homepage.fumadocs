@@ -1,3 +1,4 @@
+import { PhoneCall } from 'lucide-react';
 import type { ExperienceDetails, ProjectDetails, TechDetails, TestimonialDetails } from './types';
 
 const S3_URL = 'https://s3.greenhuang.com';
@@ -51,134 +52,155 @@ export const CONTACT_LINKS = [
 export const SOCIAL_LINKS = [{ label: 'GitHub', url: GITHUB_URL }, ...CONTACT_LINKS] as const;
 
 // Skill logos. References: https://www.svgrepo.com/vectors/bash/ and https://worldvectorlogo.com/
-export const TECHNOLOGIES: TechDetails[] = [
-  // Core Microsoft / IT Support
+export const SUPPORT_SKILLS: TechDetails[] = [
   {
     label: 'Windows',
+    description: 'Operating system for desktop PCs and laptops',
     logo: imageUrl('skills-logo/logo-windows.svg'),
-    url: 'https://learn.microsoft.com/en-us/windows/',
+    url: 'https://www.learnfree.org/series/windows-basics',
   },
   {
     label: 'Windows Server',
+    description: 'Hosts shared files, printers and network services',
     logo: imageUrl('skills-logo/logo-winserver.svg'),
-    url: 'https://learn.microsoft.com/en-us/windows-server/',
+    url: 'https://learn.microsoft.com/en-us/windows-server/get-started/overview',
   },
   {
     label: 'Active Directory',
+    description: 'Manages users and computers on a company network',
     logo: imageUrl('skills-logo/logo-active-directory.svg'),
     url: 'https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview',
   },
   {
-    label: 'Entra ID',
+    label: 'Microsoft Entra ID',
+    description: 'Controls sign-ins and access to cloud apps',
     logo: imageUrl('skills-logo/logo-entra.svg'),
-    url: 'https://learn.microsoft.com/en-us/entra/identity/',
+    url: 'https://www.microsoft.com/en-au/security/business/identity-access/microsoft-entra-id',
   },
   {
     label: 'Microsoft 365',
+    description: 'Work apps for email, meetings and shared files',
     logo: imageUrl('skills-logo/logo-m365.svg'),
-    url: 'https://learn.microsoft.com/en-us/microsoft-365/?view=o365-worldwide',
+    url: 'https://www.microsoft.com/en-au/microsoft-365/what-is-microsoft-365',
   },
   {
     label: 'Exchange Online',
+    description: 'Hosts business mailboxes and shared calendars',
     logo: imageUrl('skills-logo/logo-exchange.svg'),
-    url: 'https://learn.microsoft.com/en-us/exchange/exchange-online',
+    url: 'https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description',
   },
-
-  // ITSM / MSP tooling
   {
-    label: 'Ticketing',
+    label: 'IT ticketing',
+    description: 'Tracks support requests from report to resolution',
     logo: imageUrl('skills-logo/logo-ticketing.svg'),
-    url: 'https://www.atlassian.com/software/jira/service-management/ticketing-software',
+    url: 'https://www.atlassian.com/itsm/service-request-management/it-ticketing-system',
   },
   {
     label: 'RMM',
+    description: 'Remote monitoring and management of devices',
     logo: imageUrl('skills-logo/logo-rmm.svg'),
-    url: 'https://en.wikipedia.org/wiki/Remote_monitoring_and_management',
+    url: 'https://aws.amazon.com/what-is/remote-monitoring-and-management/',
   },
   {
-    label: 'Documentation',
+    label: 'IT documentation',
+    description: 'Troubleshooting notes and step-by-step guides',
     logo: imageUrl('skills-logo/logo-documentation.svg'),
-    url: 'https://www.atlassian.com/software/confluence',
+    url: 'https://www.atlassian.com/itsm/knowledge-management/what-is-a-knowledge-base',
   },
-  {
-    label: 'n8n',
-    logo: imageUrl('skills-logo/logo-n8n.svg'),
-    url: 'https://docs.n8n.io/',
-  },
-
-  // Infrastructure / Cloud
   {
     label: 'Networking',
+    description: 'Connects devices over Wi-Fi, cables and VPNs',
     logo: imageUrl('skills-logo/logo-networking.svg'),
-    url: 'https://learn.microsoft.com/en-us/training/modules/network-fundamentals/',
+    url: 'https://www.cisco.com/site/us/en/learn/topics/networking/what-is-computer-networking.html',
   },
+  {
+    label: 'VoIP',
+    description: 'Voice over Internet Protocol for business phone calls',
+    logo: PhoneCall,
+    url: 'https://www.microsoft.com/en-us/microsoft-365/business-insights-ideas/resources/what-is-voip',
+  },
+  {
+    label: 'PC repair',
+    description: 'Diagnosing faults and replacing computer parts',
+    logo: imageUrl('skills-logo/logo-pc-repair.png'),
+    url: 'https://www.ifixit.com/Device/PC_Desktop',
+  },
+];
+
+export const LAB_AND_WEB_SKILLS: TechDetails[] = [
   {
     label: 'Linux',
+    description: 'Open-source operating system for servers and PCs',
     logo: imageUrl('skills-logo/logo-linux.svg'),
-    url: 'https://www.linuxfoundation.org/',
+    url: 'https://www.redhat.com/en/topics/linux/what-is-linux',
   },
   {
-    label: 'Proxmox',
+    label: 'Proxmox VE',
+    description: 'Runs virtual machines and containers on shared hardware',
     logo: imageUrl('skills-logo/logo-proxmox.svg?v=20261227'),
     invertInDarkMode: true,
-    url: 'https://www.proxmox.com/en/',
+    url: 'https://www.proxmox.com/en/products/proxmox-virtual-environment/overview',
   },
   {
     label: 'Docker',
+    description: 'Packages apps with the software they need to run',
     logo: imageUrl('skills-logo/logo-docker.svg'),
-    url: 'https://docs.docker.com/',
+    url: 'https://docs.docker.com/learn/content/what-is-a-container/',
   },
   {
     label: 'Kubernetes',
+    description: 'Manages containers across a group of servers',
     logo: imageUrl('skills-logo/logo-kubernetes.svg'),
-    url: 'https://kubernetes.io/docs/home/',
+    url: 'https://kubernetes.io/docs/concepts/overview/',
   },
   {
     label: 'PostgreSQL',
+    description: 'Relational database for storing and querying data',
     logo: imageUrl('logos/icon-postgresql.svg'),
-    url: 'https://www.postgresql.org/docs/',
+    url: 'https://www.postgresql.org/about/',
   },
   {
     label: 'AWS',
+    description: 'Amazon Web Services provides cloud servers and storage',
     logo: imageUrl('skills-logo/logo-aws.svg'),
     invertInDarkMode: true,
-    url: 'https://docs.aws.amazon.com/',
+    url: 'https://aws.amazon.com/what-is-aws/',
   },
-
-  // Scripting
+  {
+    label: 'n8n',
+    description: 'Connects apps to automate repetitive tasks',
+    logo: imageUrl('skills-logo/logo-n8n.svg'),
+    url: 'https://docs.n8n.io/',
+  },
   {
     label: 'Bash',
+    description: 'Bourne Again Shell for commands and scripts',
     logo: imageUrl('skills-logo/logo-bash.svg'),
-    url: 'https://www.gnu.org/software/bash/',
+    url: 'https://learn.microsoft.com/en-us/shows/bash-for-beginners/',
   },
   {
     label: 'Python',
+    description: 'Programming language for scripts and applications',
     logo: imageUrl('skills-logo/logo-python.svg'),
-    url: 'https://docs.python.org/',
+    url: 'https://www.python.org/about/',
   },
-
-  // Web / Platforms
   {
     label: 'Next.js',
+    description: 'React framework for building websites and web apps',
     logo: imageUrl('logos/icon-nextjs.svg'),
     url: 'https://nextjs.org/docs',
   },
   {
     label: 'WordPress',
+    description: 'Publishes and manages website content',
     logo: imageUrl('skills-logo/logo-wordpress.svg'),
-    url: 'https://developer.wordpress.org/',
+    url: 'https://wordpress.org/about/',
   },
   {
     label: 'Shopify',
+    description: 'Runs online stores, payments and orders',
     logo: imageUrl('skills-logo/logo-shopify.svg'),
-    url: 'https://shopify.dev/docs',
-  },
-
-  // Hardware
-  {
-    label: 'PC Repair',
-    logo: imageUrl('skills-logo/logo-pc-repair.png'),
-    url: 'https://www.comptia.org/en/certifications/a/',
+    url: 'https://www.shopify.com/blog/what-is-shopify',
   },
 ];
 

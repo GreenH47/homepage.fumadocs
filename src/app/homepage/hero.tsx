@@ -21,12 +21,10 @@ const HeroSection = () => (
 
       <div className="col-span-full flex min-w-0 flex-col gap-6 md:col-span-1 md:self-start md:gap-8">
         <p className="text-fd-muted-foreground">
-          IT Support Engineer with hands-on L1–L2 experience supporting multi-site environments
-          across Windows endpoints, Microsoft 365, Entra ID, and on-prem Active Directory. Strong
-          generalist across common MSP technologies including networking, endpoint management,
-          hardware support, and remote tools. Experienced delivering both onsite and remote
-          support with a focus on customer service, clear communication, and SLA-driven ticket
-          resolution.
+          I’m an IT Support Engineer at Swazzy Pty Ltd, a managed service provider in Melbourne.
+          I handle Level 1 and 2 support requests remotely and at client sites.
+          I set up Windows devices and Microsoft 365 accounts for new starters, fix sign-in
+          problems and troubleshoot networks and phone systems.
         </p>
 
         <div className="flex flex-col gap-2">
