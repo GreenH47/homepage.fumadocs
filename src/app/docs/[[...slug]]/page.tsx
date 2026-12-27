@@ -1,14 +1,13 @@
 import { source } from '@/lib/source';
 import { DOCS_SOURCE_URL } from '@/app/homepage/data';
 import { pageMetadata } from '@/app/metadata';
-import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/page';
+import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/mdx-components';
 
-// Fumadocs 15 stores encoded slugs. Next can pass decoded segments to metadata.
 function getDoc(slug?: string[]) {
-  const page = source.getPage(slug) ?? source.getPage(slug?.map(encodeURI));
+  const page = source.getPage(slug);
   if (!page) notFound();
   return page;
 }
@@ -17,10 +16,10 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
   const params = await props.params;
   const page = getDoc(params.slug);
 
-  const MDXContent = page.data.body;
+  const { body: MDXContent, toc } = await page.data.load();
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
+    <DocsPage toc={toc} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
@@ -44,6 +43,7 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
 }
 
 export async function generateStaticParams() {
+  // Next.js encodes path segments when generating the static routes.
   return source.generateParams().map(({ slug }) => ({ slug: slug.map(decodeURI) }));
 }
 

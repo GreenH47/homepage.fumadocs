@@ -19,7 +19,7 @@ COPY src/ ./src/
 COPY content/docs/ ./content/docs/
 ENV DOCKER_STANDALONE=1
 RUN --mount=type=cache,target=/app/.next/cache \
-    pnpm run postinstall && pnpm run build
+    pnpm run build
 
 FROM node-base AS runtime
 WORKDIR /app

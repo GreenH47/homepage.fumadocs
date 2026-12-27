@@ -1,12 +1,15 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { ImageZoom, type ImageZoomProps } from 'fumadocs-ui/components/image-zoom';
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
+import type { ComponentProps } from 'react';
 import imageSizes from '@/lib/note-image-sizes.json';
 
 const dimensions: Record<string, number[]> = imageSizes;
+// The viewer also uses next/image. Only fetch the full original when it opens.
+const zoomInProps = { loading: 'eager', unoptimized: true } as const;
 
-function NoteImage({ src, alt = '', ...props }: ImageZoomProps) {
-  if (typeof src !== 'string') return <ImageZoom {...props} src={src} alt={alt} />;
+function NoteImage({ src, alt = '', ...props }: ComponentProps<'img'>) {
+  if (typeof src !== 'string') return <img {...props} src={src} alt={alt} />;
 
   if (src.startsWith('data:image/svg+xml,')) {
     // Inline SVGs already contain the image data and their intrinsic dimensions.
@@ -44,9 +47,7 @@ function NoteImage({ src, alt = '', ...props }: ImageZoomProps) {
       decoding="async"
       sizes="auto, (max-width: 767px) calc(100vw - 32px), (max-width: 1279px) 65vw, 818px"
       className="h-auto max-w-full max-md:my-4"
-      // Fumadocs supplies the image child, but its zoom options require this field.
-      rmiz={{ zoomMargin: 8, children: null }}
-      zoomInProps={{ srcSet: '' }}
+      zoomInProps={zoomInProps}
     />
   );
 }

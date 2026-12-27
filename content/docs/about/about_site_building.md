@@ -21,7 +21,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [the homepage](http://localhost:3000) or [the blog](http://localhost:3000/docs). The install script generates the Fumadocs collection in `.source/`. Edit the original files in `content/docs/` to preview changes.
+Open [the homepage](http://localhost:3000) or [the blog](http://localhost:3000/docs). Edit the original files in `content/docs/` to preview changes.
 
 ## Preview a production build
 
@@ -63,8 +63,8 @@ To publish a note, add a `.md` or `.mdx` file under `content/docs/` with a title
 
 This page starts in `content/docs/about/about_site_building.md`. Its folder and filename give it the URL `/docs/about/about_site_building`.
 
-1. `source.config.ts` defines the document collection. Fumadocs MDX reads the files under `content/docs/` and generates the collection in `.source/`.
-2. `src/lib/source.ts` loads the collection under `/docs`. The docs layout uses its page tree for the sidebar.
+1. `src/lib/source.ts` defines the collection under `content/docs/` and loads it at `/docs`. The docs layout uses its page tree for the sidebar.
+2. `source.config.ts` configures how Fumadocs compiles Markdown. Each page loads its own content and table of contents when it renders.
 3. `src/app/docs/[[...slug]]/page.tsx` looks up the requested note. It uses the title and description from the front matter for the page heading and metadata.
 4. `src/mdx-components.tsx` supplies the components that render the note, including zoomable images.
 

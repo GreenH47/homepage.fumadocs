@@ -7,7 +7,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <DocsLayout
       {...baseOptions}
-      tree={source.pageTree}
+      tree={source.getPageTree()}
       sidebar={{ prefetch: false }}
       nav={{
         title: (

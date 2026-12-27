@@ -2,7 +2,7 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
-#nd-page article {
+#nd-page {
   overflow-wrap: anywhere;
 }
 
@@ -13,7 +13,7 @@
 
 /* Skip layout and paint for offscreen blocks in long notes. */
 @media screen {
-  #nd-page .prose :is(figure.shiki, div:has(> table)) {
+  #nd-page .prose :is(figure:has(pre), div:has(> table)) {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 16rem;
   }
@@ -30,7 +30,7 @@
 
 /* Leave room for the site title when the full navigation first appears. */
 @media (40rem <= width < 48rem) {
-  #nd-home-layout nav > ul:first-of-type {
+  #nd-nav nav > div > ul:first-of-type {
     gap: 0;
     padding-inline: 0.5rem;
   }

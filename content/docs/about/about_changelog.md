@@ -3,6 +3,13 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v4.5 · 2026-12-28 · Fumadocs 17
+
+- Upgraded Fumadocs Core and UI to 17.0.7, Fumadocs MDX to 16.1.7 and Tailwind CSS to 4.3.5.
+- Moved the notes collection to `src/lib/source.ts`. Each page now loads its content and table of contents on demand. Removed the separate collection generation step from local installs and Docker builds.
+- Updated the mobile navigation and image viewer for the new layout. Screenshots still load at a size suited to the screen, with the full original fetched when you zoom in.
+- Verified that all 100 pages kept their URLs and existing section links. Checked search, dark mode and mobile layouts in Chrome.
+
 ## v4.4 · 2026-12-28 · Mobile blog and faster notes
 
 - Added a Blog link beside my name in the mobile header. Tap my name to return to the homepage from any note.
