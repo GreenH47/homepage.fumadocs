@@ -44,6 +44,7 @@ export const OPEN_GRAPH_IMAGE_URL = 'https://s3.greenhuang.com/green-opengraph.p
 export const RESUME_URL = 'https://s3.greenhuang.com/GreenHuang-IT-Support.pdf';
 export const GITHUB_URL = 'https://github.com/GreenH47';
 export const DOCS_SOURCE_URL = `${GITHUB_URL}/homepage.fumadocs/tree/master/content/docs`;
+export const FUMADOCS_URL = 'https://github.com/fuma-nama/fumadocs';
 
 export const HOME_LINKS = [
   { text: 'Blog', url: '/docs', active: 'nested-url' as const },
@@ -64,11 +65,6 @@ export const CONTACT_LINKS = [
 ] as const;
 
 export const SOCIAL_LINKS = [{ label: 'GitHub', url: GITHUB_URL }, ...CONTACT_LINKS] as const;
-
-export const FOOTER_LINKS = {
-  sagarShah: 'https://github.com/shahsagarm/sagarshah.dev',
-  fumadocs: 'https://github.com/fuma-nama/fumadocs',
-} as const;
 
 export const TECHNOLOGIES: TechDetails[] = [
   // Core Microsoft / IT Support

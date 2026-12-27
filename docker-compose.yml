@@ -1,36 +1,48 @@
 services:
   home_page:
     image: greenh47/homepage-fumadocs:nextjs
+    pull_policy: always
+
+    user: "1000:1000"
+    init: true
+    restart: unless-stopped
 
     ports:
       - "127.0.0.1:7000:3000"
-    
-    restart: unless-stopped
-    pull_policy: always
-    init: true
 
+    # Resource limits
     mem_limit: 2g
     cpus: "1.0"
+    pids_limit: 128
 
-    # Security hardening (safe for most Next apps)
+    # Security
+    read_only: true
     security_opt:
       - no-new-privileges:true
     cap_drop:
       - ALL
 
-    environment:
-      - NODE_ENV=production
-      - NEXT_TELEMETRY_DISABLED=1
+    # Next.js regenerates this cache when the container restarts.
+    tmpfs:
+      - /app/.next/cache:rw,noexec,nosuid,nodev,size=128m,uid=1000,gid=1000,mode=0700
 
-     # Healthcheck helps auto-restart on app failure
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+
+    # Report application health. The restart policy handles process exits.
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 20s
 
-    # Reduce log bloat
+    # Log rotation
     logging:
       driver: "json-file"
       options:

@@ -1,11 +1,65 @@
 ---
 title: How this site uses Fumadocs and Next.js
-description: Follow a page from its Markdown source to the Next.js app and see where the site keeps components, routes and static assets.
+description: Run the site locally, preview a production build or use Docker. See how Next.js and Fumadocs turn Markdown files into searchable pages.
 ---
 
-I use Next.js for [my homepage](/) and Fumadocs for [my technical notes](/docs). The two share a layout, a theme and contact links. The homepage is a collection of React components, while each note starts as a Markdown or MDX file.
+I use Next.js for [my homepage](/) and Fumadocs for [my technical notes](/docs). The two share a layout, a theme and contact links. The [homepage changelog](./about_changelog.md) covers the earlier versions and the AI-assisted refactor in v4.0.
+
+## Run locally
+
+Install Git and Node.js 24.24.0, the version in `.nvmrc`. Clone the repository and enter the project directory.
+
+```sh
+git clone https://github.com/GreenH47/homepage.fumadocs.git
+cd homepage.fumadocs
+```
+
+The project pins pnpm 10.34.10 in `package.json`. If you use Corepack, run `corepack enable pnpm` once. Then install the dependencies and start the development server.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [the homepage](http://localhost:3000) or [the blog](http://localhost:3000/docs). The install script generates the Fumadocs collection in `.source/`. Edit the original files in `content/docs/` to preview changes.
+
+## Preview a production build
+
+Stop the development server with `Ctrl+C` to free port 3000. The build needs access to Google Fonts to download Inter.
+
+```sh
+pnpm build
+pnpm start
+```
+
+Visit [localhost:3000](http://localhost:3000) to check the built site. Run `pnpm build` again after changing the source.
+
+## Run with Docker
+
+The published image targets Linux ARM64. Use an ARM64 host or enable ARM64 emulation. Run the commands below from the repository root.
+
+### Start the published image
+
+```sh
+docker compose up -d
+```
+
+Compose pulls `greenh47/homepage-fumadocs:nextjs` and serves it at [127.0.0.1:7000](http://127.0.0.1:7000). Run `docker compose down` to stop it.
+
+### Build an image with local changes
+
+```sh
+docker build --platform linux/arm64 -t greenh47/homepage-fumadocs:local .
+docker run --rm --platform linux/arm64 -p 127.0.0.1:8000:3000 greenh47/homepage-fumadocs:local
+```
+
+Open [127.0.0.1:8000](http://127.0.0.1:8000). The Dockerfile enables Next.js standalone output and runs `node server.js`. Press `Ctrl+C` to stop the container.
+
+On pushes to `master`, [GitHub Actions](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/workflows/cicd.yml) tests and scans the image before publishing it to Docker Hub.
 
 ## How a note becomes a page
+
+To publish a note, add a `.md` or `.mdx` file under `content/docs/` with a title and description in its front matter. Link it from `content/docs/index.mdx` to include it on the blog landing page.
 
 This page starts in `content/docs/about/about_site_building.md`. Its folder and filename give it the URL `/docs/about/about_site_building`.
 

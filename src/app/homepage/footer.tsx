@@ -1,31 +1,15 @@
-import { Copyright } from 'lucide-react';
-import { FOOTER_LINKS } from './data';
+import { FUMADOCS_URL } from './data';
 
 export default function Footer() {
   return (
     <footer className="w-full py-6">
-      <p className="flex flex-wrap items-center justify-center gap-x-1 gap-y-2 text-center text-fd-muted-foreground">
-        <span className="flex items-center whitespace-nowrap">
-          <Copyright aria-label="Copyright" className="mr-1 inline-block size-4" />
-          {new Date().getFullYear()}
-        </span>
-        <span aria-hidden="true">|</span>
-        <span className="whitespace-nowrap">
-          Forked from{' '}
-          <a
-            href={FOOTER_LINKS.sagarShah}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4 hover:text-fd-foreground"
-          >
-            sagarshah.dev
-          </a>
-        </span>
-        <span className="whitespace-nowrap">Redesign by Green Huang</span>
-        <span className="whitespace-nowrap">
+      <p className="flex flex-col items-center justify-center gap-1 text-fd-muted-foreground sm:flex-row sm:gap-2">
+        <span>© {new Date().getFullYear()} Green Huang</span>
+        <span aria-hidden="true" className="hidden sm:inline">|</span>
+        <span>
           Blog powered by{' '}
           <a
-            href={FOOTER_LINKS.fumadocs}
+            href={FUMADOCS_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-4 hover:text-fd-foreground"

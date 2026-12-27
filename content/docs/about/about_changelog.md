@@ -1,0 +1,66 @@
+---
+title: Homepage changelog
+description: From MkDocs on GitHub Pages to a Next.js portfolio, a Fumadocs blog and the AI-assisted refactor in v4.0.
+---
+
+## v4.0 · 2026-12-26 · AI-assisted refactor
+
+- [Refactored the homepage](https://github.com/GreenH47/homepage.fumadocs/commit/5c6775e67b1f5b8da76258efbd2034d0ae871145) to render sections on the server. Only the email copy button in those sections needs client-side JavaScript.
+- Replaced the employment toggle with native HTML `<details>` and `<summary>` elements.
+- Grouped homepage components under `src/app/homepage/` and centralised the resume, favicon and social links in `data.ts`. Both resume links now open the same PDF.
+- Switched the WeChat SVG to `next/image` and removed six direct dependencies, including `react-inlinesvg`, Radix Dialog and the Tailwind CLI.
+- Replaced static sitemap files with a [Next.js sitemap generated from the homepage and blog pages](https://github.com/GreenH47/homepage.fumadocs/commit/120d68e97e80d5b9d52eb3c6cd9b1fd2bed013cf).
+- Moved Docker builds to a native ARM64 runner, [cutting the GitHub Actions job from 11m 29s to 1m 42s](../homelab/linux/faster-secure-arm64-docker-builds.md).
+
+## v3.4 · 2026-12-26 · Blog navigation
+
+- [Reorganised the blog index](https://github.com/GreenH47/homepage.fumadocs/commit/f0082fd9c690cadc2de41113cbe977968254d23a) by topic.
+- [Rewrote page titles and descriptions](https://github.com/GreenH47/homepage.fumadocs/commit/467e8e6b112365c119de9e5044d07712d3c6e68f) to make search results easier to scan.
+
+## v3.3 · 2026-11-30 · Homelab guides
+
+- Added guides for [backing up Proxmox VMs](../homelab/proxmox/proxmox-backup-server-setup.md), [deploying PostgreSQL](../homelab/postgresql/pigsty-dbaas.md) and [joining a Linux VM to Active Directory](../homelab/linux/linux-join-domain.md).
+
+## v3.2 · 2025-08-05 · S3 and pnpm
+
+- [Moved blog images to S3](https://github.com/GreenH47/homepage.fumadocs/commit/6941ae64f5b534d8e63088a30e020919ad748b18).
+- [Switched the Docker build to pnpm](https://github.com/GreenH47/homepage.fumadocs/commit/ecef092e9c4c2586a72eaf5d4ada767f50b3378f).
+
+## v3.1 · 2025-07-01 · Markdown migration
+
+- [Migrated university and homelab notes](https://github.com/GreenH47/homepage.fumadocs/commit/f278e4406698301b75ac55f57dc99d80a1d567f3) from [the original MkDocs site](https://github.com/GreenH47/mynote/commit/4d14d9307f9ef9141bd2082ae73a84d4d20106b1) to `content/docs/`, including the [GLPI setup guide](../homelab/linux/install-and-setup-GLPI.md).
+
+## v3.0 · 2025-06-18 · Homepage and blog
+
+- [Combined the Next.js portfolio and Fumadocs blog](https://github.com/GreenH47/homepage.fumadocs/commit/777ba1b4b316a6380e9f217fe4794a07058bff0d) in [GreenH47/homepage.fumadocs](https://github.com/GreenH47/homepage.fumadocs).
+- Kept the [homepage](/) at `/` and added a [searchable blog](/docs) at `/docs` for Markdown and MDX files.
+- [Fixed dark mode](https://github.com/GreenH47/homepage.fumadocs/commit/0ad7c8abfd01ed9e6d3b60e05aa3c8911196c6a8) across the homepage sections.
+
+## v2.2 · 2025-05-01 · CV and projects
+
+- [Updated the CV and recommendations](https://github.com/GreenH47/Green.homepage/commit/11011b05e809a0246348c0cae42beaca52a7b65e) and [added the Dell PowerEdge homelab project](https://github.com/GreenH47/Green.homepage/commit/ca6e0a89455ca20e9db49b0903ac5166c365882e) to the portfolio.
+- Published the [Exchange Server setup guide](https://github.com/GreenH47/mynote/commit/624a28d02061e43ed63d1b717f07026ae4fe14b4) on the separate MkDocs site.
+
+## v2.1 · 2024-05-29 · Automated deployment
+
+- [Configured GitHub Actions](https://github.com/GreenH47/Green.homepage/commit/f4e1d6d7815ef73d2abf3ae28095bf1c6fec39aa) to build an ARM64 Docker image, push it to Docker Hub and deploy the portfolio with Docker Compose.
+
+## v2.0 · 2024-03-05 · Next.js portfolio
+
+- Forked [Sagar Shah’s portfolio at commit `b3187a2`](https://github.com/shahsagarm/sagarshah.dev/commit/b3187a2b1fcf09b4a56b952e02e9e2bdfddc2df0) to create [GreenH47/Green.homepage](https://github.com/GreenH47/Green.homepage) as a standalone Next.js and Tailwind CSS homepage. Technical notes stayed in `mynote`.
+- [Replaced the original portfolio content with Green Huang’s photos, CV and contact details](https://github.com/GreenH47/Green.homepage/commit/5d5b57ae1e082ec0e2a46e51ff2dbac876e2963f) and packaged the homepage with Docker.
+
+## v1.2 · 2023-06-15 · Exam revision
+
+- [Added diagrams and practice material](https://github.com/GreenH47/mynote/commit/6b3e18613e92dc17a7661853b3e6a285e3526bb1) to the [FIT5171 software testing notes](../Uni-course-notes/fit5171.md).
+
+## v1.1 · 2022-11-30 · Custom landing page
+
+- [Published the FIT5032 notes](https://github.com/GreenH47/mynote/commit/227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c).
+- [Built a landing page](https://github.com/GreenH47/mynote/commit/46870c6dce8776e61af5d65e841484e537490521) with separate sections for university, programming and career notes.
+
+## v1.0 · 2022-10-31 · MkDocs on GitHub Pages
+
+- Added [university notes](../Uni-course-notes/fit5032.md) written in Obsidian to [GreenH47/mynote](https://github.com/GreenH47/mynote) as Markdown files.
+- Configured MkDocs with the Material theme to generate static HTML.
+- [Automated GitHub Pages publishing](https://github.com/GreenH47/mynote/commit/20e30513b1bf620438c8162a9409dd4fa2679103) with GitHub Actions and `mkdocs gh-deploy` on each push.
