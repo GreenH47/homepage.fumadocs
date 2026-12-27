@@ -3,6 +3,13 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v4.3 · 2026-12-27 · Dark mode and mobile optimisation
+
+- Set the site to follow the device theme by default. The homepage now lets visitors choose Light, Dark or System and remembers their choice.
+- Improved text contrast and added borders between sections and around cards in both themes. Kept the skills icons transparent and brightened the dark parts of the AWS and Proxmox logos in dark mode.
+- Moved the portrait beside the introduction on phones to bring the résumé button higher up the page. Adjusted the skills grid, cards and contact details to fit narrow screens.
+- Added smaller image sizes for portraits, logos and avatars. In a local test at 390px wide with a 2× display, the homepage hero image dropped from 108 KB to 17 KB.
+
 ## v4.2 · 2026-12-27 · S3 images
 
 - Moved 34 homepage images to S3 and centralised their URLs in `src/app/homepage/data.ts`. Added versioned URLs for both portraits and the WeChat and Proxmox icons to bypass older cached copies.

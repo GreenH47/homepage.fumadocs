@@ -15,7 +15,7 @@ const SkillsSection = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-3 gap-y-4 md:grid-cols-6 md:gap-y-8 lg:grid-cols-8 lg:gap-y-12">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(6.75rem,1fr))] gap-x-2 gap-y-6 sm:grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] md:gap-y-8">
         {TECHNOLOGIES.map((technology) => (
           <TechDetails {...technology} key={technology.label} />
         ))}

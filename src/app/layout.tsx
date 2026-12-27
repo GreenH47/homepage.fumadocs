@@ -18,8 +18,8 @@ const inter = Inter({
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.className} suppressHydrationWarning>
-      <body className="flex min-h-screen flex-col text-gray-600 antialiased dark:text-fd-foreground">
-        <RootProvider theme={{ defaultTheme: 'light' }}>{children}</RootProvider>
+      <body className="flex min-h-screen flex-col antialiased">
+        <RootProvider>{children}</RootProvider>
       </body>
     </html>
   );

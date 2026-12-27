@@ -1,7 +1,7 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import Image from 'next/image';
-import { CONTACT_LINKS, FAVICON_URL, GITHUB_URL, WECHAT_ICON_URL } from './homepage/data';
+import { CONTACT_LINKS, FAVICON_URL, GITHUB_URL, HOME_LINKS, WECHAT_ICON_URL } from './homepage/data';
 
 export const socialIcons = {
   GitHub: <Github />,
@@ -11,6 +11,17 @@ export const socialIcons = {
     <Image src={WECHAT_ICON_URL} alt="" width={24} height={24} className="dark:invert" />
   ),
 };
+
+export const homeLinks: BaseLayoutProps['links'] = [
+  ...HOME_LINKS,
+  {
+    type: 'icon',
+    label: 'GitHub',
+    text: 'GitHub',
+    icon: socialIcons.GitHub,
+    url: GITHUB_URL,
+  },
+];
 
 export const baseOptions: BaseLayoutProps = {
   githubUrl: GITHUB_URL,

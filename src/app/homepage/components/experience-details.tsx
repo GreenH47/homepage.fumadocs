@@ -18,11 +18,13 @@ export default function ExperienceDetails({
   summary,
 }: ExperienceDetailsProps) {
   return (
-    <Card className="mx-auto flex w-full max-w-4xl flex-col justify-between gap-4 p-8 md:flex-row md:gap-8">
-      <div className="max-md:order-1 md:w-1/4">
-        <Image {...logo} alt={logoAlt} sizes="120px" className="h-auto max-w-[120px]" />
-      </div>
-      <div className="flex flex-col gap-4 max-md:order-3 md:w-2/4">
+    <Card className="mx-auto grid w-full max-w-4xl gap-4 p-5 sm:p-8 md:grid-cols-[6rem_minmax(0,1fr)_auto] md:gap-8">
+      <Image
+        {...logo}
+        alt={logoAlt}
+        className="aspect-square rounded-lg object-contain dark:bg-white dark:p-1"
+      />
+      <div className="flex min-w-0 flex-col gap-4 max-md:order-last">
         <h3 className="text-lg font-semibold md:text-xl">
           <a
             href={companyUrl}
@@ -33,13 +35,13 @@ export default function ExperienceDetails({
             {position}
           </a>
         </h3>
-        <ul className="flex list-disc flex-col gap-2 text-fd-muted-foreground md:gap-1">
+        <ul className="flex list-disc flex-col gap-2 ps-5 text-fd-muted-foreground md:gap-1">
           {summary.map((sentence) => (
             <li key={sentence}>{sentence}</li>
           ))}
         </ul>
       </div>
-      <p className="text-fd-muted-foreground max-md:order-2 md:w-1/4 md:text-right">
+      <p className="text-fd-muted-foreground md:text-right">
         {monthYear.format(startDate)} -{' '}
         {currentlyWorkHere ? 'Present' : endDate ? monthYear.format(endDate) : 'NA'}
       </p>

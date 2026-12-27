@@ -19,6 +19,8 @@ const config = {
   },
 
   images: {
+    // Include 1x and 2x widths for the homepage portraits, logos and avatars.
+    imageSizes: [32, 48, 64, 96, 128, 192, 256, 320, 384, 512],
     remotePatterns: [
       new URL('https://s3.greenhuang.com/docs/**'),
       new URL('https://s3.greenhuang.com/public/images/**'),

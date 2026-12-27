@@ -1,3 +1,20 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+
+#nd-home-layout {
+  --color-fd-border: color-mix(in srgb, var(--color-fd-foreground) 18%, var(--color-fd-background));
+  --color-fd-muted-foreground: color-mix(
+    in srgb,
+    var(--color-fd-foreground) 68%,
+    var(--color-fd-background)
+  );
+}
+
+/* Leave room for the site title when the full navigation first appears. */
+@media (40rem <= width < 48rem) {
+  #nd-home-layout nav > ul:first-of-type {
+    gap: 0;
+    padding-inline: 0.5rem;
+  }
+}

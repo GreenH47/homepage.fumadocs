@@ -23,19 +23,18 @@ const ProjectDetails = ({
       {/* Image */}
       <div
         className={mergeClasses(
-          'flex items-center justify-center border-gray-100 p-8 max-md:rounded-t-xl md:w-1/2 lg:p-12',
+          'flex min-w-0 items-center justify-center border-fd-border p-5 max-md:border-b md:w-1/2 md:p-8',
           layoutType === 'default'
             ? 'md:rounded-l-xl md:border-r'
             : 'md:order-last md:rounded-r-xl md:border-l',
         )}
       >
-        <a href={url} target="_blank" rel="noopener noreferrer">
+        <a href={url} target="_blank" rel="noopener noreferrer" className="w-full">
           <Image
             {...previewImage}
             alt={`${name} preview`}
-            sizes="(min-width: 1280px) 480px, (min-width: 768px) 45vw, 90vw"
-            className="rounded-xl shadow-lg transition-transform duration-500 md:hover:scale-105"
-            style={{ objectFit: 'cover' }}
+            sizes="(min-width: 1216px) 512px, (min-width: 768px) calc(50vw - 96px), calc(100vw - 72px)"
+            className="h-auto w-full rounded-lg shadow-md transition-transform duration-500 motion-safe:md:hover:scale-105"
           />
         </a>
       </div>
@@ -43,7 +42,7 @@ const ProjectDetails = ({
       {/* Content */}
       <div
         className={mergeClasses(
-          'flex flex-col gap-6 p-8 md:w-1/2 lg:p-12',
+          'flex min-w-0 flex-col gap-5 p-5 md:w-1/2 md:p-8',
           layoutType === 'default' ? '' : 'md:order-first',
         )}
       >

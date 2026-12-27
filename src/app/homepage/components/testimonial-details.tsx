@@ -10,14 +10,14 @@ export default function TestimonialDetails({
   title,
 }: TestimonialDetailsProps) {
   return (
-    <Card className="mx-auto flex flex-col items-center gap-6 p-8 md:w-2/3 md:p-12 lg:w-1/3">
+    <Card className="flex min-w-0 flex-col items-center gap-5 p-5 sm:p-8">
       <Image
         {...personAvatar}
         alt={`${personName} avatar`}
-        sizes="(min-width: 1024px) 320px, (min-width: 768px) 55vw, 85vw"
+        className="aspect-square rounded-full border border-fd-border object-cover"
       />
       <blockquote className="text-fd-muted-foreground">&quot;{testimonial}&quot;</blockquote>
-      <div className="flex w-full flex-col gap-1 text-center">
+      <div className="mt-auto flex w-full flex-col gap-1 text-center">
         <h3 className="text-lg font-semibold md:text-xl">
           <a href={link} target="_blank" rel="noopener noreferrer">
             {personName}

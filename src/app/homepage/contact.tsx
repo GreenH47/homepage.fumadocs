@@ -19,11 +19,11 @@ export default function ContactSection() {
       </div>
 
       <address className="flex flex-col items-center gap-6 not-italic md:gap-12">
-        <div className="flex items-center gap-4 md:gap-5">
-          <Mail className="size-6 md:size-8" />
+        <div className="flex max-w-full flex-wrap items-center justify-center gap-2 md:gap-5">
+          <Mail className="hidden size-6 min-[380px]:block md:size-8" />
           <a
             href={EMAIL_URL}
-            className="text-lg font-bold tracking-[-0.02em] hover:underline md:text-4xl"
+            className="text-center text-lg font-bold tracking-[-0.02em] wrap-anywhere hover:underline md:text-4xl"
           >
             {CONTACT_EMAIL}
           </a>

@@ -6,28 +6,19 @@ import Container from './components/container';
 
 const AboutMeSection = () => (
   <Container id="about">
-    {/* Section label */}
     <h2 className="self-center">
       <Tag label="About me" />
     </h2>
 
-    <div className="flex w-full flex-col justify-between gap-12 md:flex-row">
-      {/* ----- Image block ----- */}
-      <div className="flex justify-center md:order-first md:justify-end">
-        <div className="relative h-[380px] w-[320px] md:h-[460px] md:w-[380px] lg:h-[520px] lg:w-[440px]">
-          <Image
-            {...ABOUT_IMAGE}
-            alt="Full-pose of Green"
-            sizes="(min-width: 1024px) 400px, (min-width: 768px) 340px, 280px"
-            className="absolute z-10 h-[360px] w-[280px] border-8 border-current max-md:left-5 md:right-0 md:top-0 md:h-[420px] md:w-[340px] lg:h-[480px] lg:w-[400px]"
-            style={{ objectFit: 'cover' }}
-          />
-          <div className="absolute h-[360px] w-[320px] border-8 border-transparent max-md:top-5 md:bottom-0 md:left-0 md:h-[420px] md:w-[340px] lg:h-[480px] lg:w-[400px]" />
-        </div>
-      </div>
+    <div className="grid items-center justify-around gap-8 md:grid-cols-[auto_minmax(0,36rem)] md:gap-12">
+      <Image
+        {...ABOUT_IMAGE}
+        alt="Green Huang connecting network cables in a server rack"
+        sizes="(min-width: 1024px) 384px, 256px"
+        className="aspect-4/5 h-auto w-64 justify-self-center rounded-2xl border border-fd-border object-cover object-top lg:w-96"
+      />
 
-      {/* ----- Content block ----- */}
-      <div className="flex max-w-xl flex-col gap-6">
+      <div className="flex min-w-0 flex-col gap-6">
         <h3 className="text-2xl font-bold tracking-[-0.02em] md:text-3xl">
           Curious about me? Here you have it:
         </h3>

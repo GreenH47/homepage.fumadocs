@@ -15,7 +15,7 @@ const TestimonialsSection = () => {
         </p>
       </div>
 
-      <div className="flex gap-12 max-md:flex-col md:max-lg:flex-wrap">
+      <div className="mx-auto grid w-full max-w-2xl gap-6 lg:max-w-none lg:grid-cols-3">
         {TESTIMONIALS.map((testimonial) => (
           <TestimonialDetails key={testimonial.link} {...testimonial} />
         ))}

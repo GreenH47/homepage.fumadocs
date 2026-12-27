@@ -8,6 +8,7 @@ export type TechDetails = {
   logo: string;
   label: string;
   url: string;
+  invertInDarkMode?: boolean;
 };
 
 export type ExperienceDetails = {

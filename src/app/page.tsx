@@ -1,6 +1,6 @@
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { pageMetadata } from './metadata';
-import { GITHUB_URL, HOME_LINKS } from './homepage/data';
+import { homeLinks } from './layout.config';
 import HeroSection from './homepage/hero';
 import AboutMeSection from './homepage/about-me';
 import SkillsSection from './homepage/skills';
@@ -18,7 +18,11 @@ export const metadata = pageMetadata(
 
 export default function HomePage() {
   return (
-    <HomeLayout githubUrl={GITHUB_URL} links={HOME_LINKS}>
+    <HomeLayout
+      nav={{ title: 'Green Huang' }}
+      links={homeLinks}
+      themeSwitch={{ mode: 'light-dark-system' }}
+    >
       <HeroSection />
       <AboutMeSection />
       <SkillsSection />

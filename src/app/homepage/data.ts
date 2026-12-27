@@ -6,9 +6,14 @@ function imageUrl(path: string) {
   return `${S3_URL}/public/images/${path}`;
 }
 
-// Supply intrinsic dimensions so Next.js can reserve space before each image loads.
+// Supply dimensions so the browser can reserve space before each image loads.
 function sizedImage(path: string, width: number, height: number) {
   return { src: imageUrl(path), width, height };
+}
+
+// Fixed square thumbnails let next/image generate just 1x and 2x candidates.
+function thumbnail(path: string) {
+  return sizedImage(path, 96, 96);
 }
 
 // Shared site URLs
@@ -36,7 +41,7 @@ export const HOME_LINKS = [
 export const CONTACT_EMAIL = 'inbox@greenhuang.com';
 export const EMAIL_URL = `mailto:${CONTACT_EMAIL}`;
 
-// Fumadocs adds GitHub separately through its githubUrl option.
+// The docs layout adds GitHub separately through its githubUrl option.
 export const CONTACT_LINKS = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/greenhuang/' },
   { label: 'Email', url: EMAIL_URL },
@@ -115,6 +120,7 @@ export const TECHNOLOGIES: TechDetails[] = [
   {
     label: 'Proxmox',
     logo: imageUrl('skills-logo/logo-proxmox.svg?v=20261227'),
+    invertInDarkMode: true,
     url: 'https://www.proxmox.com/en/',
   },
   {
@@ -135,6 +141,7 @@ export const TECHNOLOGIES: TechDetails[] = [
   {
     label: 'AWS',
     logo: imageUrl('skills-logo/logo-aws.svg'),
+    invertInDarkMode: true,
     url: 'https://docs.aws.amazon.com/',
   },
 
@@ -177,7 +184,7 @@ export const TECHNOLOGIES: TechDetails[] = [
 
 export const EXPERIENCES: ExperienceDetails[] = [
   {
-    logo: sizedImage('work-logo/swazzy.png', 500, 500),
+    logo: thumbnail('work-logo/swazzy.png'),
     logoAlt: 'Swazzy Synergy logo',
     position: 'Swazzy Synergy – IT Support Engineer',
     companyUrl: 'https://swazzy.support/',
@@ -193,7 +200,7 @@ export const EXPERIENCES: ExperienceDetails[] = [
   },
 
   {
-    logo: sizedImage('work-logo/KingdomTechnology.png', 614, 607),
+    logo: thumbnail('work-logo/KingdomTechnology.png'),
     logoAlt: 'Kingdom Technology logo',
     position: 'Kingdom Technology – Front-End Developer Intern',
     companyUrl: 'https://kingdomtechnology.framer.website/',
@@ -208,7 +215,7 @@ export const EXPERIENCES: ExperienceDetails[] = [
   },
 
   {
-    logo: sizedImage('work-logo/rans.png', 200, 200),
+    logo: thumbnail('work-logo/rans.png'),
     logoAlt: 'RANS Australia logo',
     position: 'RANS Australia – Website Development and Maintenance Intern',
     companyUrl: 'https://rans.com.au',
@@ -223,7 +230,7 @@ export const EXPERIENCES: ExperienceDetails[] = [
   },
 
   {
-    logo: sizedImage('work-logo/ozworld.jpg', 225, 225),
+    logo: thumbnail('work-logo/ozworld.jpg'),
     logoAlt: 'Ozworld logo',
     position: 'Ozworld Timber Flooring – Warehouse Assistant',
     companyUrl: 'https://ozworld.com.au',
@@ -255,7 +262,7 @@ export const PROJECTS: ProjectDetails[] = [
 export const TESTIMONIALS: TestimonialDetails[] = [
   {
     personName: 'Jingsheng Chang',
-    personAvatar: sizedImage('reference-logo/jingsheng-chang.jpg', 460, 460),
+    personAvatar: thumbnail('reference-logo/jingsheng-chang.jpg'),
     link: 'https://www.linkedin.com/in/jingsheng-chang-2216381b4/',
     title: 'Co-founder – CPU Education',
     testimonial:
@@ -263,7 +270,7 @@ export const TESTIMONIALS: TestimonialDetails[] = [
   },
   {
     personName: 'Daniel Miao',
-    personAvatar: sizedImage('reference-logo/daniel-miao.jpg', 640, 640),
+    personAvatar: thumbnail('reference-logo/daniel-miao.jpg'),
     link: 'https://www.linkedin.com/in/daniel-miao-4aa82515a/',
     title: 'Managing Director – Ozworld Timber Flooring',
     testimonial:
@@ -278,7 +285,7 @@ export const TESTIMONIALS: TestimonialDetails[] = [
 
   {
     personName: 'Raj Sachdev',
-    personAvatar: sizedImage('reference-logo/raj-sachdev.jpg', 640, 640),
+    personAvatar: thumbnail('reference-logo/raj-sachdev.jpg'),
     link: 'https://www.linkedin.com/in/raj-sachdev-9997b0120/',
     title: 'Business Development Manager – RANS Australia',
     testimonial:
