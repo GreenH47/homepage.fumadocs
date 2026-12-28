@@ -1,12 +1,31 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
-import type { ComponentProps } from 'react';
+import { ImageZoom, Lightbox } from '@/app/docs/image-zoom';
+import { Children, isValidElement, type ComponentProps } from 'react';
 import imageSizes from '@/lib/note-image-sizes.json';
 
 const dimensions: Record<string, number[]> = imageSizes;
-// The viewer also uses next/image. Only fetch the full original when it opens.
-const zoomInProps = { loading: 'eager', unoptimized: true } as const;
+// The viewer mounts on open. Let the browser defer offscreen originals.
+const zoomInProps = { loading: 'lazy', unoptimized: true } as const;
+
+function NoteParagraph({ children, ...props }: ComponentProps<'p'>) {
+  // Omit the old date line from rendered course notes. Preserve any byline
+  // in the same paragraph and leave the original Markdown intact.
+  if (typeof children === 'string' && children.startsWith('Create time:')) {
+    const text = children.replace(
+      /^Create time: \d{4}-\d{2}-\d{2} +Last update: \d{4}-\d{2}-\d{2}(?:\r?\n|$)/,
+      '',
+    );
+    return text ? <p {...props}>{text}</p> : null;
+  }
+  const paragraph = <p {...props}>{children}</p>;
+  // A Markdown paragraph groups related screenshots. Keep large sets separate
+  // so opening one screenshot never mounts a whole course worth of originals.
+  const count = Children.toArray(children).filter(
+    (child) => isValidElement(child) && child.type === NoteImage,
+  ).length;
+  return count >= 2 && count <= 5 ? <Lightbox>{paragraph}</Lightbox> : paragraph;
+}
 
 function NoteImage({ src, alt = '', ...props }: ComponentProps<'img'>) {
   if (typeof src !== 'string') return <img {...props} src={src} alt={alt} />;
@@ -30,7 +49,7 @@ function NoteImage({ src, alt = '', ...props }: ComponentProps<'img'>) {
   if (!width || !height) {
     // New screenshots can render before the next size sync.
     return (
-      <ImageZoom src={src} alt={alt}>
+      <ImageZoom src={src} alt={alt} zoomInProps={zoomInProps}>
         <img {...props} src={src} alt={alt} loading="lazy" decoding="async" />
       </ImageZoom>
     );
@@ -55,6 +74,7 @@ function NoteImage({ src, alt = '', ...props }: ComponentProps<'img'>) {
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
     ...defaultMdxComponents,
+    p: NoteParagraph,
     img: NoteImage,
     ...components,
   };

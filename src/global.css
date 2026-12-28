@@ -4,11 +4,44 @@
 
 #nd-page {
   overflow-wrap: anywhere;
+  --color-fd-border: color-mix(in srgb, var(--color-fd-foreground) 16%, var(--color-fd-background));
+}
+
+#nd-page .prose > :is(h2, h3, h4) {
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+#nd-page .prose > h2:not(:first-child) {
+  margin-top: 2em;
+  padding-top: 1em;
+  border-top: 1px solid var(--color-fd-border);
+}
+
+#nd-page .prose blockquote {
+  border-inline-start: 3px solid var(--color-fd-muted-foreground);
+  padding: 0.75rem 1rem;
+  background: var(--color-fd-secondary);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+#nd-page .prose th {
+  background: var(--color-fd-secondary);
+}
+
+#nd-page .prose :is(th, td) {
+  padding: 0.625rem 0.75rem;
+  vertical-align: top;
 }
 
 /* Keep wide code and tables scrollable inside their own containers. */
 #nd-page .prose :is(pre, table) {
   overflow-wrap: normal;
+}
+
+/* Keep the copy button clear of horizontally scrolling commands. */
+#nd-page .shiki > .absolute:not(:empty) + .fd-scroll-container {
+  margin-inline-end: 2.25rem;
 }
 
 /* Skip layout and paint for offscreen blocks in long notes. */

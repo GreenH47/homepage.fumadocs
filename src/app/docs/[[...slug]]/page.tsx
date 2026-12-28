@@ -1,10 +1,13 @@
 import { source } from '@/lib/source';
-import { DOCS_SOURCE_URL } from '@/app/homepage/data';
+import { NoteActions } from '@/app/docs/note-actions';
+import { NoteDates } from '@/app/docs/note-dates';
+import { getNoteDates } from '@/lib/note-dates';
 import { pageMetadata } from '@/app/metadata';
 import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/mdx-components';
+import { ArrowUp } from 'lucide-react';
 
 function getDoc(slug?: string[]) {
   const page = source.getPage(slug);
@@ -19,18 +22,18 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
   const { body: MDXContent, toc } = await page.data.load();
 
   return (
-    <DocsPage toc={toc} full={page.data.full}>
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription>{page.data.description}</DocsDescription>
+    <DocsPage toc={toc} full={page.data.full} className="scroll-mt-28">
+      <header className="border-b pb-5 md:pb-6">
+        <DocsTitle className="text-[1.625rem] leading-tight tracking-tight text-balance md:text-3xl">
+          {page.data.title}
+        </DocsTitle>
+        <DocsDescription className="mt-3 mb-0 text-base leading-relaxed text-pretty md:text-lg">
+          {page.data.description}
+        </DocsDescription>
+        <NoteDates path={page.path} />
+        <NoteActions path={page.path} url={page.url} />
+      </header>
       <DocsBody>
-        <a
-          href={`${DOCS_SOURCE_URL}/${page.path}`}
-          rel="noreferrer noopener"
-          target="_blank"
-          className="w-fit border rounded-xl p-2 font-medium text-sm text-fd-secondary-foreground bg-fd-secondary transition-colors hover:text-fd-accent-foreground hover:bg-fd-accent"
-        >
-          Edit on GitHub
-        </a>
         <MDXContent
           components={getMDXComponents({
             // this allows you to link to other pages with relative file paths
@@ -38,6 +41,12 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
           })}
         />
       </DocsBody>
+      <footer className="mt-4 flex justify-end border-t pt-2 text-sm font-medium text-fd-muted-foreground">
+        <a href="#nd-page" className="inline-flex min-h-11 items-center gap-2 hover:text-fd-foreground">
+          Back to top
+          <ArrowUp aria-hidden="true" size={16} />
+        </a>
+      </footer>
     </DocsPage>
   );
 }
@@ -51,5 +60,6 @@ export async function generateMetadata(props: { params: Promise<{ slug?: string[
   const params = await props.params;
   const page = getDoc(params.slug);
 
-  return pageMetadata(page.url, page.data.title, page.data.description);
+  const dates = getNoteDates(page.path);
+  return pageMetadata(page.url, page.data.title, page.data.description, dates);
 }

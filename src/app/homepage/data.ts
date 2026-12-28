@@ -23,7 +23,7 @@ export const FAVICON_URL = `${S3_URL}/favicon.ico`;
 export const OPEN_GRAPH_IMAGE_URL = `${S3_URL}/green-opengraph.png`;
 export const RESUME_URL = `${S3_URL}/GreenHuang-IT-Support.pdf`;
 export const GITHUB_URL = 'https://github.com/GreenH47';
-export const DOCS_SOURCE_URL = `${GITHUB_URL}/homepage.fumadocs/tree/master/content/docs`;
+export const DOCS_SOURCE_URL = `${GITHUB_URL}/homepage.fumadocs/blob/master/content/docs`;
 export const FUMADOCS_URL = 'https://github.com/fuma-nama/fumadocs';
 
 // These files replaced older images at the same CDN paths.

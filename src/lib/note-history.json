@@ -1,0 +1,607 @@
+{
+  "revision": "95090c619dd278b7c277f9f5e82ec3d2a8ba6607",
+  "commits": {
+    "6656208220e66db37b7412f262fe6b2edb51a29b": {
+      "repository": "homepage.fumadocs",
+      "at": "2025-07-30T21:38:24+10:00"
+    },
+    "4def22071fe392d2f66ec2c443ec1b30f41a260d": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-03-09T23:23:44+11:00"
+    },
+    "467e8e6b112365c119de9e5044d07712d3c6e68f": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-26T14:42:13+11:00"
+    },
+    "a275ebd8c5ad9e295db76956da937ac9d4eb2962": {
+      "repository": "mynote",
+      "at": "2023-03-07T22:38:17+11:00"
+    },
+    "0161e2a7925731b7305ad0a3a6927108ac735722": {
+      "repository": "mynote",
+      "at": "2023-01-11T17:39:19+11:00"
+    },
+    "e83b47225d3047deae66f281c27663603a17341e": {
+      "repository": "FIT_STUDY_NOTE",
+      "at": "2022-10-28T23:06:44+11:00"
+    },
+    "c0cfa62d160041f5bf4bb9628870f2f84e918ec5": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-27T13:32:51+11:00"
+    },
+    "768fd052e326c4c0eb048b9e26af53df7d1b4f1b": {
+      "repository": "mynote",
+      "at": "2023-02-24T15:41:10+11:00"
+    },
+    "7b946245045163bb81076042f0653b4afa300dab": {
+      "repository": "mynote",
+      "at": "2023-04-05T22:07:10+10:00"
+    },
+    "ab883b37edbe1ae15c7753e308b57cbfb79f7f9d": {
+      "repository": "mynote",
+      "at": "2023-07-17T15:27:09+10:00"
+    },
+    "8c78a60765a9cf2ff7aeba4d8f80f4a34f15c27c": {
+      "repository": "mynote",
+      "at": "2023-07-31T15:32:16+10:00"
+    },
+    "55f16a4bea762968584cb1a08fdec5b1d968b05e": {
+      "repository": "mynote",
+      "at": "2023-03-01T10:11:32+11:00"
+    },
+    "306aee186d4ab52436746f14d6844ac0ab5c2ec3": {
+      "repository": "mynote",
+      "at": "2023-04-29T19:22:14+10:00"
+    },
+    "389179e9d44e7c47aff3acfcaae1aa6f633eb87a": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-27T13:13:47+11:00"
+    },
+    "95090c619dd278b7c277f9f5e82ec3d2a8ba6607": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-28T10:35:50+11:00"
+    },
+    "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c": {
+      "repository": "mynote",
+      "at": "2022-11-03T21:55:59+11:00"
+    },
+    "fbaba511cf268d5c78b2703c0748e1bcc4a0ebe7": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-26T16:47:35+11:00"
+    },
+    "4f46ea4a76839ba5ad3a4ffb1a133a6ac11cced1": {
+      "repository": "homepage.fumadocs",
+      "at": "2025-09-22T22:39:31+10:00"
+    },
+    "ded8fa9ffaedd64cc5566ca820d665b468383710": {
+      "repository": "mynote",
+      "at": "2025-01-04T18:00:31+11:00"
+    },
+    "c165caad676df6a88e5db7ac41fb5772209322a5": {
+      "repository": "homepage.fumadocs",
+      "at": "2025-11-02T23:00:44+11:00"
+    },
+    "fed28bc057d3b8ec2db8f3c00763a3618de9addb": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-27T14:55:31+11:00"
+    },
+    "ac2e5c861e9eb658c67cf3ce1910950aea568893": {
+      "repository": "homepage.fumadocs",
+      "at": "2025-08-12T12:35:44+10:00"
+    },
+    "c006e8467879777e93713097778bc121cd8d7717": {
+      "repository": "mynote",
+      "at": "2022-12-01T22:59:02+11:00"
+    },
+    "8a51193c6e922457666013b9471a1fefa9dbba3a": {
+      "repository": "mynote",
+      "at": "2023-10-12T22:28:00+11:00"
+    },
+    "7ccb180ff0c3750f1cf3d979937575fab2f393e4": {
+      "repository": "mynote",
+      "at": "2023-09-26T21:49:20+10:00"
+    },
+    "0e7df34a14aaf05171affd79fba43ac0483fa5c6": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-26T17:05:16+11:00"
+    },
+    "4d14d9307f9ef9141bd2082ae73a84d4d20106b1": {
+      "repository": "mynote",
+      "at": "2025-06-19T20:53:33+10:00"
+    },
+    "3d75194513a602cc7f983c33ed941250f4af6f28": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-11-30T23:37:49+11:00"
+    },
+    "5be62ac556079ecf599efb55c7c15527e2da554b": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-02-15T16:24:40+11:00"
+    },
+    "6e5bb9228499058a1bd36127a2cce470dec50f33": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-10-10T20:28:00+11:00"
+    },
+    "654e9561a9acf1b91a7380a046902431ba5f822d": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-01-10T22:15:42+11:00"
+    },
+    "e1cba7bc2c7bb46a35a4243b79d5b08b46c99be1": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-04-05T23:45:46+10:00"
+    },
+    "749a9f7bef021f92a24407f27965dbef7dd0a060": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-01-27T22:59:49+11:00"
+    },
+    "aea6cec8925b6212ef1d73ec2ad760909c7e6c65": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-03-01T00:15:12+11:00"
+    },
+    "f287edb0919971b88d5bb01db6bcb9f6b0a2afba": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-01-04T23:26:51+11:00"
+    },
+    "03601606fb9727db99e859b5cac13ed706ba8409": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-21T21:19:58+11:00"
+    },
+    "435c52600fd86681c51cbc4c56c35b22b179139e": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-05T00:50:42+11:00"
+    },
+    "05896f2946841788f957ec9813c506f40df2007c": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-10-07T23:58:54+11:00"
+    },
+    "de0f95437291185fbad693699bed143824ecfd92": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-01-11T19:03:00+11:00"
+    },
+    "bf6d1605d8b74c4c43b827e49360edda98f5d540": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-01-18T23:33:32+11:00"
+    },
+    "d2d16cbfe51b89aa1058d6052a51415872cd0e84": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-02-08T16:19:51+11:00"
+    },
+    "af05753fca59962ccc00d0331f80cdedff7987be": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-01-25T00:59:37+11:00"
+    },
+    "1fc48fe0170d36926ee9982b16e42b3bf6b8792e": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-11-29T21:33:18+11:00"
+    },
+    "c607f4eff4ffe037c7b057a881e054fc18fe4320": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-02-14T23:07:56+11:00"
+    },
+    "7deca59d2e0d09b2228e5fb8e8820b1019cc4a3a": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-07-19T23:17:03+10:00"
+    },
+    "624a28d02061e43ed63d1b717f07026ae4fe14b4": {
+      "repository": "mynote",
+      "at": "2025-05-27T23:11:42+10:00"
+    },
+    "fc2b5815362e0012a751b1877631b0a9e9f885fc": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-10-28T23:27:10+11:00"
+    },
+    "8effff3132aa4cc1214c46c2792165a2fe793062": {
+      "repository": "mynote",
+      "at": "2025-05-26T22:07:29+10:00"
+    },
+    "f0082fd9c690cadc2de41113cbe977968254d23a": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-25T23:51:46+11:00"
+    },
+    "195dddde1df5523e2c749a5aebea37e243431859": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-07-31T13:29:40+10:00"
+    },
+    "56832233d599016a3614fa7af7c8cba6e2f4c322": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-26T00:43:17+11:00"
+    }
+  },
+  "notes": {
+    "M365/m365-tenant-security.md": {
+      "created": "4def22071fe392d2f66ec2c443ec1b30f41a260d",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "M365/setup-m365-tenant.md": {
+      "created": "4def22071fe392d2f66ec2c443ec1b30f41a260d",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "Uni-course-notes/Rintro.md": {
+      "created": "a275ebd8c5ad9e295db76956da937ac9d4eb2962",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "Uni-course-notes/cs61a.md": {
+      "created": "0161e2a7925731b7305ad0a3a6927108ac735722",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "Uni-course-notes/fit5032.md": {
+      "created": "e83b47225d3047deae66f281c27663603a17341e",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "Uni-course-notes/fit5046.md": {
+      "created": "768fd052e326c4c0eb048b9e26af53df7d1b4f1b",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "Uni-course-notes/fit5046_assignment.md": {
+      "created": "7b946245045163bb81076042f0653b4afa300dab",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "Uni-course-notes/fit5120.md": {
+      "created": "ab883b37edbe1ae15c7753e308b57cbfb79f7f9d",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "Uni-course-notes/fit5122.md": {
+      "created": "8c78a60765a9cf2ff7aeba4d8f80f4a34f15c27c",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "Uni-course-notes/fit5125.md": {
+      "created": "e83b47225d3047deae66f281c27663603a17341e",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "Uni-course-notes/fit5136.md": {
+      "created": "e83b47225d3047deae66f281c27663603a17341e",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "Uni-course-notes/fit5137.md": {
+      "created": "8c78a60765a9cf2ff7aeba4d8f80f4a34f15c27c",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "Uni-course-notes/fit5147.md": {
+      "created": "768fd052e326c4c0eb048b9e26af53df7d1b4f1b",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "Uni-course-notes/fit5171.md": {
+      "created": "55f16a4bea762968584cb1a08fdec5b1d968b05e",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "Uni-course-notes/fit5171_note.md": {
+      "created": "306aee186d4ab52436746f14d6844ac0ab5c2ec3",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "Uni-course-notes/fit5225.md": {
+      "created": "768fd052e326c4c0eb048b9e26af53df7d1b4f1b",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "Uni-course-notes/fit5225_note.md": {
+      "created": "7b946245045163bb81076042f0653b4afa300dab",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "Uni-course-notes/fit9132.md": {
+      "created": "e83b47225d3047deae66f281c27663603a17341e",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "about/about_changelog.md": {
+      "created": "389179e9d44e7c47aff3acfcaae1aa6f633eb87a",
+      "updated": "95090c619dd278b7c277f9f5e82ec3d2a8ba6607"
+    },
+    "about/about_copyright.md": {
+      "created": "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c",
+      "updated": "fbaba511cf268d5c78b2703c0748e1bcc4a0ebe7"
+    },
+    "about/about_site_building.md": {
+      "created": "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c",
+      "updated": "95090c619dd278b7c277f9f5e82ec3d2a8ba6607"
+    },
+    "certification/CompTIA/A-plus/220-1201-Core1.md": {
+      "created": "4f46ea4a76839ba5ad3a4ffb1a133a6ac11cced1",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "certification/K8s/CKA_learning_note.md": {
+      "created": "ded8fa9ffaedd64cc5566ca820d665b468383710",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "certification/Microsoft/sc-300/sc-300.md": {
+      "created": "c165caad676df6a88e5db7ac41fb5772209322a5",
+      "updated": "fed28bc057d3b8ec2db8f3c00763a3618de9addb"
+    },
+    "certification/aws/saa_c03.md": {
+      "created": "ac2e5c861e9eb658c67cf3ce1910950aea568893",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "certification/cisco/CCNA/CCNA.md": {
+      "created": "c165caad676df6a88e5db7ac41fb5772209322a5",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/Git.md": {
+      "created": "c006e8467879777e93713097778bc121cd8d7717",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "computer-science-note/LeetCode/4sum.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/add-two-numbers.md": {
+      "created": "7ccb180ff0c3750f1cf3d979937575fab2f393e4",
+      "updated": "fed28bc057d3b8ec2db8f3c00763a3618de9addb"
+    },
+    "computer-science-note/LeetCode/best-time-to-buy-and-sell-stock-with-transaction-fee.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/combinations.md": {
+      "created": "7ccb180ff0c3750f1cf3d979937575fab2f393e4",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/confirmation-rate.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/container-with-most-water.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "fed28bc057d3b8ec2db8f3c00763a3618de9addb"
+    },
+    "computer-science-note/LeetCode/count-good-nodes-in-binary-tree.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "fed28bc057d3b8ec2db8f3c00763a3618de9addb"
+    },
+    "computer-science-note/LeetCode/counting-bits.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/determine-if-two-strings-are-close.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/factorial-trailing-zeroes.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/greatest-common-divisor-of-strings.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/is-subsequence.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/jump-game-vii.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/kids-with-the-greatest-number-of-candies.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/koko-eating-bananas.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/kth-largest-element-in-an-array.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/maximum-average-subarray-i.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/merge-strings-alternately.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/palindrome-number.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/path-sum-ii.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "fed28bc057d3b8ec2db8f3c00763a3618de9addb"
+    },
+    "computer-science-note/LeetCode/removing-stars-from-a-string.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/reverse-linked-list.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "fed28bc057d3b8ec2db8f3c00763a3618de9addb"
+    },
+    "computer-science-note/LeetCode/reverse-vowels-of-a-string.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/reverse-words-in-a-string.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/search-suggestions-system.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/single-number.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/string-compression.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/two-sum.md": {
+      "created": "7ccb180ff0c3750f1cf3d979937575fab2f393e4",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/LeetCode/zigzag-conversion.md": {
+      "created": "8a51193c6e922457666013b9471a1fefa9dbba3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "computer-science-note/redis/redis_initial.md": {
+      "created": "7ccb180ff0c3750f1cf3d979937575fab2f393e4",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/linux/faster-secure-arm64-docker-builds.md": {
+      "created": "0e7df34a14aaf05171affd79fba43ac0483fa5c6",
+      "updated": "fed28bc057d3b8ec2db8f3c00763a3618de9addb"
+    },
+    "homelab/linux/install-and-setup-GLPI.md": {
+      "created": "4d14d9307f9ef9141bd2082ae73a84d4d20106b1",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/linux/linux-join-domain.md": {
+      "created": "3d75194513a602cc7f983c33ed941250f4af6f28",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/linux/setup-ssh.md": {
+      "created": "5be62ac556079ecf599efb55c7c15527e2da554b",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/linux/setup-ubuntu.md": {
+      "created": "4d14d9307f9ef9141bd2082ae73a84d4d20106b1",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/linux/sudo-rs-issue.md": {
+      "created": "6e5bb9228499058a1bd36127a2cce470dec50f33",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/linux/update-ubuntu.md": {
+      "created": "654e9561a9acf1b91a7380a046902431ba5f822d",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/postgresql/pigsty-dbaas.md": {
+      "created": "e1cba7bc2c7bb46a35a4243b79d5b08b46c99be1",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/proxmox/Install-Dell-iDRAC-Service-Module-on-ProxmoxVE9.md": {
+      "created": "c165caad676df6a88e5db7ac41fb5772209322a5",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/proxmox/OPNsense.md": {
+      "created": "749a9f7bef021f92a24407f27965dbef7dd0a060",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/proxmox/cloud-init.md": {
+      "created": "aea6cec8925b6212ef1d73ec2ad760909c7e6c65",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/proxmox/proxmox-backup-server-setup.md": {
+      "created": "f287edb0919971b88d5bb01db6bcb9f6b0a2afba",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/proxmox/pve-pdm.md": {
+      "created": "03601606fb9727db99e859b5cac13ed706ba8409",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/proxmox/pve-ssl.md": {
+      "created": "435c52600fd86681c51cbc4c56c35b22b179139e",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/proxmox/pve-update-mellonax-firmware.md": {
+      "created": "05896f2946841788f957ec9813c506f40df2007c",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/proxmox/replace-ssd-rebuild-zpool.md": {
+      "created": "03601606fb9727db99e859b5cac13ed706ba8409",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/proxmox/setup-proxmox-wifi.md": {
+      "created": "de0f95437291185fbad693699bed143824ecfd92",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/proxmox/setup-vlan-using-second-NIC.md": {
+      "created": "bf6d1605d8b74c4c43b827e49360edda98f5d540",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/proxmox/upgrade-proxmox8to9.md": {
+      "created": "ac2e5c861e9eb658c67cf3ce1910950aea568893",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "homelab/proxmox/zfs.md": {
+      "created": "d2d16cbfe51b89aa1058d6052a51415872cd0e84",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/self-hosted/Bitwarden-Lite.md": {
+      "created": "af05753fca59962ccc00d0331f80cdedff7987be",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/self-hosted/Cloudflare-Access.md": {
+      "created": "5be62ac556079ecf599efb55c7c15527e2da554b",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/self-hosted/WGDashboard.md": {
+      "created": "aea6cec8925b6212ef1d73ec2ad760909c7e6c65",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/self-hosted/cloudflare-mesh.md": {
+      "created": "1fc48fe0170d36926ee9982b16e42b3bf6b8792e",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/self-hosted/entraid-cloudflare-access.md": {
+      "created": "e1cba7bc2c7bb46a35a4243b79d5b08b46c99be1",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/self-hosted/n8n.md": {
+      "created": "af05753fca59962ccc00d0331f80cdedff7987be",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/windows-server/AdminDroid.md": {
+      "created": "4def22071fe392d2f66ec2c443ec1b30f41a260d",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/windows-server/Fix-exchange-server.md": {
+      "created": "c607f4eff4ffe037c7b057a881e054fc18fe4320",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/windows-server/SPICE.md": {
+      "created": "bf6d1605d8b74c4c43b827e49360edda98f5d540",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/windows-server/convert-win7-to-hyperv.md": {
+      "created": "7deca59d2e0d09b2228e5fb8e8820b1019cc4a3a",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/windows-server/exchange-server.md": {
+      "created": "624a28d02061e43ed63d1b717f07026ae4fe14b4",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/windows-server/join-second-dc.md": {
+      "created": "bf6d1605d8b74c4c43b827e49360edda98f5d540",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/windows-server/rebuild-ad-forest.md": {
+      "created": "fc2b5815362e0012a751b1877631b0a9e9f885fc",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/windows-server/setup-fileserver.md": {
+      "created": "bf6d1605d8b74c4c43b827e49360edda98f5d540",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/windows-server/update-domain-forest.md": {
+      "created": "bf6d1605d8b74c4c43b827e49360edda98f5d540",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/windows-server/update-exchange-server.md": {
+      "created": "654e9561a9acf1b91a7380a046902431ba5f822d",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "homelab/windows-server/windows_lab.md": {
+      "created": "8effff3132aa4cc1214c46c2792165a2fe793062",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "index.mdx": {
+      "created": "f0082fd9c690cadc2de41113cbe977968254d23a",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    },
+    "interview/ARB-junior-System-Administrator.md": {
+      "created": "195dddde1df5523e2c749a5aebea37e243431859",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "interview/It-support-interview.md": {
+      "created": "6656208220e66db37b7412f262fe6b2edb51a29b",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "interview/swazzy-it-support.md": {
+      "created": "6656208220e66db37b7412f262fe6b2edb51a29b",
+      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+    },
+    "opinions/20261225-claude.md": {
+      "created": "56832233d599016a3614fa7af7c8cba6e2f4c322",
+      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import '@/global.css';
-import { RootProvider } from 'fumadocs-ui/provider/next';
+import { SiteProvider } from './site-provider';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
@@ -19,7 +19,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.className} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col antialiased">
-        <RootProvider>{children}</RootProvider>
+        <SiteProvider>{children}</SiteProvider>
       </body>
     </html>
   );
