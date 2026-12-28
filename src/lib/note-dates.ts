@@ -6,7 +6,7 @@ const notes: Record<string, { created: string; updated: string }> = history.note
 
 export function getNoteDates(path: string) {
   const note = notes[path];
-  if (!note) return; // A new local draft has no Git history yet.
+  if (!note) return; // Dates are optional until a manual entry is added.
   return {
     created: { sha: note.created, ...commits[note.created] },
     updated: { sha: note.updated, ...commits[note.updated] },

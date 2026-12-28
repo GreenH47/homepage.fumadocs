@@ -1,6 +1,13 @@
 {
-  "revision": "95090c619dd278b7c277f9f5e82ec3d2a8ba6607",
   "commits": {
+    "804d05fe7b2c2bd74f9c0b10aa9050a9b607799f": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-28T14:26:27+11:00"
+    },
+    "b1bbe3d14f921d01a5d9f1f8fa592b4d6bc28283": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-28T14:06:18+11:00"
+    },
     "6656208220e66db37b7412f262fe6b2edb51a29b": {
       "repository": "homepage.fumadocs",
       "at": "2025-07-30T21:38:24+10:00"
@@ -281,7 +288,7 @@
     },
     "about/about_changelog.md": {
       "created": "389179e9d44e7c47aff3acfcaae1aa6f633eb87a",
-      "updated": "95090c619dd278b7c277f9f5e82ec3d2a8ba6607"
+      "updated": "b1bbe3d14f921d01a5d9f1f8fa592b4d6bc28283"
     },
     "about/about_copyright.md": {
       "created": "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c",
@@ -437,7 +444,7 @@
     },
     "homelab/linux/faster-secure-arm64-docker-builds.md": {
       "created": "0e7df34a14aaf05171affd79fba43ac0483fa5c6",
-      "updated": "fed28bc057d3b8ec2db8f3c00763a3618de9addb"
+      "updated": "804d05fe7b2c2bd74f9c0b10aa9050a9b607799f"
     },
     "homelab/linux/install-and-setup-GLPI.md": {
       "created": "4d14d9307f9ef9141bd2082ae73a84d4d20106b1",
@@ -585,7 +592,7 @@
     },
     "index.mdx": {
       "created": "f0082fd9c690cadc2de41113cbe977968254d23a",
-      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+      "updated": "804d05fe7b2c2bd74f9c0b10aa9050a9b607799f"
     },
     "interview/ARB-junior-System-Administrator.md": {
       "created": "195dddde1df5523e2c749a5aebea37e243431859",

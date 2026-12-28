@@ -25,7 +25,6 @@ const config = {
       new URL('https://s3.greenhuang.com/docs/**'),
       new URL('https://s3.greenhuang.com/public/images/**'),
       new URL('https://s3.greenhuang.com/public/images/**?v=20261227'),
-      new URL('https://i.imgur.com/X4arWge.jpg'),
     ],
   },
 };

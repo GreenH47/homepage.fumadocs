@@ -10,8 +10,7 @@
     "dev": "next dev --webpack",
     "lint": "eslint .",
     "start": "next start",
-    "sync:images": "node scripts/sync-note-images.mjs",
-    "sync:history": "node scripts/sync-note-history.mjs"
+    "sync:images": "node scripts/sync-note-images.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

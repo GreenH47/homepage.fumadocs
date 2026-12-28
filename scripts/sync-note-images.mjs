@@ -9,12 +9,7 @@ for (const file of await readdir('content/docs', { recursive: true })) {
   if (!/\.mdx?$/.test(file) || file.includes('.obsidian')) continue;
   const text = await readFile(`content/docs/${file}`, 'utf8');
   for (const [, src] of text.matchAll(/!\[[^\]\n]*\]\((https:\/\/[^\s)]+)\)/g)) {
-    if (
-      src.startsWith('https://s3.greenhuang.com/docs/') ||
-      src === 'https://i.imgur.com/X4arWge.jpg'
-    ) {
-      sources.add(src);
-    }
+    if (src.startsWith('https://s3.greenhuang.com/docs/')) sources.add(src);
   }
 }
 

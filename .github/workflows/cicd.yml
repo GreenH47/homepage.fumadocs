@@ -24,10 +24,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0
-
-      - name: Refresh note dates before building the image
-        run: node scripts/sync-note-history.mjs
 
       # Run outside the layer cache so new advisories are checked on every build.
       - name: Audit the lockfile with the project's pinned pnpm

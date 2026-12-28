@@ -30,8 +30,10 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
         <DocsDescription className="mt-3 mb-0 text-base leading-relaxed text-pretty md:text-lg">
           {page.data.description}
         </DocsDescription>
-        <NoteDates path={page.path} />
-        <NoteActions path={page.path} url={page.url} />
+        <div className="mt-3 flex items-center gap-3">
+          <NoteDates path={page.path} />
+          <NoteActions path={page.path} url={page.url} />
+        </div>
       </header>
       <DocsBody>
         <MDXContent

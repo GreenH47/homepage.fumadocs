@@ -1,6 +1,6 @@
 ---
 title: How this site uses Fumadocs and Next.js
-description: Run the site locally, preview a production build or use Docker. See how Next.js and Fumadocs turn Markdown files into searchable pages.
+description: Run the site locally or with Docker and see how Next.js and Fumadocs handle note dates, responsive images and search.
 ---
 
 I use Next.js for [my homepage](/) and Fumadocs for [my technical notes](/docs). The two share a layout, a theme and contact links. The [homepage changelog](./about_changelog.md) covers the earlier versions and the AI-assisted refactor in v4.0.
@@ -64,11 +64,41 @@ To publish a note, add a `.md` or `.mdx` file under `content/docs/` with a title
 This page starts in `content/docs/about/about_site_building.md`. Its folder and filename give it the URL `/docs/about/about_site_building`.
 
 1. `src/lib/source.ts` defines the collection under `content/docs/` and loads it at `/docs`. The docs layout uses its page tree for the sidebar.
-2. `source.config.ts` configures how Fumadocs compiles Markdown. Each page loads its own content and table of contents when it renders.
+2. `source.config.ts` leaves the top heading for the page title, adjusts the heading levels in the note and selects high-contrast code colours for light and dark mode.
 3. `src/app/docs/[[...slug]]/page.tsx` looks up the requested note. It uses the title and description from the front matter for the page heading and metadata.
 4. `src/mdx-components.tsx` supplies the components that render the note, including zoomable images.
 
 I can link to [the copyright notes](./about_copyright.md) using a relative Markdown path. Fumadocs resolves that path to the published page.
+
+### Open a note
+
+[`src/app/docs/note-actions.tsx`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/docs/note-actions.tsx) places the **Open** menu beside the dates at the top of each note. **Open in GitHub** links to the source file. **Open in ChatGPT** starts a prompt with the public page URL.
+
+**View as Markdown** opens the [Markdown route](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/markdown/%5B...path%5D/route.ts). At build time, Next.js generates a plain-text copy of each file in the docs collection. You can [read the Markdown for this page](/markdown/about/about_site_building.md) to see how it differs from the rendered page.
+
+### Creation and update dates
+
+I keep dates and commit links in [`src/lib/note-history.json`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/lib/note-history.json). That lets a note keep its original creation date when I move it from [FIT_STUDY_NOTE](https://github.com/GreenH47/FIT_STUDY_NOTE) or [mynote](https://github.com/GreenH47/mynote). Builds leave these records unchanged.
+
+After committing a note, I update two sections of the file by hand.
+
+1. In `commits`, use the full commit hash as the key. Set `repository` to the GitHub repository name and `at` to the ISO 8601 timestamp including its time zone.
+2. In `notes`, find the path relative to `content/docs/`. This page uses `about/about_site_building.md`.
+3. Set `updated` to the new hash and keep `created` pointing to the first commit. For a new note, set both fields to its first commit.
+
+The `getNoteDates()` function in [`src/lib/note-dates.ts`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/lib/note-dates.ts) looks up both hashes in `commits`. [`NoteDates`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/docs/note-dates.tsx) shows the dates in Melbourne time. Hover over a date to see the time or select it to view the commit on GitHub. The **Open** menu stays available even if a note has no dates.
+
+### Responsive screenshots
+
+I use standard Markdown image syntax so the notes stay portable. After adding or removing screenshots, I run the following command from the project root.
+
+```sh
+pnpm sync:images
+```
+
+[`scripts/sync-note-images.mjs`](https://github.com/GreenH47/homepage.fumadocs/blob/master/scripts/sync-note-images.mjs) scans Markdown and MDX files for images under `https://s3.greenhuang.com/docs/`. It fetches dimensions only for URLs missing from `src/lib/note-image-sizes.json` and drops unused entries. If a replacement image has the same URL but different dimensions, remove its entry before running the command. Commit the updated JSON file with the note.
+
+[`NoteImage`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/mdx-components.tsx) uses the saved width and height to reserve space while a screenshot loads. The browser can choose a smaller image on mobile and defer offscreen images. A screenshot without saved dimensions still loads and supports zoom. The build can run without fetching screenshots from S3.
 
 ## How the homepage works
 
@@ -98,4 +128,8 @@ The LeetCode and SC-300 notes reference images under `https://s3.greenhuang.com/
 
 ## Search and sitemap
 
-The search endpoint in `src/app/api/search/route.ts` queries the same collection that powers the sidebar. When I run `pnpm build`, Next.js generates the document pages and uses `src/app/sitemap.ts` to include the homepage and every note in the [sitemap](/sitemap.xml).
+[`src/app/site-provider.tsx`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/site-provider.tsx) wraps the site in the Fumadocs provider. Its `SiteLink` turns off prefetching by default so opening the blog index doesn’t trigger a request for every visible note.
+
+When you first open search, `DeferredSearch` loads the search dialog. It stays mounted after closing so it can finish its animation and return focus to the page. On the server, [`src/app/api/search/route.ts`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/api/search/route.ts) uses `createFromSource(source)` to handle `GET /api/search` requests against the same collection as the sidebar.
+
+At build time, `src/app/sitemap.ts` lists the homepage and every note in the [sitemap](/sitemap.xml). Each note’s `lastModified` value comes from the same saved update time shown at the top of the page.
