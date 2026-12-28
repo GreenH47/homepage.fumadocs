@@ -1,24 +1,16 @@
 {
   "commits": {
-    "3c67c9a3f9d58672562ebd5414dfd2aeadd3f5b9": {
+    "c9db7a19219662adc82c62bb6e8132eb1a8b76a5": {
       "repository": "homepage.fumadocs",
-      "at": "2026-12-28T22:58:25+11:00"
+      "at": "2026-12-29T00:15:01+11:00"
     },
-    "57d6dc0ea89b7b58672c0abeeb5f91a878b4017d": {
+    "520833e01cf0fc5929fc80ecb080178d034365fe": {
       "repository": "homepage.fumadocs",
-      "at": "2026-12-28T22:58:03+11:00"
-    },
-    "8a2b3fcb30fed5ae2c1b3051c02d1bda00a2dd2b": {
-      "repository": "homepage.fumadocs",
-      "at": "2026-12-28T18:27:35+11:00"
+      "at": "2026-12-29T00:14:22+11:00"
     },
     "e9e422bb8dbeef054ee4277eecf14ca7cd854c1b": {
       "repository": "homepage.fumadocs",
       "at": "2026-12-28T18:00:49+11:00"
-    },
-    "804d05fe7b2c2bd74f9c0b10aa9050a9b607799f": {
-      "repository": "homepage.fumadocs",
-      "at": "2026-12-28T14:26:27+11:00"
     },
     "6656208220e66db37b7412f262fe6b2edb51a29b": {
       "repository": "homepage.fumadocs",
@@ -228,11 +220,11 @@
   "notes": {
     "M365/m365-tenant-security.md": {
       "created": "4def22071fe392d2f66ec2c443ec1b30f41a260d",
-      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+      "updated": "520833e01cf0fc5929fc80ecb080178d034365fe"
     },
     "M365/setup-m365-tenant.md": {
       "created": "4def22071fe392d2f66ec2c443ec1b30f41a260d",
-      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+      "updated": "520833e01cf0fc5929fc80ecb080178d034365fe"
     },
     "Uni-course-notes/Rintro.md": {
       "created": "a275ebd8c5ad9e295db76956da937ac9d4eb2962",
@@ -300,7 +292,7 @@
     },
     "about/about_changelog.md": {
       "created": "389179e9d44e7c47aff3acfcaae1aa6f633eb87a",
-      "updated": "3c67c9a3f9d58672562ebd5414dfd2aeadd3f5b9"
+      "updated": "c9db7a19219662adc82c62bb6e8132eb1a8b76a5"
     },
     "about/about_copyright.md": {
       "created": "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c",
@@ -308,7 +300,7 @@
     },
     "about/about_site_building.md": {
       "created": "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c",
-      "updated": "57d6dc0ea89b7b58672c0abeeb5f91a878b4017d"
+      "updated": "520833e01cf0fc5929fc80ecb080178d034365fe"
     },
     "certification/CompTIA/A-plus/220-1201-Core1.md": {
       "created": "4f46ea4a76839ba5ad3a4ffb1a133a6ac11cced1",
@@ -456,7 +448,7 @@
     },
     "homelab/linux/faster-secure-arm64-docker-builds.md": {
       "created": "0e7df34a14aaf05171affd79fba43ac0483fa5c6",
-      "updated": "8a2b3fcb30fed5ae2c1b3051c02d1bda00a2dd2b"
+      "updated": "520833e01cf0fc5929fc80ecb080178d034365fe"
     },
     "homelab/linux/install-and-setup-GLPI.md": {
       "created": "4d14d9307f9ef9141bd2082ae73a84d4d20106b1",
@@ -580,7 +572,7 @@
     },
     "homelab/windows-server/join-second-dc.md": {
       "created": "bf6d1605d8b74c4c43b827e49360edda98f5d540",
-      "updated": "467e8e6b112365c119de9e5044d07712d3c6e68f"
+      "updated": "520833e01cf0fc5929fc80ecb080178d034365fe"
     },
     "homelab/windows-server/rebuild-ad-forest.md": {
       "created": "fc2b5815362e0012a751b1877631b0a9e9f885fc",
@@ -604,7 +596,7 @@
     },
     "index.mdx": {
       "created": "f0082fd9c690cadc2de41113cbe977968254d23a",
-      "updated": "804d05fe7b2c2bd74f9c0b10aa9050a9b607799f"
+      "updated": "520833e01cf0fc5929fc80ecb080178d034365fe"
     },
     "interview/ARB-junior-System-Administrator.md": {
       "created": "195dddde1df5523e2c749a5aebea37e243431859",
