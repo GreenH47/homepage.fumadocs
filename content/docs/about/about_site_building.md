@@ -49,7 +49,7 @@ Compose pulls `greenh47/homepage-fumadocs:nextjs` and serves it at [127.0.0.1:70
 ### Build an image with local changes
 
 ```sh
-docker build --platform linux/arm64 -t greenh47/homepage-fumadocs:local .
+docker build --platform linux/arm64 --build-arg BUILD_COMMIT="$(git rev-parse HEAD)" -t greenh47/homepage-fumadocs:local .
 docker run --rm --platform linux/arm64 -p 127.0.0.1:8000:3000 greenh47/homepage-fumadocs:local
 ```
 
@@ -114,8 +114,11 @@ pnpm sync:images
 | `experiences.tsx` | Shows the three most recent roles after **About me**, links to recommendations and uses HTML `<details>` and `<summary>` to reveal older roles. |
 | `social-icons.tsx` | Renders the same set of links in the introduction and contact section. |
 | `contact.tsx` | Displays the email address as a `mailto:` link and includes a copy button. |
+| `footer.tsx` | Shows the build time in Melbourne and links the short commit ID to the full revision on GitHub. |
 
 The sections render on the server. Only `components/copy-email-button.tsx` needs client-side JavaScript to write to the clipboard and show feedback. Headings, paragraphs and links use standard HTML.
+
+The footer identifies the build served at `/`. For a local build, `next.config.mjs` reads the current commit from Git and flags changes to tracked files. The Docker build excludes `.git`, so GitHub Actions passes the image’s full commit ID through `BUILD_COMMIT`. Without Git or a supplied revision, the footer shows just the build time.
 
 ## Shared links and images
 

@@ -23,7 +23,8 @@ export const FAVICON_URL = `${S3_URL}/favicon.ico`;
 export const OPEN_GRAPH_IMAGE_URL = `${S3_URL}/green-opengraph.png`;
 export const RESUME_URL = `${S3_URL}/GreenHuang-IT-Support.pdf`;
 export const GITHUB_URL = 'https://github.com/GreenH47';
-export const DOCS_SOURCE_URL = `${GITHUB_URL}/homepage.fumadocs/blob/master/content/docs`;
+export const REPOSITORY_URL = `${GITHUB_URL}/homepage.fumadocs`;
+export const DOCS_SOURCE_URL = `${REPOSITORY_URL}/blob/master/content/docs`;
 export const FUMADOCS_URL = 'https://github.com/fuma-nama/fumadocs';
 
 // These files replaced older images at the same CDN paths.
@@ -32,12 +33,12 @@ export const ABOUT_IMAGE = sizedImage('green-pose.jpg?v=20261227', 1024, 1536);
 export const WECHAT_ICON_URL = imageUrl('logos/wechat.svg?v=20261227');
 
 export const HOME_LINKS = [
+  { text: 'Blog', url: '/docs', active: 'nested-url' as const, on: 'nav' as const },
   { text: 'About', url: '#about' },
   { text: 'Employment', url: '#employment' },
   { text: 'Projects', url: '#projects' },
   { text: 'Resume', url: RESUME_URL },
   { text: 'Contact', url: '#contact' },
-  { text: 'Blog', url: '/docs', active: 'nested-url' as const, on: 'nav' as const },
 ];
 
 export const CONTACT_EMAIL = 'inbox@greenhuang.com';

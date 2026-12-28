@@ -19,6 +19,7 @@ COPY scripts/check-content.mjs scripts/notes.mjs ./scripts/
 COPY src/ ./src/
 COPY content/docs/ ./content/docs/
 ENV DOCKER_STANDALONE=1
+ARG BUILD_COMMIT
 RUN --mount=type=cache,target=/app/.next/cache \
     pnpm run build
 

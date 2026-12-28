@@ -34,6 +34,7 @@ jobs:
       - name: Build the production image
         run: |
           docker buildx build --load --platform linux/arm64 \
+            --build-arg "BUILD_COMMIT=$GITHUB_SHA" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             --tag "$IMAGE:$GITHUB_SHA" .
 
@@ -44,7 +45,7 @@ jobs:
         run: |
           trap 'docker compose logs --no-color home_page; docker compose down' EXIT
           docker compose up --pull never --wait --wait-timeout 90 home_page
-          docker compose exec -T home_page node --input-type=module < .github/smoke-test.mjs
+          docker compose exec -T -e "EXPECTED_COMMIT=$GITHUB_SHA" home_page node --input-type=module < .github/smoke-test.mjs
 
       - name: Block high and critical vulnerabilities with available fixes
         run: |

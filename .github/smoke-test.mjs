@@ -57,7 +57,24 @@ function checkPortfolio(html, paths) {
       notes.add(href);
     }
   }
-  assert(notes.size >= 3, 'Expected at least three featured notes on the homepage');
+  for (const path of [
+    '/docs/homelab/proxmox/cloud-init',
+    '/docs/M365/m365-tenant-security',
+    '/docs/homelab/self-hosted/Bitwarden-Lite',
+  ]) {
+    assert(notes.has(path), `Missing featured note: ${path}`);
+  }
+
+  const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+  assert(footer, 'Missing homepage footer');
+  const builtAt = footer.match(/<time\b[^>]*dateTime="([^"]+)"/i)?.[1];
+  assert(Number.isFinite(Date.parse(builtAt)), 'Missing or invalid build date');
+  const commit = process.env.EXPECTED_COMMIT;
+  if (commit) {
+    const url = `https://github.com/GreenH47/homepage.fumadocs/commit/${commit}`;
+    assert(footer.includes(`href="${url}"`), 'Footer links to the wrong commit');
+    assert(footer.includes(`>${commit.slice(0, 7)}</a>`), 'Incorrect short commit in footer');
+  }
 }
 
 async function checkImageOptimisation(html) {

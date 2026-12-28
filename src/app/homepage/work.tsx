@@ -1,4 +1,4 @@
-import { ArrowRight, GitBranch, HardDrive, Network } from 'lucide-react';
+import { ArrowRight, KeyRound, Server, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { PROJECTS } from './data';
 import ProjectDetails from './components/project-details';
@@ -6,28 +6,28 @@ import Container from './components/container';
 
 const featuredNotes = [
   {
-    icon: GitBranch,
-    topic: 'Docker · GitHub Actions',
-    title: 'From 11m 29s to 1m 42s',
+    icon: Server,
+    topic: 'Proxmox · cloud-init',
+    title: 'Automating Ubuntu VM setup',
     summary:
-      'I moved this site’s Docker build to a native ARM64 runner. Next.js standalone output cut the local image from 869 MB to 417 MB.',
-    href: '/docs/homelab/linux/faster-secure-arm64-docker-builds',
+      'I built a reusable Proxmox template that configures SSH keys, networking and package updates when an Ubuntu VM first boots.',
+    href: '/docs/homelab/proxmox/cloud-init',
   },
   {
-    icon: HardDrive,
-    topic: 'Proxmox · ZFS',
-    title: 'Rebuilding a ZFS mirror',
+    icon: ShieldCheck,
+    topic: 'Microsoft 365 · Entra ID',
+    title: 'Securing a Microsoft 365 tenant',
     summary:
-      'After a reboot, a drive name pointed to the wrong SSD. I checked the serial numbers before rebuilding the mirror in 26 seconds.',
-    href: '/docs/homelab/proxmox/replace-ssd-rebuild-zpool',
+      'I reviewed admin access, blocked automatic forwarding to external addresses and added warnings to email from outside the organisation.',
+    href: '/docs/M365/m365-tenant-security',
   },
   {
-    icon: Network,
-    topic: 'Windows Server · Active Directory',
-    title: 'A second domain controller',
+    icon: KeyRound,
+    topic: 'Docker · PostgreSQL',
+    title: 'Self-hosting Bitwarden Lite',
     summary:
-      'I promoted a Windows Server 2025 machine in my lab, then checked replication and time synchronisation across both controllers.',
-    href: '/docs/homelab/windows-server/join-second-dc',
+      'I deployed Bitwarden Lite on an ARM64 VPS, kept PostgreSQL on a private Docker network and automated backups with n8n.',
+    href: '/docs/homelab/self-hosted/Bitwarden-Lite',
   },
 ];
 

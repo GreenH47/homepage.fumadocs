@@ -5,6 +5,14 @@ description: Dated changes to Green Huang’s homepage and blog, from MkDocs on 
 
 ## v4.9 · 2026-12-29 · Search and portfolio
 
+### Homepage follow-up
+
+- Removed the education and certification list from **About me** so the troubleshooting example leads directly into **Employment**.
+- Moved **Blog** to the first position in the homepage navigation. **Homelab projects** now features [Proxmox cloud-init](../homelab/proxmox/cloud-init.md), [Microsoft 365 tenant security](../M365/m365-tenant-security.md) and [self-hosting Bitwarden Lite](../homelab/self-hosted/Bitwarden-Lite.md).
+- Added the Melbourne build time and a link to the Git commit in the homepage footer. The Docker smoke test checks that the link matches the revision built by GitHub Actions.
+
+### Initial release
+
 - Added support for `M365`, `MS365`, `AD`, `K8s`, `PVE`, `PBS` and `SC300` in site search. A search for `M365` previously returned nothing. It now puts the [tenant setup](../M365/setup-m365-tenant.md) and [email security](../M365/m365-tenant-security.md) guides first. [`520833e`](https://github.com/GreenH47/homepage.fumadocs/commit/520833e01cf0fc5929fc80ecb080178d034365fe)
 - Ranked matching titles ahead of passing mentions and kept each note’s section links together. Updated the Microsoft 365, Active Directory and Docker guides while preserving existing URLs and section links. [`520833e`](https://github.com/GreenH47/homepage.fumadocs/commit/520833e01cf0fc5929fc80ecb080178d034365fe)
 - Moved **About me** and **Employment** above projects and skills. Added a **Work history** shortcut beside the resume, grouped job titles with their dates on mobile and linked directly to recommendations. [`520833e`](https://github.com/GreenH47/homepage.fumadocs/commit/520833e01cf0fc5929fc80ecb080178d034365fe)
