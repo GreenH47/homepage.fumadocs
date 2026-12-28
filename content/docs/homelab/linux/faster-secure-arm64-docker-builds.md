@@ -5,7 +5,7 @@ description: I moved my Next.js build from QEMU to a native ARM64 GitHub Actions
 
 My commit message was `rewrite title and desc`. GitHub Actions spent **11 minutes and 29 seconds** getting those edits into a Docker image.
 
-I’m quite happy to sit through Green Day’s *Jesus of Suburbia*. I’m less enthusiastic about watching `pnpm run build` for that long.
+I’m quite happy to sit through [Green Day’s *Jesus of Suburbia*.](https://www.youtube.com/watch?v=lPLvBO_2Gn0)I’m less enthusiastic about watching `pnpm run build` for that long.
 
 The clue was buried in the Docker log. Installing packages took 50 seconds. **Webpack alone took over five minutes.** I was building a Linux ARM64 image for my homelab on an x64 runner, so QEMU was translating instructions while Next.js compiled the site.
 
