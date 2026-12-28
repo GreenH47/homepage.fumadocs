@@ -3,6 +3,16 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v4.8 · 2026-12-28 · Turbopack and automated content checks
+
+- Switched production builds to Turbopack and kept Webpack for local development. In one cached Windows comparison, `next build` took 19.5 seconds with Turbopack and 52.8 seconds with Webpack. Both builds produced the same sitemap, links, section IDs and 99 Markdown files. [`57d6dc0`](https://github.com/GreenH47/homepage.fumadocs/commit/57d6dc0ea89b7b58672c0abeeb5f91a878b4017d)
+- Verified the production Compose setup on native AMD64 and emulated ARM64. The first ARM64 search timed out while another build was running. On a fresh start the full smoke test passed with the original 15-second timeout. [`57d6dc0`](https://github.com/GreenH47/homepage.fumadocs/commit/57d6dc0ea89b7b58672c0abeeb5f91a878b4017d)
+- Added `pnpm check:content` before local and Docker builds. It checks front matter, duplicate routes, internal links, heading anchors, screenshot dimensions and saved Git revisions. The first pass covered 99 notes and 886 screenshot URLs. [`57d6dc0`](https://github.com/GreenH47/homepage.fumadocs/commit/57d6dc0ea89b7b58672c0abeeb5f91a878b4017d)
+- Shared the Markdown parser between validation and `pnpm sync:images`. Both commands now recognise reference-style screenshots and skip examples in fenced code blocks. [`57d6dc0`](https://github.com/GreenH47/homepage.fumadocs/commit/57d6dc0ea89b7b58672c0abeeb5f91a878b4017d)
+- Added Git line-ending rules and expanded the ignore list for local configuration, credentials and editor files. [`57d6dc0`](https://github.com/GreenH47/homepage.fumadocs/commit/57d6dc0ea89b7b58672c0abeeb5f91a878b4017d)
+- Updated the README with local checks and ARM64 deployment steps. Added the first annotated release tag at [v4.7](https://github.com/GreenH47/homepage.fumadocs/tree/v4.7) and retired the old `sync` branch after checking both interview notes against `master`. [`57d6dc0`](https://github.com/GreenH47/homepage.fumadocs/commit/57d6dc0ea89b7b58672c0abeeb5f91a878b4017d)
+- Switched the repository licence from MITNC-1.1 to [MITNC-1.0](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE), added Green Huang’s copyright notice and included the licence in the Docker image. [`57d6dc0`](https://github.com/GreenH47/homepage.fumadocs/commit/57d6dc0ea89b7b58672c0abeeb5f91a878b4017d)
+
 ## v4.7 · 2026-12-28 · Testing the production Compose setup
 
 - Switched the ARM64 runner to Ubuntu 26.04. CI starts the image it just built with the production Compose file and waits for the health check before testing search, sitemap pages and image optimisation under the deployed resource limits. [`8a2b3fc`](https://github.com/GreenH47/homepage.fumadocs/commit/8a2b3fcb30fed5ae2c1b3051c02d1bda00a2dd2b)
