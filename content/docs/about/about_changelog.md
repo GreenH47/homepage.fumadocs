@@ -3,6 +3,14 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v4.9 · 2026-12-29 · Search and portfolio
+
+- Added support for `M365`, `MS365`, `AD`, `K8s`, `PVE`, `PBS` and `SC300` in site search. A search for `M365` previously returned nothing. It now puts the [tenant setup](../M365/setup-m365-tenant.md) and [email security](../M365/m365-tenant-security.md) guides first. [`520833e`](https://github.com/GreenH47/homepage.fumadocs/commit/520833e01cf0fc5929fc80ecb080178d034365fe)
+- Ranked matching titles ahead of passing mentions and kept each note’s section links together. Updated the Microsoft 365, Active Directory and Docker guides while preserving existing URLs and section links. [`520833e`](https://github.com/GreenH47/homepage.fumadocs/commit/520833e01cf0fc5929fc80ecb080178d034365fe)
+- Moved **About me** and **Employment** above projects and skills. Added a **Work history** shortcut beside the resume, grouped job titles with their dates on mobile and linked directly to recommendations. [`520833e`](https://github.com/GreenH47/homepage.fumadocs/commit/520833e01cf0fc5929fc80ecb080178d034365fe)
+- Added a **Homelab projects** section with links to the [ARM64 Docker build](../homelab/linux/faster-secure-arm64-docker-builds.md), [Proxmox ZFS mirror rebuild](../homelab/proxmox/replace-ssd-rebuild-zpool.md) and [second domain controller](../homelab/windows-server/join-second-dc.md). [`520833e`](https://github.com/GreenH47/homepage.fumadocs/commit/520833e01cf0fc5929fc80ecb080178d034365fe)
+- Extended the Docker smoke test to check search rankings, section links and featured notes against the sitemap. Tested 45 searches locally and checked the homepage at 13 screen widths in Chrome. [`520833e`](https://github.com/GreenH47/homepage.fumadocs/commit/520833e01cf0fc5929fc80ecb080178d034365fe)
+
 ## v4.8 · 2026-12-28 · Turbopack and automated content checks
 
 - Switched production builds to Turbopack and kept Webpack for local development. In one cached Windows comparison, `next build` took 19.5 seconds with Turbopack and 52.8 seconds with Webpack. Both builds produced the same sitemap, links, section IDs and 99 Markdown files. [`57d6dc0`](https://github.com/GreenH47/homepage.fumadocs/commit/57d6dc0ea89b7b58672c0abeeb5f91a878b4017d)
