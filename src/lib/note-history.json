@@ -1,12 +1,16 @@
 {
   "commits": {
+    "75d3e2ed403f20cb61fc17213df39fec084c4736": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-28T18:01:05+11:00"
+    },
+    "e9e422bb8dbeef054ee4277eecf14ca7cd854c1b": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-28T18:00:49+11:00"
+    },
     "804d05fe7b2c2bd74f9c0b10aa9050a9b607799f": {
       "repository": "homepage.fumadocs",
       "at": "2026-12-28T14:26:27+11:00"
-    },
-    "b1bbe3d14f921d01a5d9f1f8fa592b4d6bc28283": {
-      "repository": "homepage.fumadocs",
-      "at": "2026-12-28T14:06:18+11:00"
     },
     "6656208220e66db37b7412f262fe6b2edb51a29b": {
       "repository": "homepage.fumadocs",
@@ -232,7 +236,7 @@
     },
     "Uni-course-notes/fit5032.md": {
       "created": "e83b47225d3047deae66f281c27663603a17341e",
-      "updated": "c0cfa62d160041f5bf4bb9628870f2f84e918ec5"
+      "updated": "e9e422bb8dbeef054ee4277eecf14ca7cd854c1b"
     },
     "Uni-course-notes/fit5046.md": {
       "created": "768fd052e326c4c0eb048b9e26af53df7d1b4f1b",
@@ -288,7 +292,7 @@
     },
     "about/about_changelog.md": {
       "created": "389179e9d44e7c47aff3acfcaae1aa6f633eb87a",
-      "updated": "b1bbe3d14f921d01a5d9f1f8fa592b4d6bc28283"
+      "updated": "75d3e2ed403f20cb61fc17213df39fec084c4736"
     },
     "about/about_copyright.md": {
       "created": "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c",
@@ -296,7 +300,7 @@
     },
     "about/about_site_building.md": {
       "created": "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c",
-      "updated": "95090c619dd278b7c277f9f5e82ec3d2a8ba6607"
+      "updated": "e9e422bb8dbeef054ee4277eecf14ca7cd854c1b"
     },
     "certification/CompTIA/A-plus/220-1201-Core1.md": {
       "created": "4f46ea4a76839ba5ad3a4ffb1a133a6ac11cced1",
