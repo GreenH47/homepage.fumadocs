@@ -11,27 +11,30 @@ export default function ExperienceSection() {
   ));
 
   return (
-    <Container id="employment">
-      <div className="flex flex-col items-center gap-4">
-        <h2>
-          <Tag label="Employment Experience" />
-        </h2>
-        <p className="max-w-xl text-center text-lg font-bold md:text-xl">
-          Here is a quick summary of my most recent EMPLOYMENT experiences:
-        </p>
+    <Container id="employment" className="py-8 md:py-10 lg:py-12">
+      <h2 className="self-center">
+        <Tag label="Employment" />
+      </h2>
+
+      <div className="flex flex-col gap-5">
+        {jobs.slice(0, MAX_VISIBLE)}
+
+        {jobs.length > MAX_VISIBLE && (
+          <details className="group">
+            <summary className="mx-auto w-fit cursor-pointer rounded-lg px-4 py-2 text-sm font-medium hover:bg-fd-accent">
+              <span className="group-open:hidden">Show earlier roles</span>
+              <span className="hidden group-open:inline">Hide earlier roles</span>
+            </summary>
+            <div className="mt-5 flex flex-col gap-5">{jobs.slice(MAX_VISIBLE)}</div>
+          </details>
+        )}
+        <a
+          href="#recommendations"
+          className="self-center text-sm font-medium underline underline-offset-4"
+        >
+          Read recommendations
+        </a>
       </div>
-
-      {jobs.slice(0, MAX_VISIBLE)}
-
-      {jobs.length > MAX_VISIBLE && (
-        <details className="group">
-          <summary className="mx-auto w-fit cursor-pointer rounded-lg px-4 py-2 text-sm font-medium hover:bg-fd-accent">
-            <span className="group-open:hidden">See more</span>
-            <span className="hidden group-open:inline">See less</span>
-          </summary>
-          <div className="mt-6 flex flex-col gap-6 md:gap-12">{jobs.slice(MAX_VISIBLE)}</div>
-        </details>
-      )}
     </Container>
   );
 }

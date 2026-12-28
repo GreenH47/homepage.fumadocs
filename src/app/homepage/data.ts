@@ -32,11 +32,12 @@ export const ABOUT_IMAGE = sizedImage('green-pose.jpg?v=20261227', 1024, 1536);
 export const WECHAT_ICON_URL = imageUrl('logos/wechat.svg?v=20261227');
 
 export const HOME_LINKS = [
-  { text: 'Blog', url: '/docs', active: 'nested-url' as const, on: 'nav' as const },
-  { text: 'Resume', url: RESUME_URL },
   { text: 'About', url: '#about' },
   { text: 'Employment', url: '#employment' },
-  { text: 'Recommendations', url: '#recommendations' },
+  { text: 'Projects', url: '#projects' },
+  { text: 'Resume', url: RESUME_URL },
+  { text: 'Contact', url: '#contact' },
+  { text: 'Blog', url: '/docs', active: 'nested-url' as const, on: 'nav' as const },
 ];
 
 export const CONTACT_EMAIL = 'inbox@greenhuang.com';
@@ -207,17 +208,16 @@ export const LAB_AND_WEB_SKILLS: TechDetails[] = [
 export const EXPERIENCES: ExperienceDetails[] = [
   {
     logo: thumbnail('work-logo/swazzy.png'),
-    logoAlt: 'Swazzy Synergy logo',
-    position: 'Swazzy Synergy – IT Support Engineer',
+    logoAlt: 'Swazzy Pty Ltd logo',
+    position: 'Swazzy Pty Ltd – IT Support Engineer',
     companyUrl: 'https://swazzy.support/',
     startDate: new Date(2025, 7, 14),
     currentlyWorkHere: true,
     summary: [
-      'Provide onsite and remote L1/L2 support across client sites. Track SLAs, document fixes and escalate incidents in ServiceNow and Jira.',
-      'Manage onboarding, permissions and group policies in Active Directory and Entra ID. Resolve sign-in, email and sync issues across Microsoft 365.',
-      'Image and troubleshoot Windows 10 and 11 devices, update drivers and firmware, and support Windows Server and Dell hardware.',
-      'Install UniFi equipment, patch network cabinets and troubleshoot Wi-Fi, DNS, DHCP, VPN and NBN connections.',
-      'Configure VoIP desk phones and resolve call issues.',
+      'Provide Level 1 and 2 support across client sites. Track SLAs, document fixes and escalate incidents in ServiceNow and Jira.',
+      'Manage Active Directory group policies and Entra ID access. Resolve Microsoft 365 sign-in, mail and sync issues.',
+      'Deploy Windows 10 and 11 devices and support Windows Server and Dell hardware.',
+      'Install UniFi equipment and troubleshoot Wi-Fi, DNS, DHCP, VPN, NBN and VoIP issues.',
     ],
   },
 
@@ -227,27 +227,26 @@ export const EXPERIENCES: ExperienceDetails[] = [
     position: 'Kingdom Technology – Front-End Developer Intern',
     companyUrl: 'https://kingdomtechnology.framer.website/',
     startDate: new Date(2025, 4),
-    endDate: new Date(2025, 7),
+    endDate: new Date(2025, 6),
     summary: [
-      'Helped startups build MVPs with Next.js and Tailwind CSS, using Strapi to manage content.',
-      'Built forms with React Hook Form and validated inputs with Zod.',
-      'Integrated third-party services through APIs and webhooks.',
-      'Used Supabase for backend services and real-time data updates.',
+      'Helped startups build MVPs with Next.js, Tailwind CSS and Strapi.',
+      'Created forms with React Hook Form and validated inputs with Zod.',
+      'Integrated APIs and webhooks and used Supabase for real-time updates.',
     ],
   },
 
   {
     logo: thumbnail('work-logo/rans.png'),
     logoAlt: 'RANS Australia logo',
-    position: 'RANS Australia – Website Development and Maintenance Intern',
+    position: 'RANS Australia – IT Support Intern',
     companyUrl: 'https://rans.com.au',
     startDate: new Date(2025, 1),
     endDate: new Date(2025, 4),
     summary: [
-      'Assisted with Microsoft 365 mailbox migrations, configured Outlook and resolved issues after cutover.',
-      'Set up Entra ID accounts, managed access, registered devices and migrated files to OneDrive and SharePoint.',
-      'Reimaged Windows 11 devices, installed drivers and updates, and verified each deployment.',
-      'Provided onsite and remote support to office and warehouse staff and documented fixes for Windows, Microsoft 365 and network issues.',
+      'Helped migrate Microsoft 365 mailboxes and resolved Outlook issues after cutover.',
+      'Set up Entra ID accounts, registered devices and moved files to OneDrive and SharePoint.',
+      'Reimaged Windows 11 devices and verified drivers and updates.',
+      'Supported office and warehouse staff on site and remotely, documenting fixes for Windows, Microsoft 365 and network issues.',
     ],
   },
 
@@ -270,14 +269,13 @@ export const EXPERIENCES: ExperienceDetails[] = [
 
 export const PROJECTS: ProjectDetails[] = [
   {
-    name: 'Dell PowerEdge Homelab',
+    name: 'My Dell PowerEdge R740 homelab',
     description:
-      'Deployed Proxmox VE on a Dell R740 with a three-node K3s cluster for Jenkins pipelines and monitoring with Prometheus and Grafana. ' +
-      'Automated nightly backups to Backblaze B2 with restic and achieved a recovery time objective of under 30 minutes. ' +
-      'Configured WireGuard on the router and set up role-based access for remote management.',
+      'I built a three-node K3s cluster on Proxmox VE to run Jenkins pipelines and monitor services with Prometheus and Grafana. ' +
+      'I manage the lab remotely over WireGuard. Each night, restic backs up the lab to Backblaze B2 with a recovery target of under 30 minutes.',
     url: 'https://www.linkedin.com/posts/greenhuang_homelab-proxmox-activedirectory-activity-7328042741685202944-O529',
     previewImage: sizedImage('project/project-proxmox.png', 2544, 1401),
-    technologies: ['Proxmox', 'Kubernetes', 'Prometheus', 'Grafana', 'Hardware', 'Jenkins'],
+    technologies: ['Proxmox VE', 'Kubernetes', 'Jenkins', 'WireGuard'],
   },
 ];
 

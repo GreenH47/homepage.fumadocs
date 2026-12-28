@@ -1,8 +1,11 @@
 ---
 title: Restrict Microsoft 365 access and configure email security
-description: Limit Entra and Exchange PowerShell access, flag external mail, block senders and enable audit logging.
+description: Review Microsoft 365 (M365) tenant security settings for Entra ID, Exchange Online PowerShell, external forwarding, sender warnings and audit logs.
 ---
-[Essential Microsoft 365 Security Checklist to Stay Safe in This Cybersecurity Awareness Month - AdminDroid Blog](https://blog.admindroid.com/essential-microsoft-365-security-best-practices-checklist-to-stay-alerted/)  
+
+After [setting up my Microsoft 365 tenant and mailboxes](./setup-m365-tenant.md), I reviewed who could use the admin portals and PowerShell, which messages could leave the organisation and how users would recognise external senders.
+
+I used [AdminDroid’s Microsoft 365 security checklist](https://blog.admindroid.com/essential-microsoft-365-security-best-practices-checklist-to-stay-alerted/) as a starting point.
 
 
 # Restrict User Access to Azure AD/Entra ID

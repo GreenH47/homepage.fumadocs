@@ -1,16 +1,21 @@
 import Image from 'next/image';
-import { MapPin } from 'lucide-react';
+import { ArrowDown, Download, MapPin } from 'lucide-react';
 
 import { HERO_IMAGE, RESUME_URL } from './data';
 import SocialIcons from './social-icons';
 import Container from './components/container';
 
 const HeroSection = () => (
-  <Container id="hero" className="max-md:pt-8">
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 md:grid-cols-[minmax(0,48rem)_auto] md:justify-between md:gap-x-12 md:gap-y-6">
-      <h1 className="text-[clamp(1.5rem,7.5vw,2.25rem)] leading-tight font-bold text-balance md:self-end">
-        Hi, I&apos;m Green Huang <span aria-hidden="true">👋</span>
-      </h1>
+  <Container id="hero" className="max-md:py-8 lg:py-14">
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 md:gap-x-12 md:gap-y-6">
+      <div className="flex flex-col gap-2 md:self-end md:gap-3">
+        <p className="text-sm font-semibold text-emerald-700 md:text-base dark:text-emerald-400">
+          IT Support Engineer
+        </p>
+        <h1 className="text-[clamp(1.6rem,8vw,2.5rem)] leading-tight font-bold tracking-tight text-balance md:text-[clamp(2rem,4.4vw,2.5rem)] lg:text-5xl xl:text-6xl">
+          Hi, I’m Green Huang <span aria-hidden="true">👋</span>
+        </h1>
+      </div>
       <Image
         {...HERO_IMAGE}
         alt="Green Huang at his computer with a cat beside him"
@@ -19,39 +24,42 @@ const HeroSection = () => (
         className="aspect-4/5 h-auto w-24 rounded-2xl border border-fd-border object-cover object-[50%_25%] sm:w-32 md:row-span-2 md:w-64 lg:w-80"
       />
 
-      <div className="col-span-full flex min-w-0 flex-col gap-6 md:col-span-1 md:self-start md:gap-8">
-        <p className="text-fd-muted-foreground">
-          My background is in IT support and networking. I’ve provided Level 1 and 2 support,
-          from setting up Windows devices and Microsoft 365 accounts to troubleshooting
-          Wi-Fi and VPN connections. I also run a homelab where I experiment with Proxmox
-          and Kubernetes and write about what I learn.
+      <div className="col-span-full flex min-w-0 flex-col gap-6 md:col-span-1 md:self-start">
+        <p className="max-w-2xl leading-relaxed text-pretty text-fd-muted-foreground lg:text-lg">
+          I provide Level 1 and 2 IT support on site and remotely. I set up Windows
+          devices and Microsoft 365 accounts, manage access in Active Directory and
+          troubleshoot Wi-Fi and VPN connections.
         </p>
 
-        <div className="flex flex-col gap-2">
-          <div className="flex gap-2">
-            <MapPin className="text-fd-muted-foreground" />
-            <p className="text-fd-muted-foreground">Melbourne, Australia</p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <div className="flex h-6 w-6 items-center justify-center">
-              <span className="relative flex h-3 w-3">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
-                <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500" />
-              </span>
-            </div>
-            <p className="text-fd-muted-foreground">Available for new projects</p>
-          </div>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-fd-muted-foreground">
+          <p className="flex items-center gap-2">
+            <MapPin className="size-4" aria-hidden="true" />
+            Melbourne, Australia
+          </p>
+          <p className="flex items-center gap-2">
+            <span className="mx-1 size-2 rounded-full bg-emerald-500" />
+            Available for new projects
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-3 sm:gap-x-3">
+          <a
+            href="#employment"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-fd-primary px-3 text-sm font-medium text-fd-primary-foreground transition-colors hover:bg-fd-primary/90 sm:px-4"
+          >
+            Work history
+            <ArrowDown className="size-4" aria-hidden="true" />
+          </a>
           <a
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-fd-primary px-4 font-medium text-fd-primary-foreground transition-colors hover:bg-fd-primary/90 active:bg-fd-primary/80"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-fd-border px-3 text-sm font-medium transition-colors hover:bg-fd-accent sm:px-4"
           >
-            Download Resume
+            <span>
+              <span className="max-[375px]:sr-only">Download </span>Resume
+            </span>
+            <Download className="size-4" aria-hidden="true" />
           </a>
           <SocialIcons />
         </div>

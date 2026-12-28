@@ -19,7 +19,7 @@ const ProjectDetails = ({
   layoutType = 'default',
 }: ProjectDetailsProps) => {
   return (
-    <Card className="mx-auto flex w-full max-w-6xl flex-col md:flex-row">
+    <Card className="flex w-full flex-col md:flex-row">
       {/* Image */}
       <div
         className={mergeClasses(
@@ -33,7 +33,7 @@ const ProjectDetails = ({
           <Image
             {...previewImage}
             alt={`${name} preview`}
-            sizes="(min-width: 1216px) 512px, (min-width: 768px) calc(50vw - 96px), calc(100vw - 72px)"
+            sizes="(min-width: 1280px) 544px, (min-width: 768px) calc(50vw - 96px), calc(100vw - 72px)"
             className="h-auto w-full rounded-lg shadow-md transition-transform duration-500 motion-safe:md:hover:scale-105"
           />
         </a>
@@ -42,7 +42,7 @@ const ProjectDetails = ({
       {/* Content */}
       <div
         className={mergeClasses(
-          'flex min-w-0 flex-col gap-5 p-5 md:w-1/2 md:p-8',
+          'flex min-w-0 flex-col justify-center gap-5 p-5 md:w-1/2 md:p-8',
           layoutType === 'default' ? '' : 'md:order-first',
         )}
       >
@@ -57,10 +57,10 @@ const ProjectDetails = ({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`View ${name}`}
-          className="self-start rounded-lg p-1.5 text-fd-muted-foreground hover:bg-fd-accent"
+          className="inline-flex items-center gap-2 self-start text-sm font-medium underline-offset-4 hover:underline"
         >
-          <ExternalLink />
+          View the lab on LinkedIn
+          <ExternalLink className="size-4" aria-hidden="true" />
         </a>
       </div>
     </Card>

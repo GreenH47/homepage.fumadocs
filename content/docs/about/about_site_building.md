@@ -108,9 +108,10 @@ pnpm sync:images
 
 | File under `src/app/homepage/` | What it does |
 | --- | --- |
-| `hero.tsx` | Displays the introduction, portrait and **Download Resume** link. |
+| `hero.tsx` | Displays the introduction, portrait, **Work history** and **Download Resume** links. |
+| `work.tsx` | Pairs three lab notes with the problems they cover, followed by my Dell PowerEdge homelab. |
 | `data.ts` | Holds navigation and shared links alongside skills, employment history, projects and recommendations. |
-| `experiences.tsx` | Shows the three most recent roles and uses HTML `<details>` and `<summary>` to reveal older ones. |
+| `experiences.tsx` | Shows the three most recent roles after **About me**, links to recommendations and uses HTML `<details>` and `<summary>` to reveal older roles. |
 | `social-icons.tsx` | Renders the same set of links in the introduction and contact section. |
 | `contact.tsx` | Displays the email address as a `mailto:` link and includes a copy button. |
 
@@ -132,6 +133,10 @@ The LeetCode and SC-300 notes reference images under `https://s3.greenhuang.com/
 
 [`src/app/site-provider.tsx`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/site-provider.tsx) wraps the site in the Fumadocs provider. Its `SiteLink` turns off prefetching by default so opening the blog index doesn’t trigger a request for every visible note.
 
-When you first open search, `DeferredSearch` loads the search dialog. It stays mounted after closing so it can finish its animation and return focus to the page. On the server, [`src/app/api/search/route.ts`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/api/search/route.ts) uses `createFromSource(source)` to handle `GET /api/search` requests against the same collection as the sidebar.
+When you first open search, `DeferredSearch` loads the search dialog. It stays mounted after closing so it can finish its animation and return focus to the page. On the server, [`src/app/api/search/route.ts`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/api/search/route.ts) uses Fumadocs to search the same collection as the sidebar.
+
+Before searching, the route expands abbreviations such as `M365` and `K8s`. A search for `M365 setup` finds the [tenant setup guide](../M365/setup-m365-tenant.md) because the ranking treats “setup” and “set up” alike. A matching title takes priority over a passing mention. Each result keeps its headings and excerpts together so you can jump straight to a section.
+
+For a multiword query, the route looks for all the words in the title or in the title and a single matching excerpt. If no note matches all of them, it shows partial matches. The [smoke test](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/smoke-test.mjs) checks the first result for common queries, the grouping of section links and the homepage links to featured notes.
 
 At build time, `src/app/sitemap.ts` lists the homepage and every note in the [sitemap](/sitemap.xml). Each note’s `lastModified` value comes from the same saved update time shown at the top of the page.

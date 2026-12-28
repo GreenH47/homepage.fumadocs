@@ -3,17 +3,17 @@ import { pageMetadata } from './metadata';
 import { homeLinks, MobileBlogLink } from './layout.config';
 import HeroSection from './homepage/hero';
 import AboutMeSection from './homepage/about-me';
-import SkillsSection from './homepage/skills';
 import ExperienceSection from './homepage/experiences';
 import WorkSection from './homepage/work';
+import SkillsSection from './homepage/skills';
 import TestimonialsSection from './homepage/testimonials';
 import ContactSection from './homepage/contact';
 import Footer from './homepage/footer';
 
 export const metadata = pageMetadata(
   '/',
-  'Green Huang | IT Support, Networking and Homelab',
-  'Green Huang is based in Melbourne and has experience in Level 1 and 2 IT support, Windows, Microsoft 365 and networking. He writes about Proxmox and Kubernetes in his homelab.',
+  'Green Huang | IT Support Engineer in Melbourne',
+  'Green Huang provides Level 1 and 2 IT support in Melbourne. Explore his work history, Microsoft 365 and networking experience, and personal homelab projects.',
 );
 
 export default function HomePage() {
@@ -25,9 +25,9 @@ export default function HomePage() {
     >
       <HeroSection />
       <AboutMeSection />
-      <SkillsSection />
       <ExperienceSection />
       <WorkSection />
+      <SkillsSection />
       <TestimonialsSection />
       <ContactSection />
       <Footer />

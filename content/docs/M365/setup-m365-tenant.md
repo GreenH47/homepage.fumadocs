@@ -1,15 +1,20 @@
 ---
 title: Set up a Microsoft 365 tenant, custom domain and mailboxes
-description: Compare plans, connect a domain and use Exchange Online PowerShell to create mailboxes and grant access.
+description: Compare Microsoft 365 (M365) plans, verify a custom domain and use Exchange Online PowerShell to create shared mailboxes and grant access.
 ---
-# Get stared
-[Microsoft 365 plan for your business](https://www.microsoft.com/en-au/microsoft-365/business/no-teams-plans-and-pricing)  
+
+My Microsoft 365 setup uses one sign-in and separate shared mailboxes for billing, service accounts and newsletters. This note covers the plan comparison, domain verification and mailbox permissions. I’ve kept the [M365 access and email security settings](./m365-tenant-security.md) in a separate note.
+
+# Choose a Microsoft 365 plan [#get-stared]
+
+I compared Exchange Online Plan 1 with Business Basic without Teams. The prices below are from my setup. Check [Microsoft’s Australian business plans](https://www.microsoft.com/en-au/microsoft-365/business/no-teams-plans-and-pricing) for current pricing.
 
 ![setup m365 tenant 1772970124322](https://s3.greenhuang.com/docs/setup-m365-tenant-1772970124322.png)
 
 ![setup m365 tenant 1772970127704](https://s3.greenhuang.com/docs/setup-m365-tenant-1772970127704.png)
 
-## plan comparison
+## Plan comparison
+
 | Feature                | Exchange Online Plan 1 | Business Basic (no Teams)                |
 | ---------------------- | ---------------------- | ---------------------------------------- |
 | Email hosting          | ✔                      | ✔                                        |
@@ -23,7 +28,9 @@ description: Compare plans, connect a domain and use Exchange Online PowerShell 
 | **Microsoft Teams**    | optional               | optional / removed in “no Teams” version |
 | **Collaboration apps** | ✘                      | ✔ Planner, Forms, etc.                   |
 | Cost annually          | A$72.00                | A$79.00                                  |
-# connect a custom domain to Microsoft 
+
+# Connect a custom domain to Microsoft 365 [#connect-a-custom-domain-to-microsoft]
+
 To connect a custom domain to Microsoft 365, first add the domain in the Microsoft 365 admin center. Go to **Admin Center → Settings → Domains → Add domain**, enter the domain name, and follow the verification step. Microsoft will provide a TXT record that must be added to your DNS provider to confirm ownership of the domain. Once the verification record is detected, the domain becomes available in the tenant.  
 [Connect Your Domain by Adding DNS Records - Microsoft 365 admin \| Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider?view=o365-worldwide&utm_source=chatgpt.com&tabs=domain-connect)  
 ![setup m365 tenant 1773026448187](https://s3.greenhuang.com/docs/setup-m365-tenant-1773026448187.png)

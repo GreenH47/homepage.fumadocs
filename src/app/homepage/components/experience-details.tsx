@@ -18,14 +18,14 @@ export default function ExperienceDetails({
   summary,
 }: ExperienceDetailsProps) {
   return (
-    <Card className="mx-auto grid w-full max-w-4xl gap-4 p-5 sm:p-8 md:grid-cols-[6rem_minmax(0,1fr)_auto] md:gap-8">
+    <Card className="mx-auto grid w-full max-w-4xl grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-5 sm:px-8 sm:py-6 md:items-start md:gap-x-8">
       <Image
         {...logo}
         alt={logoAlt}
-        className="aspect-square rounded-lg object-contain dark:bg-white dark:p-1"
+        className="size-12 rounded-lg object-contain md:row-span-2 md:size-24 dark:bg-white dark:p-1"
       />
-      <div className="flex min-w-0 flex-col gap-4 max-md:order-last">
-        <h3 className="text-lg font-semibold md:text-xl">
+      <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-4">
+        <h3 className="text-lg font-semibold text-balance md:text-xl">
           <a
             href={companyUrl}
             target="_blank"
@@ -35,16 +35,16 @@ export default function ExperienceDetails({
             {position}
           </a>
         </h3>
-        <ul className="flex list-disc flex-col gap-2 ps-5 text-fd-muted-foreground md:gap-1">
-          {summary.map((sentence) => (
-            <li key={sentence}>{sentence}</li>
-          ))}
-        </ul>
+        <p className="shrink-0 text-sm text-fd-muted-foreground md:text-base">
+          {monthYear.format(startDate)} –{' '}
+          {currentlyWorkHere ? 'Present' : endDate ? monthYear.format(endDate) : 'NA'}
+        </p>
       </div>
-      <p className="text-fd-muted-foreground md:text-right">
-        {monthYear.format(startDate)} -{' '}
-        {currentlyWorkHere ? 'Present' : endDate ? monthYear.format(endDate) : 'NA'}
-      </p>
+      <ul className="col-span-full flex list-disc flex-col gap-2 ps-5 text-fd-muted-foreground md:col-start-2 md:gap-1">
+        {summary.map((sentence) => (
+          <li key={sentence}>{sentence}</li>
+        ))}
+      </ul>
     </Card>
   );
 }
