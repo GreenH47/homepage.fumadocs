@@ -1,8 +1,12 @@
 {
   "commits": {
-    "75d3e2ed403f20cb61fc17213df39fec084c4736": {
+    "6498b88a30c3dbf2268e8c1d6358401146dc5ddc": {
       "repository": "homepage.fumadocs",
-      "at": "2026-12-28T18:01:05+11:00"
+      "at": "2026-12-28T18:27:52+11:00"
+    },
+    "8a2b3fcb30fed5ae2c1b3051c02d1bda00a2dd2b": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-28T18:27:35+11:00"
     },
     "e9e422bb8dbeef054ee4277eecf14ca7cd854c1b": {
       "repository": "homepage.fumadocs",
@@ -292,7 +296,7 @@
     },
     "about/about_changelog.md": {
       "created": "389179e9d44e7c47aff3acfcaae1aa6f633eb87a",
-      "updated": "75d3e2ed403f20cb61fc17213df39fec084c4736"
+      "updated": "6498b88a30c3dbf2268e8c1d6358401146dc5ddc"
     },
     "about/about_copyright.md": {
       "created": "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c",
@@ -300,7 +304,7 @@
     },
     "about/about_site_building.md": {
       "created": "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c",
-      "updated": "e9e422bb8dbeef054ee4277eecf14ca7cd854c1b"
+      "updated": "8a2b3fcb30fed5ae2c1b3051c02d1bda00a2dd2b"
     },
     "certification/CompTIA/A-plus/220-1201-Core1.md": {
       "created": "4f46ea4a76839ba5ad3a4ffb1a133a6ac11cced1",
@@ -448,7 +452,7 @@
     },
     "homelab/linux/faster-secure-arm64-docker-builds.md": {
       "created": "0e7df34a14aaf05171affd79fba43ac0483fa5c6",
-      "updated": "804d05fe7b2c2bd74f9c0b10aa9050a9b607799f"
+      "updated": "8a2b3fcb30fed5ae2c1b3051c02d1bda00a2dd2b"
     },
     "homelab/linux/install-and-setup-GLPI.md": {
       "created": "4d14d9307f9ef9141bd2082ae73a84d4d20106b1",
