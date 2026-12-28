@@ -1,11 +1,14 @@
 # Only send build inputs to Docker.
 **
+!LICENSE
 !package.json
 !pnpm-lock.yaml
 !next.config.mjs
 !postcss.config.mjs
 !source.config.ts
 !tsconfig.json
+!scripts/check-content.mjs
+!scripts/notes.mjs
 !src/**
 !content/docs/**
 

@@ -1,34 +1,42 @@
-# ide configs
+# Editors and local workspace state
 .idea/
 .vscode/
-/content/docs/.obsidian/
+.obsidian/
+.DS_Store
+Thumbs.db
 
+# Dependencies
+node_modules/
+.pnpm-store/
+/.pnp
+/.pnp.js
 
-# deps
-/node_modules
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
 
-# generated content
-.contentlayer
-.content-collections
-.source
-
-# test & build
-/coverage
+# Generated content, test results and builds
+.contentlayer/
+.content-collections/
+.source/
+/coverage/
 /.next/
 /out/
-/build
+/build/
+.vercel/
+next-env.d.ts
 *.tsbuildinfo
 
-# misc
-.DS_Store
-*.pem
-/.pnp
-.pnp.js
+# Package manager logs
 npm-debug.log*
+pnpm-debug.log*
+.pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-
-# others
-.env*.local
-.vercel
-next-env.d.ts

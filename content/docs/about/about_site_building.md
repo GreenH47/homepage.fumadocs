@@ -25,7 +25,7 @@ Open [the homepage](http://localhost:3000) or [the blog](http://localhost:3000/d
 
 ## Preview a production build
 
-Stop the development server with `Ctrl+C` to free port 3000. The build needs access to Google Fonts to download Inter.
+Stop the development server with `Ctrl+C` to free port 3000. `pnpm build` checks the notes before starting Turbopack. A clean build needs access to Google Fonts to download Inter. I use Webpack for the development server.
 
 ```sh
 pnpm build
@@ -60,6 +60,8 @@ CI sets `HOMEPAGE_IMAGE` to the image it just built and starts the production Co
 ## How a note becomes a page
 
 To publish a note, add a `.md` or `.mdx` file under `content/docs/` with a title and description in its front matter. Link it from `content/docs/index.mdx` to include it on the blog landing page.
+
+I run `pnpm check:content` to check the notes without building the site. It uses Fumadocs to resolve paths and heading IDs, checks for duplicate URLs and validates the saved screenshot dimensions and history references. The check runs offline, including during Docker builds. A new note can appear before I record its first commit.
 
 This page starts in `content/docs/about/about_site_building.md`. Its folder and filename give it the URL `/docs/about/about_site_building`.
 

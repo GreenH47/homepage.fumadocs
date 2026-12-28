@@ -2,11 +2,13 @@
   "name": "greenhuang-homepage-fumadocs",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=24.24.0 <25"
   },
   "scripts": {
-    "build": "next build --webpack",
+    "build": "pnpm run check:content && next build --turbopack",
+    "check:content": "node scripts/check-content.mjs",
     "dev": "next dev --webpack",
     "lint": "eslint .",
     "start": "next start",
@@ -35,8 +37,11 @@
     "postcss": "8.5.23",
     "prettier": "^3.7.4",
     "prettier-plugin-tailwindcss": "^0.6.14",
+    "remark": "15.0.1",
+    "remark-mdx": "3.1.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "unist-util-visit": "5.0.0"
   },
   "packageManager": "pnpm@10.34.10+sha512.d3f54fd81d194586d220d5aeb3989e627aa3cd0ad8a26162bae2a4a6e0a4178d5e99056d8d33f63034b0633da942c7f59f843baba3716a9837a826c9aaa01e4a"
 }

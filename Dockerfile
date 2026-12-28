@@ -15,6 +15,7 @@ RUN --mount=type=cache,target=/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts --store-dir=/pnpm/store
 
 COPY next.config.mjs source.config.ts tsconfig.json postcss.config.mjs ./
+COPY scripts/check-content.mjs scripts/notes.mjs ./scripts/
 COPY src/ ./src/
 COPY content/docs/ ./content/docs/
 ENV DOCKER_STANDALONE=1
@@ -31,6 +32,7 @@ RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack 
     && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
+COPY LICENSE ./
 # Keep application code root-owned. Only the Next.js cache needs runtime writes.
 RUN mkdir -p .next/cache && chown node:node .next/cache
 USER node

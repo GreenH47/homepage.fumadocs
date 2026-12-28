@@ -1,16 +1,13 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
+import { readNotes, validSize } from './notes.mjs';
 
 // Run after adding screenshots. Builds use the saved dimensions without contacting S3.
 const manifest = new URL('../src/lib/note-image-sizes.json', import.meta.url);
 const sizes = JSON.parse(await readFile(manifest, 'utf8'));
 const sources = new Set();
-for (const file of await readdir('content/docs', { recursive: true })) {
-  if (!/\.mdx?$/.test(file) || file.includes('.obsidian')) continue;
-  const text = await readFile(`content/docs/${file}`, 'utf8');
-  for (const [, src] of text.matchAll(/!\[[^\]\n]*\]\((https:\/\/[^\s)]+)\)/g)) {
-    if (src.startsWith('https://s3.greenhuang.com/docs/')) sources.add(src);
-  }
+for (const note of await readNotes()) {
+  for (const src of note.images) sources.add(src);
 }
 
 async function dimensions(src) {
@@ -26,7 +23,7 @@ async function dimensions(src) {
   return [image.autoOrient.width, image.autoOrient.height];
 }
 
-const pending = [...sources].filter((src) => !sizes[src]);
+const pending = [...sources].filter((src) => !validSize(sizes[src]));
 async function worker() {
   while (pending.length) {
     const src = pending.pop();
