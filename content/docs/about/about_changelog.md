@@ -7,9 +7,9 @@ description: Dated changes to Green Huang’s homepage and blog, from MkDocs on 
 
 ### Homepage follow-up
 
-- Removed the education and certification list from **About me** so the troubleshooting example leads directly into **Employment**.
-- Moved **Blog** to the first position in the homepage navigation. **Homelab projects** now features [Proxmox cloud-init](../homelab/proxmox/cloud-init.md), [Microsoft 365 tenant security](../M365/m365-tenant-security.md) and [self-hosting Bitwarden Lite](../homelab/self-hosted/Bitwarden-Lite.md).
-- Added the Melbourne build time and a link to the Git commit in the homepage footer. The Docker smoke test checks that the link matches the revision built by GitHub Actions.
+- Removed the education and certification list from **About me** so the troubleshooting example leads directly into **Employment**. [`a300e69`](https://github.com/GreenH47/homepage.fumadocs/commit/a300e69bb2a412936f3fe89c6cea124c6903bdec)
+- Moved **Blog** to the first position in the homepage navigation. **Homelab projects** now features [Proxmox cloud-init](../homelab/proxmox/cloud-init.md), [Microsoft 365 tenant security](../M365/m365-tenant-security.md) and [self-hosting Bitwarden Lite](../homelab/self-hosted/Bitwarden-Lite.md). [`a300e69`](https://github.com/GreenH47/homepage.fumadocs/commit/a300e69bb2a412936f3fe89c6cea124c6903bdec)
+- Added the Melbourne build time and a link to the Git commit in the homepage footer. The Docker smoke test checks that the link matches the revision built by GitHub Actions. [`a300e69`](https://github.com/GreenH47/homepage.fumadocs/commit/a300e69bb2a412936f3fe89c6cea124c6903bdec)
 
 ### Initial release
 
