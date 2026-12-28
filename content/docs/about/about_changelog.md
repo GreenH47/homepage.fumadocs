@@ -3,6 +3,11 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v4.7 · 2026-12-28 · Testing the production Compose setup
+
+- Switched the ARM64 runner to Ubuntu 26.04. CI starts the image it just built with the production Compose file and waits for the health check before testing search, sitemap pages and image optimisation under the deployed resource limits. [`8a2b3fc`](https://github.com/GreenH47/homepage.fumadocs/commit/8a2b3fcb30fed5ae2c1b3051c02d1bda00a2dd2b)
+- Updated the [site guide](./about_site_building.md) and [ARM64 build guide](../homelab/linux/faster-secure-arm64-docker-builds.md) with the Compose checks and explained when Fumadocs needed a separate `postinstall` step. [`8a2b3fc`](https://github.com/GreenH47/homepage.fumadocs/commit/8a2b3fcb30fed5ae2c1b3051c02d1bda00a2dd2b)
+
 ## v4.6 · 2026-12-28 · Reading and sharing notes
 
 - Moved **Open** beside the creation and update dates and removed the separate **Copy Markdown** button. On small screens, the dates stack beside the menu. [`e9e422b`](https://github.com/GreenH47/homepage.fumadocs/commit/e9e422bb8dbeef054ee4277eecf14ca7cd854c1b)
