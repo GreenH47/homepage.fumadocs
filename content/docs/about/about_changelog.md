@@ -5,7 +5,11 @@ description: Dated changes to Green Huang’s homepage and blog, from MkDocs on 
 
 ## v4.6 · 2026-12-28 · Reading and sharing notes
 
-- Added **Copy Markdown** and an **Open** menu at the top of each note. Open the source on GitHub, view the original Markdown or ask ChatGPT about the page. [`65ef31e`](https://github.com/GreenH47/homepage.fumadocs/commit/65ef31eccf9e4498d9e64e8a9e1b270bff369c89)
+- Moved **Open** beside the creation and update dates and removed the separate **Copy Markdown** button. On small screens, the dates stack beside the menu. [`e9e422b`](https://github.com/GreenH47/homepage.fumadocs/commit/e9e422bb8dbeef054ee4277eecf14ca7cd854c1b)
+- Switched to manually maintained commit dates so builds preserve the history of imported notes. Hover over a date to see the Melbourne time. [`e9e422b`](https://github.com/GreenH47/homepage.fumadocs/commit/e9e422bb8dbeef054ee4277eecf14ca7cd854c1b)
+- Moved the guides for note dates, screenshots and search to [How this site uses Fumadocs and Next.js](./about_site_building.md). The README now covers requirements and local setup. [`e9e422b`](https://github.com/GreenH47/homepage.fumadocs/commit/e9e422bb8dbeef054ee4277eecf14ca7cd854c1b)
+- Replaced the Imgur screenshot in FIT5032 with a link to the original usability article. [`e9e422b`](https://github.com/GreenH47/homepage.fumadocs/commit/e9e422bb8dbeef054ee4277eecf14ca7cd854c1b)
+- Added an **Open** menu to view the source on GitHub, read the original Markdown or ask ChatGPT about the page. [`65ef31e`](https://github.com/GreenH47/homepage.fumadocs/commit/65ef31eccf9e4498d9e64e8a9e1b270bff369c89)
 - Added swipe and arrow-key navigation for groups of two to five screenshots in the same paragraph. On desktop, select a thumbnail to jump to that image. [`65ef31e`](https://github.com/GreenH47/homepage.fumadocs/commit/65ef31eccf9e4498d9e64e8a9e1b270bff369c89)
 - Shortened the mobile header, added section dividers and improved the spacing of tables and quotations. A **Back to top** link follows each note. [`65ef31e`](https://github.com/GreenH47/homepage.fumadocs/commit/65ef31eccf9e4498d9e64e8a9e1b270bff369c89)
 - Improved code contrast in both themes and kept the copy button clear of long commands. The site now adjusts heading levels and removes redundant code formatting during the build. The notes still use ordinary Markdown. [`65ef31e`](https://github.com/GreenH47/homepage.fumadocs/commit/65ef31eccf9e4498d9e64e8a9e1b270bff369c89)
