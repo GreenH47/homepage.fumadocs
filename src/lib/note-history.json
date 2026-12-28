@@ -1,8 +1,12 @@
 {
   "commits": {
-    "6498b88a30c3dbf2268e8c1d6358401146dc5ddc": {
+    "3c67c9a3f9d58672562ebd5414dfd2aeadd3f5b9": {
       "repository": "homepage.fumadocs",
-      "at": "2026-12-28T18:27:52+11:00"
+      "at": "2026-12-28T22:58:25+11:00"
+    },
+    "57d6dc0ea89b7b58672c0abeeb5f91a878b4017d": {
+      "repository": "homepage.fumadocs",
+      "at": "2026-12-28T22:58:03+11:00"
     },
     "8a2b3fcb30fed5ae2c1b3051c02d1bda00a2dd2b": {
       "repository": "homepage.fumadocs",
@@ -296,7 +300,7 @@
     },
     "about/about_changelog.md": {
       "created": "389179e9d44e7c47aff3acfcaae1aa6f633eb87a",
-      "updated": "6498b88a30c3dbf2268e8c1d6358401146dc5ddc"
+      "updated": "3c67c9a3f9d58672562ebd5414dfd2aeadd3f5b9"
     },
     "about/about_copyright.md": {
       "created": "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c",
@@ -304,7 +308,7 @@
     },
     "about/about_site_building.md": {
       "created": "227d54d8a0b0ff67ac8dcd595dfeb1a4e3b0e45c",
-      "updated": "8a2b3fcb30fed5ae2c1b3051c02d1bda00a2dd2b"
+      "updated": "57d6dc0ea89b7b58672c0abeeb5f91a878b4017d"
     },
     "certification/CompTIA/A-plus/220-1201-Core1.md": {
       "created": "4f46ea4a76839ba5ad3a4ffb1a133a6ac11cced1",
