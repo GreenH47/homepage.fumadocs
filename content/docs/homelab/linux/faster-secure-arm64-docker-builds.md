@@ -54,7 +54,7 @@ The old Dockerfile already copied the lockfile before the articles. It also copi
 
 I split out a `toolchain` stage. It starts with Node.js 24.24.0 on Debian Bookworm Slim, pinned by digest in the [Dockerfile](https://github.com/GreenH47/homepage.fumadocs/blob/120d68e97e80d5b9d52eb3c6cd9b1fd2bed013cf/Dockerfile). Corepack reads the pnpm version and integrity hash from `package.json`. Both my Windows machine and the container use pnpm 10.34.10.
 
-Here’s the part that determines when Docker has to install packages again.
+This is the build stage I timed on 26 December 2026.
 
 ```dockerfile
 FROM node-base AS toolchain
@@ -78,7 +78,7 @@ RUN --mount=type=cache,target=/app/.next/cache \
     pnpm run postinstall && pnpm run build
 ```
 
-I disabled install scripts during dependency installation. This site still needs its own `postinstall` script, `fumadocs-mdx`, to generate the content map. I run it explicitly once the config and articles are available.
+At the time, I disabled install scripts during dependency installation and ran `postinstall` after copying the articles so Fumadocs could generate the content map. Since the move to Fumadocs MDX 16, Next.js generates the collection during `pnpm run build`. The [current Dockerfile](https://github.com/GreenH47/homepage.fumadocs/blob/master/Dockerfile) uses that single build command.
 
 There are three different kinds of reuse here.
 
@@ -143,7 +143,7 @@ Here’s the order that matters to me.
 
 1. **Audit the lockfile.** Build just the `toolchain` stage and run `pnpm audit --audit-level high` in a fresh container. I keep the audit outside Docker’s cached layers because a new advisory can appear without a single change to my lockfile.
 2. **Build once.** Give the image the full Git commit SHA as its tag and load it into the runner’s Docker daemon.
-3. **Start it with restricted privileges.** Drop all Linux capabilities and set `no-new-privileges`. The [smoke test](https://github.com/GreenH47/homepage.fumadocs/blob/120d68e97e80d5b9d52eb3c6cd9b1fd2bed013cf/.github/smoke-test.mjs) checks the user ID, homepage, docs, search, sitemap and image optimisation.
+3. **Test the commit image.** The timed run used `docker run` with all Linux capabilities dropped and `no-new-privileges` enabled. The [current workflow](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/workflows/cicd.yml) starts that commit’s image with the production Compose file and `--pull never`. Once the service is healthy, the [smoke test](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/smoke-test.mjs) exercises search, sitemap pages and image optimisation under the deployed resource limits, with a read-only filesystem and a writable image cache.
 4. **Scan the same image.** Save it to a tar file and mount that file read-only in the digest-pinned Trivy container. The scanner gets the image without access to the Docker socket. The job fails on high or critical vulnerabilities with a fix available.
 5. **Publish only on a push to `master`.** After the checks pass, log in to Docker Hub, push the commit tag and point `nextjs` at the same image. Pull requests stop before login.
 
@@ -153,22 +153,23 @@ I fixed the route to pass decoded slugs to Next.js when generating static paths 
 
 ## Reproduce the checks on a Linux ARM64 host
 
-From the root of the repository, with Docker and Buildx installed, I use this to test a local image. It doesn’t publish a port or push anything to Docker Hub.
+I run this from the repository root on a Linux ARM64 host with Docker, Buildx and Compose installed. The test uses a separate Compose project and needs port 7000 free on loopback.
 
 ```bash
 (
   set -eu
-  image="homepage-fumadocs:local"
+  export HOMEPAGE_IMAGE="homepage-fumadocs:local"
+  export COMPOSE_PROJECT_NAME="homepage-smoke-$$"
 
   docker buildx build --target toolchain --load -t homepage-toolchain .
   docker run --rm homepage-toolchain pnpm audit --audit-level high
 
-  time docker buildx build --platform linux/arm64 --load --progress=plain -t "$image" .
-  docker image inspect --format '{{.Architecture}} {{.Size}} bytes' "$image"
+  time docker buildx build --platform linux/arm64 --load --progress=plain -t "$HOMEPAGE_IMAGE" .
+  docker image inspect --format '{{.Architecture}} {{.Size}} bytes' "$HOMEPAGE_IMAGE"
 
-  id=$(docker run -d --cap-drop ALL --security-opt no-new-privileges "$image")
-  trap 'docker logs "$id"; docker rm -f "$id" >/dev/null' EXIT
-  docker exec -i "$id" node --input-type=module < .github/smoke-test.mjs
+  trap 'docker compose logs --no-color home_page; docker compose down' EXIT
+  docker compose up --pull never --wait --wait-timeout 90 home_page
+  docker compose exec -T home_page node --input-type=module < .github/smoke-test.mjs
 )
 ```
 

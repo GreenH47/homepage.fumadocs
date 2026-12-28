@@ -55,7 +55,7 @@ docker run --rm --platform linux/arm64 -p 127.0.0.1:8000:3000 greenh47/homepage-
 
 Open [127.0.0.1:8000](http://127.0.0.1:8000). The Dockerfile enables Next.js standalone output and runs `node server.js`. Press `Ctrl+C` to stop the container.
 
-On pushes to `master`, [GitHub Actions](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/workflows/cicd.yml) tests and scans the image before publishing it to Docker Hub.
+CI sets `HOMEPAGE_IMAGE` to the image it just built and starts the production Compose service with `--pull never`. The smoke test runs after the health check passes, so search and image optimisation run with the same resource limits and cache mount as the deployed site. [GitHub Actions](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/workflows/cicd.yml) scans the tested image and publishes it to Docker Hub on successful pushes to `master`.
 
 ## How a note becomes a page
 

@@ -1,6 +1,6 @@
 services:
   home_page:
-    image: greenh47/homepage-fumadocs:nextjs
+    image: ${HOMEPAGE_IMAGE:-greenh47/homepage-fumadocs:nextjs}
     pull_policy: always
 
     user: "1000:1000"

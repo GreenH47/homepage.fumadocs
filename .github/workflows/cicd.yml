@@ -18,7 +18,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,11 +37,14 @@ jobs:
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             --tag "$IMAGE:$GITHUB_SHA" .
 
-      - name: Test the image with restricted privileges
+      - name: Smoke-test the commit image with production Compose settings
+        env:
+          COMPOSE_PROJECT_NAME: homepage-smoke
+          HOMEPAGE_IMAGE: ${{ env.IMAGE }}:${{ github.sha }}
         run: |
-          id=$(docker run -d --cap-drop ALL --security-opt no-new-privileges "$IMAGE:$GITHUB_SHA")
-          trap 'docker logs "$id"; docker rm -f "$id"' EXIT
-          docker exec -i "$id" node --input-type=module < .github/smoke-test.mjs
+          trap 'docker compose logs --no-color home_page; docker compose down' EXIT
+          docker compose up --pull never --wait --wait-timeout 90 home_page
+          docker compose exec -T home_page node --input-type=module < .github/smoke-test.mjs
 
       - name: Block high and critical vulnerabilities with available fixes
         run: |
