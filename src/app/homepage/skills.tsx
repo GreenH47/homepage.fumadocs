@@ -1,32 +1,39 @@
-import { LAB_AND_WEB_SKILLS, SUPPORT_SKILLS } from './data';
+import { ChevronDown } from 'lucide-react';
+import { MORE_SKILLS, SUPPORT_SKILLS } from './data';
+import type { TechDetails as Skill } from './types';
 import Tag from './components/tag';
 import TechDetails from './components/tech-details';
 import Container from './components/container';
 
-const skillGroups = [
-  { title: 'IT support and networking', skills: SUPPORT_SKILLS },
-  { title: 'Homelab, automation and web development', skills: LAB_AND_WEB_SKILLS },
-];
+function SkillList({ skills }: { skills: Skill[] }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-8">
+      {skills.map((skill) => (
+        <li key={skill.label}>
+          <TechDetails {...skill} />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function SkillsSection() {
   return (
-    <Container id="Skills">
+    <Container id="Skills" className="py-8 md:py-12">
       <h2 className="self-center">
         <Tag label="Skills" />
       </h2>
-
-      {skillGroups.map(({ title, skills }) => (
-        <div key={title}>
-          <h3 className="mb-6 text-center text-lg font-bold text-balance md:text-xl">{title}</h3>
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:grid-cols-4 md:gap-8 xl:grid-cols-6">
-            {skills.map((skill) => (
-              <li key={skill.label}>
-                <TechDetails {...skill} />
-              </li>
-            ))}
-          </ul>
+      <SkillList skills={SUPPORT_SKILLS} />
+      <details className="group/skills">
+        <summary className="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-lg px-4 text-sm font-medium hover:bg-fd-accent [&::-webkit-details-marker]:hidden">
+          <span className="group-open/skills:hidden">Show more skills</span>
+          <span className="hidden group-open/skills:inline">Show fewer skills</span>
+          <ChevronDown aria-hidden="true" className="size-4 group-open/skills:rotate-180" />
+        </summary>
+        <div className="mt-6">
+          <SkillList skills={MORE_SKILLS} />
         </div>
-      ))}
+      </details>
     </Container>
   );
 }

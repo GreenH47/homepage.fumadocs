@@ -1,29 +1,32 @@
 ---
-title: Restrict Microsoft 365 access and configure email security
+title: Microsoft 365 tenant security for admin access and email
 description: Review Microsoft 365 (M365) tenant security settings for Entra ID, Exchange Online PowerShell, external forwarding, sender warnings and audit logs.
 ---
 
-After [setting up my Microsoft 365 tenant and mailboxes](./setup-m365-tenant.md), I reviewed who could use the admin portals and PowerShell, which messages could leave the organisation and how users would recognise external senders.
+After [setting up my Microsoft 365 tenant and mailboxes](./setup-m365-tenant.md), I reviewed who needed admin tools, blocked automatic forwarding to external addresses and added a warning for external mail.
+
+The screenshots show the [outbound forwarding policy](#block-email-auto-forwarding-to-external-domain) and the [warning banner](#html-banner-for-external-email). To check the mail flow, send a test message from an external account and confirm that the warning appears in the recipient’s inbox.
 
 I used [AdminDroid’s Microsoft 365 security checklist](https://blog.admindroid.com/essential-microsoft-365-security-best-practices-checklist-to-stay-alerted/) as a starting point.
 
 
-# Restrict User Access to Azure AD/Entra ID
-## block from GUI
+# Review Microsoft Entra ID access [#restrict-user-access-to-azure-adentra-id]
+
+## Limit access to the admin portal [#block-from-gui]
 [Restrict User Access to Azure AD to Prevent Data Exposure](https://blog.admindroid.com/restrict-user-access-to-azure-ad-to-prevent-data-exposure/)  
-- Sign -in to your Microsoft Entra admin center.
-- Select **Users –> User Settings**
-- Move the toggle to **‘Yes’** under the Administration center.
-- Select **‘Save’** in the top.
+
+1. Sign in to the Microsoft Entra admin center and open **Users → User settings**.
+2. Set **Restrict access to Microsoft Entra administration portal** to **Yes**.
+3. Select **Save**.
 
 ![m365 tenant security 1773046419220](https://s3.greenhuang.com/docs/m365-tenant-security-1773046419220.png)
 
-Now, the non-administrators can’t access Azure AD portal and Entra ID portal by navigating portal.azure.com and entra.microsoft.com.
+This limits which admin pages ordinary users can open. Their underlying directory permissions still apply. Microsoft explains the [scope of the portal restriction](https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions).
 
-## block from CLI
+## Review PowerShell access [#block-from-cli]
 [How to Block access to Exchange Online PowerShell - o365info](https://o365info.com/block-access-exchange-online-powershell/)  
 
-### install and connect Microsoft Graph PowerShell 
+### Install and connect Microsoft Graph PowerShell
 ```powershell
 Install-Module Microsoft.Graph -Force
 
@@ -98,7 +101,7 @@ Connect-ExchangeOnline
 
 ![m365 tenant security 1773050375529|652x526](https://s3.greenhuang.com/docs/m365-tenant-security-1773050375529.png)
 
-### Block access to Microsoft Graph PowerShell access
+### Restrict access to Microsoft Graph PowerShell [#block-access-to-microsoft-graph-powershell-access]
 ```powershell
 # -----------------------------------------------------------
 # Connect to Microsoft Graph with required permissions
@@ -190,7 +193,7 @@ New-MgServicePrincipalAppRoleAssignment `
 
 ```
 
-# Block Email Auto-Forwarding to External Domain
+# Block automatic email forwarding to external domains [#block-email-auto-forwarding-to-external-domain]
 1. Go to the [Microsoft Defender portal](https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding) > **Email & collaboration** > **Policies & rules** > **Threat policies** > **Anti-spam**.
 2. Edit the **Anti-spam outbound policy (Default)**.
 3. Under **Automatic forwarding rules**, set to **Off - Forwarding is disabled**.
@@ -240,10 +243,8 @@ import-module exchangeonlinemanagement
 
 Connect-ExchangeOnline
 
-# Enable external sender tag and exclude specific senders  
-Set-ExternalInOutlook `  
--Enabled $true `  
--AllowList "aaa@gmail.com","bbb@gmail.com"
+# Enable the external sender tag
+Set-ExternalInOutlook -Enabled $true
 
 Set-ExternalInOutlook -AllowList @{Add="partnerdomain.com","trustedcompany.com"}
 
@@ -251,7 +252,8 @@ Set-ExternalInOutlook -AllowList @{Add="partnerdomain.com","trustedcompany.com"}
 Set-ExternalInOutlook -AllowList @{Remove="partnerdomain.com"}
 
 ```
-dont use external banner if you want to add HTML banner!!!   
+
+Choose either the Outlook tag or the HTML banner below to avoid showing two warnings on the same message.
 
 # HTML banner for external email  
 [Implement External Email Warning Banners in 365 and Gmail](https://www.mspdemos.com/implement-external-email-warning-banners)  
@@ -279,7 +281,7 @@ dont use external banner if you want to add HTML banner!!!
 
 
 Example HTML banner:
-```js
+```html
 <div style="background:#ffeb9c;  
 border:1px solid #9C6500;  
 padding:8px;  
@@ -316,10 +318,11 @@ Use `Exchange → Mail flow → Rules` if you need advanced conditions.
 | Temporary block after phishing | Defender                           |
 | Complex filtering logic        | Exchange rule                      |
 | Add banners/warnings           | Exchange rule                      |
-|                                |                                    |
 
-## allow Allow sender to bypass rules
-Open Exchange Admin Center -> Mail flow → Rules Add rule → Create a new rule -> The sender address includes → trusted@example.com -> Set the spam confidence level (SCL) to → -1  
+## Review sender exceptions [#allow-allow-sender-to-bypass-rules]
+
+The screenshot shows a lab exception. Matching a sender address alone can let spoofed messages skip spam filtering. Review [Microsoft’s guidance on allowing senders](https://learn.microsoft.com/en-us/defender-office-365/create-safe-sender-lists-in-office-365) before adding an exception.
+
 ![m365 tenant security 1773058932838](https://s3.greenhuang.com/docs/m365-tenant-security-1773058932838.png)
 
 # enable Microsoft 365 audit logs

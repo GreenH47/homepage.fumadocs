@@ -48,7 +48,10 @@ Compose pulls `greenh47/homepage-fumadocs:nextjs` and serves it at [127.0.0.1:70
 
 ### Build an image with local changes
 
+Generate the note dates from a full clone before sending the build context to Docker.
+
 ```sh
+node scripts/sync-note-history.mjs
 docker build --platform linux/arm64 --build-arg BUILD_COMMIT="$(git rev-parse HEAD)" -t greenh47/homepage-fumadocs:local .
 docker run --rm --platform linux/arm64 -p 127.0.0.1:8000:3000 greenh47/homepage-fumadocs:local
 ```
@@ -57,11 +60,15 @@ Open [127.0.0.1:8000](http://127.0.0.1:8000). The Dockerfile enables Next.js sta
 
 CI sets `HOMEPAGE_IMAGE` to the image it just built and starts the production Compose service with `--pull never`. The smoke test runs after the health check passes, so search and image optimisation run with the same resource limits and cache mount as the deployed site. [GitHub Actions](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/workflows/cicd.yml) scans the tested image and publishes it to Docker Hub on successful pushes to `master`.
 
+Buildx saves reusable layers for the site and browser test runner in separate [GitHub Actions caches](https://docs.docker.com/build/cache/backends/gha/). The Chromium container runs Playwright against the same Compose service at mobile and desktop widths. The published image contains only the site runtime.
+
+To run the same browser checks locally, install the browser once with `pnpm exec playwright install --only-shell chromium`. Run `pnpm build` and then `pnpm test:browser`. Playwright starts a temporary server on port 3100.
+
 ## How a note becomes a page
 
 To publish a note, add a `.md` or `.mdx` file under `content/docs/` with a title and description in its front matter. Link it from `content/docs/index.mdx` to include it on the blog landing page.
 
-I run `pnpm check:content` to check the notes without building the site. It uses Fumadocs to resolve paths and heading IDs, checks for duplicate URLs and validates the saved screenshot dimensions and history references. The check runs offline, including during Docker builds. A new note can appear before I record its first commit.
+I run `pnpm check:content` to check the notes without building the site. It uses Fumadocs to resolve paths and heading IDs, checks for duplicate URLs and validates the saved screenshot dimensions and history references. The check runs offline, including during Docker builds. A new note can appear before its first commit.
 
 This page starts in `content/docs/about/about_site_building.md`. Its folder and filename give it the URL `/docs/about/about_site_building`.
 
@@ -80,13 +87,11 @@ I can link to [the copyright notes](./about_copyright.md) using a relative Markd
 
 ### Creation and update dates
 
-I keep dates and commit links in [`src/lib/note-history.json`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/lib/note-history.json). That lets a note keep its original creation date when I move it from [FIT_STUDY_NOTE](https://github.com/GreenH47/FIT_STUDY_NOTE) or [mynote](https://github.com/GreenH47/mynote). Builds leave these records unchanged.
+Development startup, content checks and builds run `pnpm sync:history`. It reads committed changes under `content/docs/` and writes the first and latest revisions to `src/lib/note-history.generated.json`. Git ignores that file. A new note gets dates after its first commit. To refresh the dates while the development server is running, run the command again.
 
-After committing a note, I update two sections of the file by hand.
+The [saved history](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/lib/note-history.json) preserves the original creation dates and repositories of notes imported from [FIT_STUDY_NOTE](https://github.com/GreenH47/FIT_STUDY_NOTE) or [mynote](https://github.com/GreenH47/mynote). Git supplies the latest edit and tracks renames.
 
-1. In `commits`, use the full commit hash as the key. Set `repository` to the GitHub repository name and `at` to the ISO 8601 timestamp including its time zone.
-2. In `notes`, find the path relative to `content/docs/`. This page uses `about/about_site_building.md`.
-3. Set `updated` to the new hash and keep `created` pointing to the first commit. For a new note, set both fields to its first commit.
+CI checks out the full history and generates the file before Docker copies the source. A shallow clone or a standalone Docker build without generated dates uses the saved history, which can be older than the latest edit.
 
 The `getNoteDates()` function in [`src/lib/note-dates.ts`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/lib/note-dates.ts) looks up both hashes in `commits`. [`NoteDates`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/docs/note-dates.tsx) shows the dates in Melbourne time. Hover over a date to see the time or select it to view the commit on GitHub. The **Open** menu stays available even if a note has no dates.
 
@@ -112,6 +117,7 @@ pnpm sync:images
 | `work.tsx` | Pairs three lab notes with the problems they cover, followed by my Dell PowerEdge homelab. |
 | `data.ts` | Holds navigation and shared links alongside skills, employment history, projects and recommendations. |
 | `experiences.tsx` | Shows the three most recent roles after **About me**, links to recommendations and uses HTML `<details>` and `<summary>` to reveal older roles. |
+| `skills.tsx` | Shows eight IT support skills with links to my work. **Show more skills** reveals the remaining skills. |
 | `social-icons.tsx` | Renders the same set of links in the introduction and contact section. |
 | `contact.tsx` | Displays the email address as a `mailto:` link and includes a copy button. |
 | `footer.tsx` | Shows the build time in Melbourne and links the short commit ID to the full revision on GitHub. |
@@ -138,7 +144,7 @@ The LeetCode and SC-300 notes reference images under `https://s3.greenhuang.com/
 
 When you first open search, `DeferredSearch` loads the search dialog. It stays mounted after closing so it can finish its animation and return focus to the page. On the server, [`src/app/api/search/route.ts`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/api/search/route.ts) uses Fumadocs to search the same collection as the sidebar.
 
-Before searching, the route expands abbreviations such as `M365` and `K8s`. A search for `M365 setup` finds the [tenant setup guide](../M365/setup-m365-tenant.md) because the ranking treats “setup” and “set up” alike. A matching title takes priority over a passing mention. Each result keeps its headings and excerpts together so you can jump straight to a section.
+Opening the dialog shows shortcuts to employment, my resume, projects, skills and contact information. The search route expands abbreviations such as `M365`, `Win11` and `K8s`. A search for `M365 setup` finds the [tenant setup guide](../M365/setup-m365-tenant.md) because the ranking treats “setup” and “set up” alike. Matching titles and section headings take priority over passing mentions. Each result keeps its headings and excerpts together.
 
 For a multiword query, the route looks for all the words in the title or in the title and a single matching excerpt. If no note matches all of them, it shows partial matches. The [smoke test](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/smoke-test.mjs) checks the first result for common queries, the grouping of section links and the homepage links to featured notes.
 

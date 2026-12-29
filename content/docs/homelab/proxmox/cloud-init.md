@@ -1,50 +1,40 @@
 ---
 title: Provision Proxmox VMs with cloud-init
-description: Import a cloud image, attach a cloud-init drive and supply SSH keys and network settings for the first boot.
+description: Build an Ubuntu 26.04 VM on Proxmox VE, configure SSH and networking with cloud-init and verify the first boot.
 ---
-[Proxmox Cloud-Init Made Easy: Automating VM Provisioning Like the Cloud - Virtualization Howto](https://www.virtualizationhowto.com/2025/10/proxmox-cloud-init-made-easy-automating-vm-provisioning-like-the-cloud/)  
 
-[Cloud-Init Support - Proxmox VE](https://pve.proxmox.com/wiki/Cloud-Init_Support)
+I wanted to bring up Ubuntu VMs without repeating the installer and the same account setup every time. I used an Ubuntu cloud image, a Proxmox cloud-init drive and a reusable configuration file for the first boot.
 
-[Proxmox Cloud-Init Setup and Troubleshooting - YouTube](https://www.youtube.com/watch?v=09Zp0247F0U)
+The [VM console output](#vm-validation) shows cloud-init finishing its final stage and Ubuntu reaching the login prompt.
 
+# Preparation [#perparation]
 
-# perparation
-## download cloud image
-To use cloud-init in Proxmox VE to automate provisioning of Ubuntu VMs, you cannot use a normal Ubuntu Server ISO  
-Instead of the installer ISO, you need to download a cloud image that already has cloud-init support built-in. For Ubuntu 26.04 that would be from:  
-```
-https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-amd64.img
-```
+## Download the Ubuntu cloud image [#download-cloud-image]
+
+On the Proxmox host, download the preinstalled image to the local ISO directory.
 
 ```bash
 cd /var/lib/vz/template/iso/
-
 wget https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-amd64.img
-
-
 ```
-## generate ssh key
+
+## Generate an SSH key [#generate-ssh-key]
+
+Run these commands on the Windows workstation. Only the public key (`.pub`) goes into the VM configuration.
+
 ```powershell
 mkdir C:\Users\huang\.ssh\pve-vms
 
 ssh-keygen -t rsa -b 4096 -f C:\Users\huang\.ssh\pve-vms\pve-vm-key
 
-# This produces two files 
-# private key
-C:\Users\huang\.ssh\pve-vms\pve-vm-key
-# public key
-C:\Users\huang\.ssh\pve-vms\pve-vm-key.pub
 ```
 
 
 # Step-by-Step Provisioning in Proxmox
 ## Create a VM (no installer disk)
-Create a new VM but **don’t put an installation ISO** on it.  
+I used VM ID `401`, the `vmbr1` bridge and `local-zfs` storage. Choose a free ID and substitute your bridge, DNS servers and storage throughout the example.
+
 ```bash
-qm create 401 --name ubuntu-cloud --memory 2048 --net0 virtio,bridge=vmbr0 --scsihw virtio-scsi-pci
-
-
 qm create 401 \
   --name ubuntu-2604-template \
   --ostype l26 \
@@ -53,7 +43,6 @@ qm create 401 \
   --cores 2 \
   --memory 2048 \
   --scsihw virtio-scsi-single \
-  --net0 virtio,bridge=vmbr0 \
   --agent enabled=1 \
   --serial0 socket \
   --vga serial0 \
@@ -63,7 +52,7 @@ qm create 401 \
 
 ```
 
-a VM template conf looks like
+For comparison, this is the configuration **after** attaching and resizing the disk in the next step.
 ```bash
 root@pve02:/var/lib/vz/template/iso# cat /etc/pve/qemu-server/401.conf
 
@@ -91,31 +80,19 @@ vmgenid: a4dd61a8-3c4e-4e8e-97ce-793e7a4b7d89
 ```
 
 ## Import the cloud image
-On the Proxmox host:  
-```shell
-# qm importdisk <vmid> <source_path> <storage_pool>
-qm importdisk 401 /var/lib/vz/template/iso/ubuntu-26.04-server-cloudimg-amd64.img local-zfs --format qcow2
+Import the disk on the Proxmox host and check the volume ID printed by the command.
 
-root@pve:~# qm importdisk 101 /var/lib/vz/template/iso/ubuntu-24.04-server-cloudimg-amd64.img local-zfs --format qcow2
-importing disk '/var/lib/vz/template/iso/ubuntu-24.04-server-cloudimg-amd64.img' to VM 101 ...
-format 'qcow2' is not supported by the target storage - using 'raw' instead
-transferred 0.0 B of 3.5 GiB (0.00%)
-transferred 3.5 GiB of 3.5 GiB (100.00%)
-unused0: successfully imported disk 'local-zfs:vm-101-disk-0'
+```shell
+qm importdisk 401 /var/lib/vz/template/iso/ubuntu-26.04-server-cloudimg-amd64.img local-zfs
 ```
 
+My disk was `local-zfs:vm-401-disk-0`. Attach the imported volume as `scsi0` and make it the boot disk.
 
 ```shell
-# Then in the VM Hardware tab attach that disk as `scsi0`
-qm set 101 --scsihw virtio-scsi-pci --scsi0 local-zfs:vm-101-disk-0
-
 qm set 401 --scsi0 local-zfs:vm-401-disk-0,discard=on,iothread=1,ssd=1
-
-# setup scsi0 as boot drive
 qm set 401 --boot order=scsi0
-qm set 401 --bootdisk scsi0
 
-#optional resize the disk
+# Optional: check the current size before growing the disk.
 qm config 401
 qm disk resize 401 scsi0 32G
 ```
@@ -209,22 +186,20 @@ root@pve02:/var/lib/vz/snippets# pvesm path local:snippets/ubuntu-2604.yaml
 ```
 
 
-## (optional) Add the Cloud-Init drive
-In the Proxmox VM web UI:
-Go to Hardware → Add → CloudInit Drive  
-Select a storage (like local-lvm)  
-Click Add  
-This attaches a virtual CD-ROM that Proxmox will put cloud config on.
+## Add the cloud-init drive in the UI [#optional-add-the-cloud-init-drive]
+
+Skip this step if you already added the drive with `qm set 401 --ide2`. In the VM’s **Hardware** tab, select **Add → CloudInit Drive**, choose the storage pool and click **Add**.
 
 ![cloud init 1771157306150](https://s3.greenhuang.com/docs/cloud-init-1771157306150.png)
 
 
-## create snippets storage
-create snippets storage in `/var/lib/vz/snippets` to storage cloud-init files 
+## Check snippet storage [#create-snippets-storage]
+
+Confirm that the local storage allows snippets and that the YAML file is in `/var/lib/vz/snippets`.
 ![cloud init 1771161717760](https://s3.greenhuang.com/docs/cloud-init-1771161717760.png)
 
 
-## VM conf template
+## Check the VM configuration [#vm-conf-template]
 ```shell
 root@pve02:/var/lib/vz/snippets# qm config 401
 
@@ -252,7 +227,7 @@ vmgenid: a4dd61a8-3c4e-4e8e-97ce-793e7a4b7d89
 
 ```
 
-## dry run
+## Dry run
 If everything is correct, it should dump the contents of your custom ubuntu-2604.yaml.  
 ```bash
 root@pve02:/var/lib/vz/snippets# qm cloudinit dump 401 user
@@ -306,9 +281,13 @@ starting serial terminal on interface serial0 (press Ctrl+O to exit)
 ubuntu login: 
 
 
-# if something not correct just regenerate
-qm stop 401
-qm cloudinit update 401
-qm start 401
 ```
+
+If the settings look wrong, compare the [generated configuration](#dry-run) with the YAML file before retrying.
+
+## References
+
+- [Proxmox VE cloud-init support](https://pve.proxmox.com/wiki/Cloud-Init_Support)
+- [Automating VM provisioning with Proxmox cloud-init](https://www.virtualizationhowto.com/2025/10/proxmox-cloud-init-made-easy-automating-vm-provisioning-like-the-cloud/)
+- [Proxmox cloud-init setup and troubleshooting video](https://www.youtube.com/watch?v=09Zp0247F0U)
 

@@ -1,5 +1,5 @@
 import { loader } from 'fumadocs-core/source';
-import history from '../src/lib/note-history.json' with { type: 'json' };
+import history from '../src/lib/note-history.generated.json' with { type: 'json' };
 import dimensions from '../src/lib/note-image-sizes.json' with { type: 'json' };
 import { readNotes, validSize } from './notes.mjs';
 

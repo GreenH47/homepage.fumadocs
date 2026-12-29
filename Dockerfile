@@ -10,12 +10,19 @@ ENV COREPACK_HOME=/opt/corepack \
 COPY package.json pnpm-lock.yaml ./
 RUN corepack enable pnpm && pnpm --version
 
-FROM toolchain AS build
+FROM toolchain AS dependencies
 RUN --mount=type=cache,target=/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts --store-dir=/pnpm/store
 
+FROM dependencies AS browser-tests
+RUN pnpm exec playwright install --with-deps --only-shell chromium
+COPY playwright.config.mjs ./
+COPY tests/homepage.spec.mjs ./tests/
+CMD ["pnpm", "test:browser"]
+
+FROM dependencies AS build
 COPY next.config.mjs source.config.ts tsconfig.json postcss.config.mjs ./
-COPY scripts/check-content.mjs scripts/notes.mjs ./scripts/
+COPY scripts/check-content.mjs scripts/notes.mjs scripts/sync-note-history.mjs ./scripts/
 COPY src/ ./src/
 COPY content/docs/ ./content/docs/
 ENV DOCKER_STANDALONE=1

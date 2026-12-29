@@ -29,6 +29,11 @@ I wanted Claude to get the same welcome I get when I take my laptop home to Chin
 
 Before I shut down my Proxmox box, `/dev/nvme0n1` was the SSD I wanted to replace. After I swapped it and booted up, that name belonged to the only drive left holding my VMs. **Check the serial number.**
 
+### Hardware
+
+- [Diagnose random workstation restarts with a RAM test](./homelab/hardware/workstation-memory-restarts.md)
+- [Why a label printer skips every second label](./homelab/hardware/label-printer-skips-labels.md)
+
 ### Linux
 
 - [How I cut my ARM64 Docker build and push from 11m 29s to 1m 42s](./homelab/linux/faster-secure-arm64-docker-builds.md)
@@ -38,6 +43,11 @@ Before I shut down my Proxmox box, `/dev/nvme0n1` was the SSD I wanted to replac
 - [Configure networking and SSH on an Ubuntu VM in Proxmox](./homelab/linux/setup-ubuntu.md)
 - [Fix Oracle Cloud Agent sudo warnings on Ubuntu 26.04 ARM64](./homelab/linux/sudo-rs-issue.md)
 - [Update Ubuntu packages, kernels and releases](./homelab/linux/update-ubuntu.md)
+
+### Networking
+
+- [Trace a network outage through a PoE switch and Wi-Fi uplink](./homelab/networking/office-network-outages-and-wifi.md)
+- [Troubleshoot Teams screen sharing and incoming VoIP calls](./homelab/networking/teams-and-voip-troubleshooting.md)
 
 ### PostgreSQL
 
@@ -66,6 +76,7 @@ Before I shut down my Proxmox box, `/dev/nvme0n1` was the SSD I wanted to replac
 - [Cloudflare Mesh quickstart link](./homelab/self-hosted/cloudflare-mesh.md)
 - [Connect Microsoft Entra ID to Cloudflare Access](./homelab/self-hosted/entraid-cloudflare-access.md)
 - [Self-host n8n with Docker Compose and PostgreSQL](./homelab/self-hosted/n8n.md)
+- [Why small WordPress uploads worked while larger files failed](./homelab/self-hosted/wordpress-upload-temp-storage.md)
 
 ### Windows Server and Active Directory
 
@@ -77,14 +88,18 @@ Before I shut down my Proxmox box, `/dev/nvme0n1` was the SSD I wanted to replac
 - [Add a second Active Directory domain controller on Windows Server 2025](./homelab/windows-server/join-second-dc.md)
 - [Rebuild and verify an Active Directory forest](./homelab/windows-server/rebuild-ad-forest.md)
 - [Set up a Windows file server for an Active Directory domain](./homelab/windows-server/setup-fileserver.md)
+- [Plan a NAS migration to Windows Server and test DFS access](./homelab/windows-server/windows-file-server-migration.md)
 - [Raise Active Directory domain and forest functional levels](./homelab/windows-server/update-domain-forest.md)
 - [Apply an Exchange Server cumulative update](./homelab/windows-server/update-exchange-server.md)
 - [Build a Windows Server 2022 lab with Active Directory](./homelab/windows-server/windows_lab.md)
 
 ## Microsoft 365
 
-- [Restrict Microsoft 365 access and configure email security](./M365/m365-tenant-security.md)
+- [Microsoft 365 tenant security for admin access and email](./M365/m365-tenant-security.md)
 - [Set up a Microsoft 365 tenant, custom domain and mailboxes](./M365/setup-m365-tenant.md)
+- [Mailbox migration to Microsoft 365 from hosted Exchange or another tenant](./M365/microsoft-365-mailbox-migration.md)
+- [Trace missing Outlook mail, inbox rules and automatic replies in Exchange Online](./M365/exchange-mail-delivery-and-replies.md)
+- [Manage Microsoft 365 offboarding, group ownership and mailbox archives](./M365/m365-user-handover-and-mailbox-storage.md)
 
 ## Certifications
 

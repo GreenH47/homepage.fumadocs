@@ -1,24 +1,21 @@
 ---
 title: Self-host Bitwarden Lite with PostgreSQL on an ARM64 VPS
-description: Prepare the host, configure the password manager and its database, and set up the accompanying n8n workflow.
+description: Deploy Bitwarden Lite with Docker Compose, keep PostgreSQL on a private network and automate backups with n8n.
 ---
-PLEASE check this repo [GitHub - GreenH47/bitwarden-n8n-backup](https://github.com/GreenH47/bitwarden-n8n-backup)  for more details  
 
+I wanted a password manager on my ARM64 VPS with a repeatable way to back up both the database and the files. I put Bitwarden Lite behind a reverse proxy, kept PostgreSQL on the Docker network and used n8n to run the backup.
 
-[How to Install Bitwarden Lite on Your Synology NAS – Marius Hosting](https://mariushosting.com/how-to-install-bitwarden-lite-on-your-synology-nas/)
+Jump to the [backup scripts](#backup-flows) or the [workflow and run results](#workflow-and-result). The [companion repository](https://github.com/GreenH47/bitwarden-n8n-backup) contains the project files.
 
 [Lite Deployment \| Bitwarden](https://bitwarden.com/help/install-and-deploy-lite/)
 
 [Lightweight and flexible: Bitwarden lite self-host deployment is now generally available \| Bitwarden](https://bitwarden.com/blog/lightweight-and-flexible-bitwarden-lite-self-host-deployment/)
 
-# Recommended architecture (secure-by-default)
+# Deployment layout [#recommended-architecture-secure-by-default]
 
 - Public Internet → **Reverse proxy (TLS)** → Bitwarden Lite container
-- PostgreSQL container on a **private Docker network only** (no public port)PostgreSQL
-- Backups：
-
-  - **pg_dump** (database) + backup of `/etc/bitwarden` volume (config/data)
-  - Store offsite to **S3**
+- PostgreSQL runs on a private Docker network with no published database port.
+- Backups include a `pg_dump` export and the configuration and data from `/etc/bitwarden`. I use S3 for offsite storage.
 
 # OS + network hardening baseline (VPS)
 
@@ -40,16 +37,16 @@ sudo apt-get install --install-recommends linux-generic-hwe-24.04
 sudo reboot
 ```
 
-# setup bitwarden server
+# Set up Bitwarden Lite [#setup-bitwarden-server]
 
-## files tree
+## Project files [#files-tree]
 
 ```shell
 ubuntu@mainserver:~/bitwarden$ tree
 .
 ├── backups
 │   └── 
-├── bw-backup.sh
+├── bw-backup.py
 ├── bw_data
 │   ├── bitwarden
 │   │   └── 
@@ -58,12 +55,12 @@ ubuntu@mainserver:~/bitwarden$ tree
 │   └── pg  
 │       └── 
 ├── db.env
-├── delete-old-files.sh
+├── delete-old-files.py
 ├── docker-compose.yml
 └── settings.env
 ```
 
-## yaml
+## Docker Compose configuration [#yaml]
 
 ```yaml
 ---
@@ -94,7 +91,7 @@ services:
 
 ```
 
-## environment files
+## Environment files
 
 ```yaml
 # db.env
@@ -126,7 +123,7 @@ BW_DB_PASSWORD=    <replace it>
 globalSettings__disableUserRegistration=true
 ```
 
-## setup permission
+## Set file permissions [#setup-permission]
 
 ```shell
 sudo chown -R 1000:1000 /home/ubuntu/bitwarden/bw_data/bitwarden /home/ubuntu/bitwarden/bw_data/logs
@@ -137,7 +134,7 @@ sudo chmod -R u+rwX,go-rwx /home/ubuntu/bitwarden/bw_data/pg
 
 ```
 
-apply and run it
+Pull the images and start the services.
 
 ```shell
 docker compose pull
@@ -145,9 +142,9 @@ docker compose up -d
 
 ```
 
-## setup reverse proxy
+## Configure the reverse proxy [#setup-reverse-proxy]
 
-locate in `/etc/nginx/sites-enabled/<yourdomain>.conf`
+I used `/etc/nginx/sites-enabled/<yourdomain>.conf` for the site configuration.
 
 ```yaml
 # /etc/nginx/sites-enabled/<yourdomain>.conf
@@ -190,17 +187,17 @@ server {
 
 ```
 
-check and apply it
+Test the configuration before reloading Nginx.
 
 ```shell
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-# Bitwarden Lite + Postgres 18 bind-mount + backups (host folders + ACL + n8n-friendly)
+# Storage and backup permissions [#bitwarden-lite--postgres-18-bind-mount--backups-host-folders--acl--n8n-friendly]
 
 ## Assumptions
 
-- tack directory: `/home/ubuntu/bitwarden`
+- The project directory is `/home/ubuntu/bitwarden`.
 - Host data dirs (bind mounts):
 
   - `/home/ubuntu/bitwarden/bw_data/bitwarden` → `/etc/bitwarden`
@@ -288,17 +285,17 @@ sudo setfacl -m u:1000:rwx,u:1001:rwx /home/ubuntu/bitwarden/delete-old-files.py
 
 ```
 
-## backup flows
+## Backup workflow [#backup-flows]
 
-### backup for database and bitwarden data
+### Back up PostgreSQL and Bitwarden files [#backup-for-database-and-bitwarden-data]
 
-how to use
+Pass a UTC timestamp to the script to identify the backup run.
 
 ```shell
 python3 /home/ubuntu/bitwarden/bw-backup.py 20260124T020000Z
 ```
 
-```python
+```python fold="Show bw-backup.py"
 #!/usr/bin/env python3
 """
 /home/ubuntu/bitwarden/bw-backup.py
@@ -582,19 +579,15 @@ if __name__ == "__main__":
 
 ```
 
-### delete files and folder older than 30 days
+### Review backups older than 30 days [#delete-files-and-folder-older-than-30-days]
 
-how to use
+Preview the files selected by the retention rule. The timestamp sets the reference time for the age calculation. Check the preview and confirm that a recent backup can be restored before enabling deletion.
 
 ```shell
-# test run
-DAYS=30 DRY_RUN=1 python3 /home/ubuntu/bitwarden/delete-old-files.py 20270124T020000Z
-
-# run it n8n workflow
-python3 /home/ubuntu/bitwarden/delete-old-files.py 20260124T020000Z
+DAYS=30 DRY_RUN=1 python3 /home/ubuntu/bitwarden/delete-old-files.py 20260124T020000Z
 ```
 
-```python
+```python fold="Show delete-old-files.py"
 #!/usr/bin/env python3
 """
 /home/ubuntu/bitwarden/delete-old-files.py
@@ -826,13 +819,13 @@ if __name__ == "__main__":
 
 ```
 
-## N8N workflow
+## n8n workflow
 
-[Login - n8n.io](https://creators.n8n.io/workflows/12980)
+[Open the workflow in n8n](https://creators.n8n.io/workflows/12980)
 
-### setup
+### Setup
 
-1. mount your backups into `/home/node/.n8n-files`
+1. Mount the backup directory under `/home/node/.n8n-files` as read-only.
 
 ```yaml
 services:
@@ -842,7 +835,7 @@ services:
       - /home/ubuntu/bitwarden/backups:/home/node/.n8n-files/bitwarden-backups:ro
 ```
 
-2. allow your custom mount path
+2. Allow the custom mount path.
 
 ```yaml
 # n8n.env
@@ -857,9 +850,9 @@ docker compose down
 docker compose up -d
 ```
 
-### workflow and result
+### Workflow and result
 
-copy the workflow and change to your details  
+Import the workflow, update the paths and credentials, and check the execution output against the files created by the backup run.
 
 [Exporting and importing workflows \| n8n Docs](https://docs.n8n.io/courses/level-one/chapter-6/)  
 
@@ -868,4 +861,8 @@ copy the workflow and change to your details
 ![Bitwarden Lite 1769339731970|548x302](https://s3.greenhuang.com/docs/Bitwarden-Lite-1769339731970.png)
 
 ![Bitwarden Lite 1769339593421](https://s3.greenhuang.com/docs/Bitwarden-Lite-1769339593421.png)
+
+## Further reading
+
+- [Installing Bitwarden Lite on a Synology NAS](https://mariushosting.com/how-to-install-bitwarden-lite-on-your-synology-nas/)
 

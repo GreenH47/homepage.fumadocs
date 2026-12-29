@@ -1,5 +1,6 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
+import type { StaticImageData } from 'next/image';
 import { ImageZoom, Lightbox } from '@/app/docs/image-zoom';
 import { Children, isValidElement, type ComponentProps } from 'react';
 import imageSizes from '@/lib/note-image-sizes.json';
@@ -27,7 +28,13 @@ function NoteParagraph({ children, ...props }: ComponentProps<'p'>) {
   return count >= 2 && count <= 5 ? <Lightbox>{paragraph}</Lightbox> : paragraph;
 }
 
-function NoteImage({ src, alt = '', ...props }: ComponentProps<'img'>) {
+type NoteImageProps = Omit<ComponentProps<'img'>, 'src'> & {
+  src?: ComponentProps<'img'>['src'] | StaticImageData;
+};
+
+function NoteImage({ src: image, alt = '', ...props }: NoteImageProps) {
+  const local = typeof image === 'object' && 'src' in image;
+  const src = local ? image.src : image;
   if (typeof src !== 'string') return <img {...props} src={src} alt={alt} />;
 
   if (src.startsWith('data:image/svg+xml,')) {
@@ -45,7 +52,7 @@ function NoteImage({ src, alt = '', ...props }: ComponentProps<'img'>) {
     );
   }
 
-  const [width, height] = dimensions[src] ?? [];
+  const [width, height] = local ? [image.width, image.height] : dimensions[src] ?? [];
   if (!width || !height) {
     // New screenshots can render before the next size sync.
     return (

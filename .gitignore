@@ -4,6 +4,11 @@
 .obsidian/
 .DS_Store
 Thumbs.db
+/swazzy-reports/
+
+# Local work notes and images awaiting review
+/content/docs/worknotes/**/*.draft.md
+/content/docs/img/
 
 # Dependencies
 node_modules/
@@ -27,6 +32,9 @@ node_modules/
 .content-collections/
 .source/
 /coverage/
+/test-results/
+/playwright-report/
+/src/lib/note-history.generated.json
 /.next/
 /out/
 /build/

@@ -91,12 +91,12 @@ we can find that my win server assign with 192.168.0.143 private ip address
 we can ping the AD in other device inside the local network
 ![windows lab 20250518 5](https://s3.greenhuang.com/docs/windows_lab-20250518-5.png)
 
-## install win 11 on proxmox
+## Install Windows 11 on Proxmox [#install-win-11-on-proxmox]
 [Download Windows 11](https://www.microsoft.com/en-au/software-download/windows11)  
 [Windows 11 guest best practices - Proxmox VE](https://pve.proxmox.com/wiki/Windows_11_guest_best_practices)  
 [Run WINDOWS 11 on Proxmox Made EASY! - YouTube](https://www.youtube.com/watch?v=YhNH2GpMvBM)  
 
-## join win 11 to AD
+## Join Windows 11 to Active Directory [#join-win-11-to-ad]
 [How to Join Windows 11 PC to Windows Server 2022 Domain - YouTube](https://www.youtube.com/watch?v=K7thNKB7v5c)  
 [IT: Entry Level Helpdesk (Windows 10, Join PC To domain, RSAT tool, Server Manager) New Techs Part 4 - YouTube](https://www.youtube.com/watch?v=Yoju609xENI&list=PLdh13bXVc6-k_u2RPqYAp8R8HtYT_ONht&index=8)  
 [Join a computer to a domain | Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/join-a-computer-to-a-domain)  

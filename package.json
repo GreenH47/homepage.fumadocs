@@ -8,11 +8,14 @@
   },
   "scripts": {
     "build": "pnpm run check:content && next build --turbopack",
-    "check:content": "node scripts/check-content.mjs",
-    "dev": "next dev --webpack",
+    "check:content": "pnpm sync:history && node scripts/check-content.mjs",
+    "dev": "pnpm sync:history && next dev --webpack",
     "lint": "eslint .",
     "start": "next start",
-    "sync:images": "node scripts/sync-note-images.mjs"
+    "sync:history": "node scripts/sync-note-history.mjs",
+    "sync:images": "node scripts/sync-note-images.mjs",
+    "test:browser": "playwright test",
+    "test:history": "node --test scripts/note-history.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -27,6 +30,7 @@
     "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.13",
     "@types/node": "24.0.15",

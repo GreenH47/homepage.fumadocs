@@ -3,6 +3,17 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v4.10 · 2026-12-29 · IT support guides and search
+
+- Added nine guides with reproducible scripts and sample output. The [Microsoft 365 guides](../index.mdx#microsoft-365) cover mailbox migration, mail delivery and offboarding.
+- Added walkthroughs for [hardware faults](../index.mdx#hardware), [network outages and calls](../index.mdx#networking), [NAS migration](../homelab/windows-server/windows-file-server-migration.md) and [WordPress upload failures](../homelab/self-hosted/wordpress-upload-temp-storage.md).
+- Improved search for common support queries such as `NAS migration`, `WiFi outage`, `VoIP` and `RAM test`.
+- Made eight core support skills visible on the homepage and linked them to practical examples. **Show more skills** reveals 16 more.
+- Added portfolio shortcuts to search and improved results for `tenant security`, `Windows 11` and `Win11`.
+- Corrected the [Proxmox VM example](../homelab/proxmox/cloud-init.md), clarified the [Microsoft 365 controls](../M365/m365-tenant-security.md) and made the [Bitwarden Lite scripts](../homelab/self-hosted/Bitwarden-Lite.md#backup-flows) expandable.
+- Automated note revision links from Git while preserving the original creation dates of imported notes.
+- Added mobile and desktop Chromium checks for navigation, search and guide content. Configured separate GitHub Actions build caches for the site and test images.
+
 ## v4.9 · 2026-12-29 · Search and portfolio
 
 ### Homepage follow-up

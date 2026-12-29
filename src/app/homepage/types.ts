@@ -10,7 +10,7 @@ export type TechDetails = {
   logo: string | LucideIcon;
   label: string;
   description: string;
-  url: string;
+  url?: string;
   invertInDarkMode?: boolean;
 };
 

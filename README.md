@@ -11,25 +11,39 @@
 Install Git, [Node.js 24.24.0](.nvmrc) or a later 24.x release, and [pnpm 10.34.10](package.json). If you use Corepack, run `corepack enable pnpm` once.
 
 ```sh
-git clone --depth 1 https://github.com/GreenH47/homepage.fumadocs.git
+git clone https://github.com/GreenH47/homepage.fumadocs.git
 cd homepage.fumadocs
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the [homepage](http://localhost:3000) or [notes](http://localhost:3000/docs). Omit `--depth 1` when cloning if you need the full Git history.
+Open the [homepage](http://localhost:3000) or [notes](http://localhost:3000/docs). A full clone lets the site calculate note dates and revision links. Shallow clones use the saved dates.
 
 ## Edit and check a note
 
-Add a Markdown or MDX file under [content/docs](content/docs/) with a title and description in its YAML front matter. Link it from the [notes index](content/docs/index.mdx). After committing a note, [record its revision](content/docs/about/about_site_building.md#creation-and-update-dates) to display dates and GitHub links.
+Add a Markdown or MDX file under [content/docs](content/docs/) with a title and description in its YAML front matter. Link it from the [notes index](content/docs/index.mdx). Development, content checks and builds automatically [read committed revisions](content/docs/about/about_site_building.md#creation-and-update-dates). New notes get dates after their first commit.
 
 | Command | Purpose |
 | --- | --- |
 | `pnpm sync:images` | Refresh saved screenshot dimensions after adding or removing images. Commit the updated manifest with the note. |
 | `pnpm check:content` | Check metadata, duplicate routes, note links, headings, screenshot dimensions and saved revision references offline. |
-| `pnpm lint` | Run ESLint. |
+| `pnpm sync:history` | Refresh ignored revision data after committing while the dev server is open, or before a manual Docker build. |
+| `pnpm test:history` | Check creation and update links using a temporary Git repository. |
 | `pnpm build` | Check content and generate the production site with Turbopack. A clean build downloads Inter from Google Fonts. |
 | `pnpm start` | Serve the production build on port 3000. Stop the development server first. |
+| `pnpm test:browser` | Test the built site in Chromium at mobile and desktop widths. |
+
+## Browser checks
+
+Install Chromium once after installing dependencies, or again after updating Playwright.
+
+```sh
+pnpm exec playwright install --only-shell chromium
+pnpm build
+pnpm test:browser
+```
+
+The tests start and stop a local server on port 3100. Set `PLAYWRIGHT_BASE_URL` to test an existing server. CI uses a separate Chromium container to check the same image that passed the HTTP checks. Buildx stores the application and browser layers in separate [GitHub Actions caches](https://docs.docker.com/build/cache/backends/gha/).
 
 ## Run the published image
 

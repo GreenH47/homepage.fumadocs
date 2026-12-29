@@ -2,6 +2,10 @@
 
 Prioritise the homepage, shared components and actively maintained notes when reviewing or optimising the site.
 
+## Checks
+
+This is a personal website. Skip ESLint entirely. Do not run it locally, add it to CI or spend time on lint warnings. Use the build, content checks and relevant browser tests to catch problems readers would notice.
+
 ## Commits
 
 When I ask you to commit, include all pending changes in this repository, whether I made them or an agent did. Only narrow the scope if I explicitly ask you to.

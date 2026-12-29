@@ -9,10 +9,16 @@
 !tsconfig.json
 !scripts/check-content.mjs
 !scripts/notes.mjs
+!scripts/sync-note-history.mjs
+!playwright.config.mjs
+!tests/homepage.spec.mjs
 !src/**
 !content/docs/**
 
 # Exclude private files even inside the allowed directories.
+/swazzy-reports/
+/content/docs/worknotes/**/*.draft.md
+/content/docs/img/
 **/.obsidian
 **/.env
 **/.env.*

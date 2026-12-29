@@ -20,6 +20,27 @@ async function checkSearch() {
     ['n8n', '/docs/homelab/self-hosted/n8n'],
     ['m365 setup', '/docs/M365/setup-m365-tenant'],
     ['MS365 security', '/docs/M365/m365-tenant-security'],
+    ['tenant security', '/docs/M365/m365-tenant-security'],
+    ['M365 migration', '/docs/M365/microsoft-365-mailbox-migration'],
+    ['Office 365 migration', '/docs/M365/microsoft-365-mailbox-migration'],
+    ['Outlook rules', '/docs/M365/exchange-mail-delivery-and-replies'],
+    ['OOF', '/docs/M365/exchange-mail-delivery-and-replies'],
+    ['mailbox archive', '/docs/M365/m365-user-handover-and-mailbox-storage'],
+    ['NAS migration', '/docs/homelab/windows-server/windows-file-server-migration'],
+    ['WiFi outage', '/docs/homelab/networking/office-network-outages-and-wifi'],
+    ['VoIP', '/docs/homelab/networking/teams-and-voip-troubleshooting'],
+    ['WordPress upload', '/docs/homelab/self-hosted/wordpress-upload-temp-storage'],
+    ['printer skips labels', '/docs/homelab/hardware/label-printer-skips-labels'],
+    ['RAM test', '/docs/homelab/hardware/workstation-memory-restarts'],
+    ['Windows 11', '/docs/homelab/windows-server/windows_lab'],
+    ['Windows Server', '/docs/homelab/windows-server/windows_lab'],
+    ['win11', '/docs/homelab/windows-server/windows_lab'],
+    ['cloud-init', '/docs/homelab/proxmox/cloud-init'],
+    ['Bitwarden backups', '/docs/homelab/self-hosted/Bitwarden-Lite'],
+    ['resume', 'https://s3.greenhuang.com/GreenHuang-IT-Support.pdf'],
+    ['IT support', '/#employment'],
+    ['projects', '/#projects'],
+    ['contact', '/#contact'],
     ['AD domain controller', '/docs/homelab/windows-server/join-second-dc'],
     ['K8s', '/docs/certification/K8s/CKA_learning_note'],
     ['Docker build', '/docs/homelab/linux/faster-secure-arm64-docker-builds'],
@@ -49,20 +70,25 @@ async function checkSearch() {
 }
 
 function checkPortfolio(html, paths) {
-  const notes = new Set();
+  const anchors = new Map();
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
     if (href.startsWith('#')) assert(html.includes(`id="${href.slice(1)}"`), href);
     if (href.startsWith('/docs/')) {
-      assert(paths.includes(href), `Portfolio link missing from sitemap: ${href}`);
-      notes.add(href);
+      const [path, anchor] = href.split('#');
+      assert(paths.includes(path), `Portfolio link missing from sitemap: ${href}`);
+      if (anchor) {
+        if (!anchors.has(path)) anchors.set(path, new Set());
+        anchors.get(path).add(anchor);
+      }
     }
   }
+  const projects = html.match(/<section\b[^>]*\bid="projects"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   for (const path of [
     '/docs/homelab/proxmox/cloud-init',
     '/docs/M365/m365-tenant-security',
     '/docs/homelab/self-hosted/Bitwarden-Lite',
   ]) {
-    assert(notes.has(path), `Missing featured note: ${path}`);
+    assert(projects?.includes(`href="${path}"`), `Missing featured note: ${path}`);
   }
 
   const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
@@ -75,6 +101,7 @@ function checkPortfolio(html, paths) {
     assert(footer.includes(`href="${url}"`), 'Footer links to the wrong commit');
     assert(footer.includes(`>${commit.slice(0, 7)}</a>`), 'Incorrect short commit in footer');
   }
+  return anchors;
 }
 
 async function checkImageOptimisation(html) {
@@ -116,10 +143,12 @@ for (const path of ['/docs', '/sitemap.xml']) {
     assert(urls.every((url) => url.origin === 'https://greenhuang.com'));
     assert.equal(new Set(paths).size, paths.length, 'Duplicate sitemap paths');
     assert(paths.includes('/') && paths.includes('/docs'));
+    assert(!paths.some((path) => path.includes('/worknotes/') || path.endsWith('.draft')), 'Draft in sitemap');
     assert(paths.some((p) => p.startsWith('/docs/')));
 
     // A stale URL must fail even if it redirects to a working page.
-    for (const url of urls) {
+    let anchors;
+    for (const url of urls.sort((a, b) => a.pathname.length - b.pathname.length)) {
       const page = await fetch(origin + url.pathname, {
         redirect: 'manual',
         signal: AbortSignal.timeout(15_000),
@@ -127,8 +156,11 @@ for (const path of ['/docs', '/sitemap.xml']) {
       assert.equal(page.status, 200, url.pathname);
       const html = await page.text();
       if (url.pathname === '/') {
-        checkPortfolio(html, paths);
+        anchors = checkPortfolio(html, paths);
         await checkImageOptimisation(html);
+      }
+      for (const anchor of anchors.get(url.pathname) ?? []) {
+        assert(html.includes(`id="${anchor}"`), `Missing skill destination: ${url.pathname}#${anchor}`);
       }
       const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
       assert.ok(canonical, `Missing canonical URL for ${url.pathname}`);
