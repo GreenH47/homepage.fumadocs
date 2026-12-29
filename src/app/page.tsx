@@ -19,20 +19,28 @@ export const metadata = pageMetadata(
 
 export default function HomePage() {
   return (
-    <HomeLayout
-      nav={{ title: 'Green Huang', children: <MobileBlogLink className="sm:hidden" /> }}
-      links={homeLinks}
-      themeSwitch={{ mode: 'light-dark-system' }}
-    >
-      <ProfileSchema />
-      <HeroSection />
-      <AboutMeSection />
-      <ExperienceSection />
-      <WorkSection />
-      <SkillsSection />
-      <TestimonialsSection />
-      <ContactSection />
-      <Footer />
-    </HomeLayout>
+    <>
+      <a
+        href="#hero"
+        className="fixed start-2 top-2 z-50 rounded-lg bg-fd-primary px-4 py-3 text-fd-primary-foreground shadow-lg not-focus-visible:sr-only"
+      >
+        Skip to content
+      </a>
+      <HomeLayout
+        nav={{ title: 'Green Huang', children: <MobileBlogLink className="sm:hidden" /> }}
+        links={homeLinks}
+        themeSwitch={{ mode: 'light-dark-system' }}
+      >
+        <ProfileSchema />
+        <HeroSection />
+        <AboutMeSection />
+        <ExperienceSection />
+        <WorkSection />
+        <SkillsSection />
+        <TestimonialsSection />
+        <ContactSection />
+        <Footer />
+      </HomeLayout>
+    </>
   );
 }

@@ -11,6 +11,7 @@ const maxSections = 3;
 const summaries = new Map<
   string,
   {
+    title: string[];
     description: string[];
     headings: { id: string; content: string; tokens: string[] }[];
   }
@@ -21,12 +22,55 @@ const engine = createFromSource(source, {
   async buildIndex({ url, data }) {
     const structuredData = await data.structuredData();
     summaries.set(url, {
+      title: words(data.title),
       description: words(data.description ?? ''),
       headings: structuredData.headings.map((h) => ({ ...h, tokens: words(h.content) })),
     });
     return { id: url, url, title: data.title, description: data.description, structuredData };
   },
 });
+
+// Translate complete support questions into terms from the guides. Keep extra
+// qualifiers intact so searches like "CCNA networking" still use the full index.
+function supportQuery(query: string) {
+  const phrase = query
+    .toLowerCase()
+    .replace(/\b(?:wi-fi|internet)\b/g, 'network')
+    .replace(/\b(?:pc|computer|laptop)\b/g, 'workstation')
+    .replace(/\b(?:restart|reboot)(?:s|ing)?\b/g, 'restart')
+    .replace(/\be-?mails?\b/g, 'mail')
+    .replace(/\b(?:(?:isn|aren|doesn|don|haven|hasn|can)['’]t|cannot)\b/g, 'not')
+    .replace(/\b(?:why|is|are|am|does|do|i|my|the|a|an|have|has|but|keeps?)\b/g, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+  if (phrase === 'networking') return 'network';
+  if (
+    /^(?:network connected )?no network(?: connection| access)?$/.test(phrase) ||
+    /^(?:fix )?network (?:down|offline|not working|outage|troubleshooting|issues?|problems?)$/.test(phrase) ||
+    /^(?:fix network|not connect to network|not network working)$/.test(phrase)
+  ) {
+    return 'network outage';
+  }
+
+  if (
+    /^(?:workstation repair|repair workstation)$/.test(phrase) ||
+    /^workstation restart(?: randomly| by itself)?$/.test(phrase) ||
+    /^(?:workstation )?random(?:ly)? restart$/.test(phrase)
+  ) {
+    return 'workstation restarts';
+  }
+
+  const mail = phrase.replace(/^(?:outlook|microsoft 365|exchange online) /, '');
+  if (
+    /^mail (?:not (?:arriving|received|delivered|coming through)|missing|delivery)$/.test(mail) ||
+    /^(?:missing|not receiv(?:e|ed|ing)|not getting) mail$/.test(mail)
+  ) {
+    return 'missing Outlook mail';
+  }
+
+  return query;
+}
 
 function expandQuery(query: string) {
   return query
@@ -77,7 +121,8 @@ function rankPages(results: SortedResult[], terms: string[]) {
 
   function rank(group: SortedResult[]) {
     const [page, ...matches] = group;
-    const title = words(page.content);
+    const summary = summaries.get(page.url);
+    const title = summary?.title ?? words(page.content);
     const text = title.join(' ');
     if (text === phrase) return { group, score: 5 };
     const missing = terms.filter((term) => !title.includes(term));
@@ -96,7 +141,6 @@ function rankPages(results: SortedResult[], terms: string[]) {
       return { group, score: -1 };
 
     const covers = (tokens: string[]) => missing.every((term) => tokens.includes(term));
-    const summary = summaries.get(page.url);
     const heading =
       summary?.headings.find(({ tokens }) => terms.every((term) => tokens.includes(term))) ??
       summary?.headings.find(({ tokens }) => covers(tokens));
@@ -128,7 +172,7 @@ function rankPages(results: SortedResult[], terms: string[]) {
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
-  const query = expandQuery(params.get('query') ?? '');
+  const query = supportQuery(expandQuery(params.get('query') ?? ''));
   const requested = Number(params.get('limit') ?? defaultLimit);
   const limit = Number.isInteger(requested) ? requested : defaultLimit;
   const terms = words(query);

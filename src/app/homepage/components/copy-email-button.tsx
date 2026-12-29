@@ -26,13 +26,13 @@ export default function CopyEmailButton({ email }: { email: string }) {
         type="button"
         aria-label="Copy email address"
         onClick={copyEmail}
-        className="flex rounded-lg p-1.5 transition-colors hover:bg-fd-accent active:bg-fd-muted"
+        className="flex size-11 items-center justify-center rounded-lg transition-colors hover:bg-fd-accent active:bg-fd-muted"
       >
         <Copy className="size-6 md:size-8" />
       </button>
       <span
         role="status"
-        className="absolute right-0 bottom-full w-max rounded-lg bg-fd-muted px-2 py-1 text-sm empty:hidden"
+        className="absolute right-0 bottom-full w-max rounded-lg bg-fd-muted px-2 py-1 text-sm empty:p-0"
       >
         {message}
       </span>

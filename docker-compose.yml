@@ -30,13 +30,20 @@ services:
       NODE_ENV: production
       NEXT_TELEMETRY_DISABLED: "1"
 
-    # Report application health. The restart policy handles process exits.
+    # The first full-text query builds the in-memory index. Warm it before
+    # reporting readiness, then check both endpoints on subsequent probes.
     healthcheck:
       test:
         - CMD
         - node
         - -e
-        - "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        - |
+          const origin = 'http://127.0.0.1:3000';
+          Promise.all([
+            fetch(origin, { method: 'HEAD' }),
+            fetch(origin + '/api/search?query=network&limit=1'),
+          ]).then(([home, search]) => process.exit(home.ok && search.ok ? 0 : 1))
+            .catch(() => process.exit(1));
       interval: 30s
       timeout: 5s
       retries: 3

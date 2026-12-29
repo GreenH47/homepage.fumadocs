@@ -3,6 +3,15 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v4.12 · 2026-12-29 · Troubleshooting search, skills and accessibility
+
+- Searching for `no internet`, `computer keeps restarting` or `email not received` now brings up the matching troubleshooting guide first. More specific searches such as `CCNA networking` still find the course notes.
+- Linked **PC repair** to the [RAM test](../homelab/hardware/workstation-memory-restarts.md) and **WordPress** to the [media upload checks](../homelab/self-hosted/wordpress-upload-temp-storage.md).
+- Added a [sample GLPI ticket](../homelab/linux/install-and-setup-GLPI.md#ticketing-system) for a printer that skips labels. **RMM** opens the [Atera and Splashtop walkthrough](../homelab/linux/install-and-setup-GLPI.md#remote-support-with-atera-and-splashtop).
+- Keyboard users can skip the homepage navigation or docs sidebar and move focus straight to the content. Made focus outlines clearer and enlarged touch targets.
+- Phones now download smaller employer logos. The Docker Compose health check warms up the search index before the container reports ready.
+- Added automated keyboard and accessibility checks on mobile and desktop. GitHub Actions keeps screenshots and traces from failed browser tests for seven days.
+
 ## v4.11 · 2026-12-29 · Featured guides, search and sharing
 
 - Updated the homepage skills and featured guides to explain what each one helps readers do. **Networking** now opens the [wired and Wi-Fi outage guide](../homelab/networking/office-network-outages-and-wifi.md). **IT ticketing** and **VoIP** link directly to [GLPI tickets](../homelab/linux/install-and-setup-GLPI.md#ticketing-system) and [incoming call checks](../homelab/networking/teams-and-voip-troubleshooting.md#the-phone-can-call-out-but-incoming-calls-do-not-ring).

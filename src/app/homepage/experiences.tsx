@@ -21,7 +21,7 @@ export default function ExperienceSection() {
 
         {jobs.length > MAX_VISIBLE && (
           <details className="group">
-            <summary className="mx-auto w-fit cursor-pointer rounded-lg px-4 py-2 text-sm font-medium hover:bg-fd-accent">
+            <summary className="mx-auto min-h-11 w-fit cursor-pointer rounded-lg px-4 py-3 text-sm font-medium hover:bg-fd-accent">
               <span className="group-open:hidden">Show earlier roles</span>
               <span className="hidden group-open:inline">Hide earlier roles</span>
             </summary>
@@ -30,7 +30,7 @@ export default function ExperienceSection() {
         )}
         <a
           href="#recommendations"
-          className="self-center text-sm font-medium underline underline-offset-4"
+          className="inline-flex min-h-11 items-center self-center text-sm font-medium underline underline-offset-4"
         >
           Read recommendations
         </a>

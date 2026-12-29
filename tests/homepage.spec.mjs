@@ -29,6 +29,14 @@ test('work history, recommendations and skills work at both widths', async ({ pa
   await expect(skills.locator('a[href^="http"]')).toHaveCount(0);
   await skills.getByText('Show more skills').click();
   await expect(skills.getByRole('listitem')).toHaveCount(24);
+  await expect(skills.getByRole('link', { name: /^PC repair / })).toHaveAttribute(
+    'href',
+    '/docs/homelab/hardware/workstation-memory-restarts',
+  );
+  await expect(skills.getByRole('link', { name: /^WordPress / })).toHaveAttribute(
+    'href',
+    '/docs/homelab/self-hosted/wordpress-upload-temp-storage',
+  );
   await checkWidth(page);
   await skills.getByText('Show fewer skills').click();
   await expect(skills.getByRole('listitem')).toHaveCount(8);
@@ -67,6 +75,12 @@ test('search opens from the header and navigates to the tenant guide', async ({ 
   const first = dialog.getByRole('option').first();
   await expect(first).toContainText('Resume');
   await input.fill('wifi outage');
+  await expect(first).toContainText('Trace a network outage');
+  await input.fill('computer keeps restarting');
+  await expect(first).toContainText('Diagnose random workstation restarts');
+  await input.fill('email not received');
+  await expect(first).toContainText('Trace missing Outlook mail');
+  await input.fill('no internet');
   await expect(first).toContainText('Trace a network outage');
   await input.fill('Ubuntu template');
   await expect(first).toContainText('Provision Proxmox VMs');

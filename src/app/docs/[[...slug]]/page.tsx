@@ -23,7 +23,7 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
   const { body: MDXContent, toc } = await page.data.load();
 
   return (
-    <DocsPage toc={toc} full={page.data.full} className="scroll-mt-28">
+    <DocsPage toc={toc} full={page.data.full} tabIndex={-1} className="scroll-mt-28">
       <NoteSchema
         path={page.url}
         title={page.data.title}

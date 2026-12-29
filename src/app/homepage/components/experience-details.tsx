@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import Card from './card';
 import type { ExperienceDetails as ExperienceDetailsProps } from '../types';
 
@@ -17,13 +17,19 @@ export default function ExperienceDetails({
   endDate,
   summary,
 }: ExperienceDetailsProps) {
+  // A phone displays these at half the desktop size. Keep just 1x and 2x
+  // candidates for each layout, even on a long list of employers.
+  const mobile = getImageProps({ ...logo, alt: logoAlt, width: 48, height: 48 });
   return (
     <Card className="mx-auto grid w-full max-w-4xl grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-5 sm:px-8 sm:py-6 md:items-start md:gap-x-8">
-      <Image
-        {...logo}
-        alt={logoAlt}
-        className="size-12 rounded-lg object-contain md:row-span-2 md:size-24 dark:bg-white dark:p-1"
-      />
+      <picture className="md:row-span-2">
+        <source media="(width < 48rem)" srcSet={mobile.props.srcSet} />
+        <Image
+          {...logo}
+          alt={logoAlt}
+          className="size-12 rounded-lg object-contain md:size-24 dark:bg-white dark:p-1"
+        />
+      </picture>
       <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-4">
         <h3 className="text-lg font-semibold text-balance md:text-xl">
           <a

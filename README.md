@@ -45,6 +45,8 @@ pnpm test:browser
 
 The tests start and stop a local server on port 3100. Set `PLAYWRIGHT_BASE_URL` to test an existing server. CI uses a separate Chromium container to check the same image that passed the HTTP checks. Buildx stores the application and browser layers in separate [GitHub Actions caches](https://docs.docker.com/build/cache/backends/gha/).
 
+The browser suite includes keyboard navigation and axe accessibility checks. If a test fails in CI, download the `playwright-results` artifact within seven days. It contains screenshots and traces. Extract the artifact and open a trace locally with `pnpm exec playwright show-trace path/to/trace.zip`.
+
 ## Run the published image
 
 With Docker Compose on a Linux ARM64 host, run the following from the repository root.

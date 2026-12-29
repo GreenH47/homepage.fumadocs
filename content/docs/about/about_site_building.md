@@ -62,6 +62,8 @@ CI sets `HOMEPAGE_IMAGE` to the image it just built and starts the production Co
 
 Buildx saves reusable layers for the site and browser test runner in separate [GitHub Actions caches](https://docs.docker.com/build/cache/backends/gha/). The Chromium container runs Playwright against the same Compose service at mobile and desktop widths. The published image contains only the site runtime.
 
+The tests use the keyboard to skip navigation and open a skill, then run axe on the expanded homepage and a guide in dark mode. If a browser test fails, the workflow saves its screenshot and trace in the `playwright-results` artifact for seven days.
+
 To run the same browser checks locally, install the browser once with `pnpm exec playwright install --only-shell chromium`. Run `pnpm build` and then `pnpm test:browser`. Playwright starts a temporary server on port 3100.
 
 ## How a note becomes a page
@@ -145,6 +147,10 @@ The LeetCode and SC-300 notes reference images under `https://s3.greenhuang.com/
 When you first open search, `DeferredSearch` loads the search dialog. It stays mounted after closing so it can finish its animation and return focus to the page. On the server, [`src/app/api/search/route.ts`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/api/search/route.ts) uses Fumadocs to search the same collection as the sidebar.
 
 Opening the dialog shows shortcuts to employment, my resume, projects, skills, recommendations and contact information. The search route expands abbreviations such as `M365`, `Win11`, `EXO` and `K8s`. A search for `M365 setup` finds the [tenant setup guide](../M365/setup-m365-tenant.md) because the ranking treats “setup” and “set up” alike. Matching titles and section headings take priority over passing mentions. Each result keeps its headings and excerpts together.
+
+Try `no internet`, `email not received` or `computer keeps restarting`. Search translates these phrases into the terms used in the troubleshooting guides. Adding a specific topic still works. For example, `CCNA networking` finds the [certification notes](../certification/cisco/CCNA/CCNA.md).
+
+Fumadocs builds the search index in memory on the first full-text query. The Compose health check requests the homepage headers and one search result, so the index is ready when the container reports healthy.
 
 For a multiword query, the route looks for the words in the title and checks any remaining words against a single heading, description or excerpt. For example, `Bitwarden restore` brings up the guide followed by [Test a restore](../homelab/self-hosted/Bitwarden-Lite.md#test-a-restore). If no note covers all the words, it shows partial matches. The browser can reuse results for five minutes. The [smoke test](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/smoke-test.mjs) checks the first result for common queries, the grouping of section links and the homepage links to featured notes.
 

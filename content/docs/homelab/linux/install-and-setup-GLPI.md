@@ -151,5 +151,24 @@ import user from current AD
 ![GLPI 20250528 8](https://s3.greenhuang.com/docs/GLPI-20250528-8.png)
 ![GLPI 20250528 10](https://s3.greenhuang.com/docs/GLPI-20250528-10.png)
 ![GLPI 20250528 9](https://s3.greenhuang.com/docs/GLPI-20250528-9.png)
-# ticketing system 
+
+# Ticketing system
+
+A support ticket gives the next technician enough information to pick up a problem and tells the person who reported it how to check the fix.
+
+For example, a warehouse PC prints two labels for every order. The second label is always blank. Here’s how to track the issue in GLPI.
+
+1. **Log the impact.** Use a title such as “Packing station 2 skips every second label”. Record the printer, when the problem started and whether another station can still print orders.
+2. **Assign the ticket.** Send it to desktop support. Ask the operator to press the printer’s feed button once. If it advances one label, compare the print settings on the affected PC with those on a working PC. If it skips a label here too, start with the [printer and label stock](../hardware/label-printer-skips-labels.md).
+
 ![GLPI 20250528 11](https://s3.greenhuang.com/docs/GLPI-20250528-11.png)
+
+## Remote support with Atera and Splashtop
+
+At packing station 2, the printer feeds one label at a time but skips every second label when printing from the PC. A remote session lets desktop support compare the PC’s settings with the label roll while the operator stays at the printer.
+
+Use Atera, the remote monitoring and management (RMM) tool, to match the PC to the asset in the ticket. Agree on a time with the operator, ask them to close customer records and get their permission before starting a Splashtop session.
+
+Compare the label height in the printer preferences with the actual roll. Suppose the driver is set to 100 mm and the labels are 50 mm high. Record the original setting, change the height to 50 mm and print three numbered test labels. The operator can see something the remote session can’t show — whether **1, 2 and 3** came out on consecutive labels.
+
+End the session and record the result in GLPI. A useful solution entry would read “Changed the label height from 100 mm to 50 mm on packing station 2. The operator confirmed three consecutive labels and a successful order print.” Close the ticket after confirmation. If the test fails, keep the ticket open and compare the application’s template with the driver settings.

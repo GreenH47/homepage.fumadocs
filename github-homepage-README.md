@@ -22,10 +22,4 @@ I write about what I’ve tried, what broke and how I fixed it.
 
 I use Bash and Python for automation. I built my homepage with Next.js and Fumadocs. [View the source on GitHub](https://github.com/GreenH47/homepage.fumadocs)
 
-## Background
-
-- **2025** · Certified Kubernetes Administrator (CKA)
-- **2023** · AWS Certified Solutions Architect – Associate
-- **2023** · Master of Information Technology, Monash University
-
 I speak Chinese, English and Mongolian.

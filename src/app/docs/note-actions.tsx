@@ -19,6 +19,7 @@ export function NoteActions({ path, url }: { path: string; url: string }) {
   return (
     <Popover>
       <PopoverTrigger
+        aria-label="Open this note"
         className={buttonVariants({
           variant: 'secondary',
           size: 'sm',

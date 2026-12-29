@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/pnpm/store \
 FROM dependencies AS browser-tests
 RUN pnpm exec playwright install --with-deps --only-shell chromium
 COPY playwright.config.mjs ./
-COPY tests/homepage.spec.mjs ./tests/
+COPY tests/ ./tests/
 CMD ["pnpm", "test:browser"]
 
 FROM dependencies AS build

@@ -11,7 +11,7 @@
 !scripts/notes.mjs
 !scripts/sync-note-history.mjs
 !playwright.config.mjs
-!tests/homepage.spec.mjs
+!tests/**
 !src/**
 !content/docs/**
 

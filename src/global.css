@@ -2,6 +2,23 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
+/* Keep keyboard focus clear of the sticky header, including after a skip link. */
+#nd-home-layout section :is(a, button, summary),
+#nd-page :is(a, button, summary) {
+  scroll-margin-block-start: 6rem;
+}
+
+#nd-home-layout section :is(a, button, summary):focus-visible,
+#nd-page :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--color-fd-foreground);
+  outline-offset: 3px;
+}
+
+:is(#hero, #nd-page):focus-visible {
+  outline: 2px solid var(--color-fd-foreground);
+  outline-offset: -2px;
+}
+
 #nd-page {
   overflow-wrap: anywhere;
   --color-fd-border: color-mix(in srgb, var(--color-fd-foreground) 16%, var(--color-fd-background));

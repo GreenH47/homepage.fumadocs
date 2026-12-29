@@ -97,7 +97,7 @@ export const SUPPORT_SKILLS: TechDetails[] = [
   },
   {
     label: 'IT ticketing',
-    description: 'Tracking support requests in GLPI',
+    description: 'Assigning and closing GLPI support tickets',
     logo: imageUrl('skills-logo/logo-ticketing.svg'),
     url: '/docs/homelab/linux/install-and-setup-GLPI#ticketing-system',
   },
@@ -106,9 +106,9 @@ export const SUPPORT_SKILLS: TechDetails[] = [
 export const MORE_SKILLS: TechDetails[] = [
   {
     label: 'RMM',
-    description: 'Remote device support with Atera and Splashtop',
+    description: 'Remote support with Atera and Splashtop',
     logo: imageUrl('skills-logo/logo-rmm.svg'),
-    url: '#about',
+    url: '/docs/homelab/linux/install-and-setup-GLPI#remote-support-with-atera-and-splashtop',
   },
   {
     label: 'IT documentation',
@@ -124,13 +124,13 @@ export const MORE_SKILLS: TechDetails[] = [
   },
   {
     label: 'PC repair',
-    description: 'Hardware fault diagnosis',
+    description: 'Testing RAM after random restarts',
     logo: imageUrl('skills-logo/logo-pc-repair.png'),
-    url: '/docs/certification/CompTIA/A-plus/220-1201-Core1',
+    url: '/docs/homelab/hardware/workstation-memory-restarts',
   },
   {
     label: 'Linux',
-    description: 'Remote sign-in with SSH keys',
+    description: 'Remote access with SSH keys',
     logo: imageUrl('skills-logo/logo-linux.svg'),
     url: '/docs/homelab/linux/setup-ssh',
   },
@@ -192,8 +192,9 @@ export const MORE_SKILLS: TechDetails[] = [
   },
   {
     label: 'WordPress',
-    description: 'Website publishing and maintenance',
+    description: 'Diagnosing failed media uploads',
     logo: imageUrl('skills-logo/logo-wordpress.svg'),
+    url: '/docs/homelab/self-hosted/wordpress-upload-temp-storage',
   },
   {
     label: 'Shopify',

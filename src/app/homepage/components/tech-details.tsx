@@ -18,7 +18,7 @@ export default function TechDetails({
   const content = (
     <span className="flex flex-col items-center gap-1.5 text-center wrap-anywhere">
       {typeof Logo === 'string' ? (
-        <Image src={Logo} alt="" width={64} height={64} className={iconClass} />
+        <Image src={Logo} alt="" width={44} height={44} className={iconClass} />
       ) : (
         <Logo aria-hidden="true" className={iconClass} strokeWidth={1.5} />
       )}

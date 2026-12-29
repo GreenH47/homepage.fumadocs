@@ -7,13 +7,16 @@ import SocialIcons from './social-icons';
 import Container from './components/container';
 
 const HeroSection = () => (
-  <Container id="hero" className="max-md:py-8 lg:py-14">
+  <Container id="hero" tabIndex={-1} aria-labelledby="intro-title" className="max-md:py-8 lg:py-14">
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 md:gap-x-12 md:gap-y-6">
       <div className="flex flex-col gap-2 md:self-end md:gap-3">
         <p className="text-sm font-semibold text-emerald-700 md:text-base dark:text-emerald-400">
           IT Support Engineer
         </p>
-        <h1 className="text-[clamp(1.6rem,8vw,2.5rem)] leading-tight font-bold tracking-tight text-balance md:text-[clamp(2rem,4.4vw,2.5rem)] lg:text-5xl xl:text-6xl">
+        <h1
+          id="intro-title"
+          className="text-[clamp(1.6rem,8vw,2.5rem)] leading-tight font-bold tracking-tight text-balance md:text-[clamp(2rem,4.4vw,2.5rem)] lg:text-5xl xl:text-6xl"
+        >
           Hi, I’m Green Huang <span aria-hidden="true">👋</span>
         </h1>
       </div>

@@ -11,7 +11,7 @@ export default function SocialIcons() {
             aria-label={label}
             target={url.startsWith('https:') ? '_blank' : undefined}
             rel="noopener noreferrer"
-            className="flex items-center justify-center rounded-lg p-1.5 transition-colors hover:bg-fd-accent active:bg-fd-muted"
+            className="flex size-11 items-center justify-center rounded-lg transition-colors hover:bg-fd-accent active:bg-fd-muted"
           >
             {socialIcons[label]}
           </a>
