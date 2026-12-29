@@ -3,6 +3,7 @@ import { NoteActions } from '@/app/docs/note-actions';
 import { NoteDates } from '@/app/docs/note-dates';
 import { getNoteDates } from '@/lib/note-dates';
 import { pageMetadata } from '@/app/metadata';
+import { NoteSchema } from '@/app/structured-data';
 import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
@@ -23,6 +24,12 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
 
   return (
     <DocsPage toc={toc} full={page.data.full} className="scroll-mt-28">
+      <NoteSchema
+        path={page.url}
+        title={page.data.title}
+        description={page.data.description}
+        dates={getNoteDates(page.path)}
+      />
       <header className="border-b pb-5 md:pb-6">
         <DocsTitle className="text-[1.625rem] leading-tight tracking-tight text-balance md:text-3xl">
           {page.data.title}

@@ -117,7 +117,7 @@ pnpm sync:images
 | `work.tsx` | Pairs three lab notes with the problems they cover, followed by my Dell PowerEdge homelab. |
 | `data.ts` | Holds navigation and shared links alongside skills, employment history, projects and recommendations. |
 | `experiences.tsx` | Shows the three most recent roles after **About me**, links to recommendations and uses HTML `<details>` and `<summary>` to reveal older roles. |
-| `skills.tsx` | Shows eight IT support skills with links to my work. **Show more skills** reveals the remaining skills. |
+| `skills.tsx` | Shows what each of eight IT support skills is used for and links to the relevant notes. **Show more skills** reveals the remaining skills. |
 | `social-icons.tsx` | Renders the same set of links in the introduction and contact section. |
 | `contact.tsx` | Displays the email address as a `mailto:` link and includes a copy button. |
 | `footer.tsx` | Shows the build time in Melbourne and links the short commit ID to the full revision on GitHub. |
@@ -128,7 +128,7 @@ The footer identifies the build served at `/`. For a local build, `next.config.m
 
 ## Shared links and images
 
-The **Resume** link in the navigation and **Download Resume** in the introduction open [the same PDF](https://s3.greenhuang.com/GreenHuang-IT-Support.pdf). Both read `RESUME_URL` from `src/app/homepage/data.ts`. I keep the GitHub, contact and footer links there too.
+The **Resume** link in the navigation and **Download Resume** in the introduction open [the same PDF](https://s3.greenhuang.com/GreenHuang-IT-Support.pdf). Both read `RESUME_URL` from `src/lib/portfolio.ts`. The search dialog imports its shortcuts from that small file, so the browser can load them without the homepage image definitions. I keep the GitHub, contact and footer links in `src/app/homepage/data.ts`.
 
 The root layout uses `FAVICON_URL` from the same file for the browser tab and Apple touch icon. The docs logo uses [that same image on S3](https://s3.greenhuang.com/favicon.ico).
 
@@ -144,8 +144,14 @@ The LeetCode and SC-300 notes reference images under `https://s3.greenhuang.com/
 
 When you first open search, `DeferredSearch` loads the search dialog. It stays mounted after closing so it can finish its animation and return focus to the page. On the server, [`src/app/api/search/route.ts`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/api/search/route.ts) uses Fumadocs to search the same collection as the sidebar.
 
-Opening the dialog shows shortcuts to employment, my resume, projects, skills and contact information. The search route expands abbreviations such as `M365`, `Win11` and `K8s`. A search for `M365 setup` finds the [tenant setup guide](../M365/setup-m365-tenant.md) because the ranking treats “setup” and “set up” alike. Matching titles and section headings take priority over passing mentions. Each result keeps its headings and excerpts together.
+Opening the dialog shows shortcuts to employment, my resume, projects, skills, recommendations and contact information. The search route expands abbreviations such as `M365`, `Win11`, `EXO` and `K8s`. A search for `M365 setup` finds the [tenant setup guide](../M365/setup-m365-tenant.md) because the ranking treats “setup” and “set up” alike. Matching titles and section headings take priority over passing mentions. Each result keeps its headings and excerpts together.
 
-For a multiword query, the route looks for all the words in the title or in the title and a single matching excerpt. If no note matches all of them, it shows partial matches. The [smoke test](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/smoke-test.mjs) checks the first result for common queries, the grouping of section links and the homepage links to featured notes.
+For a multiword query, the route looks for the words in the title and checks any remaining words against a single heading, description or excerpt. For example, `Bitwarden restore` brings up the guide followed by [Test a restore](../homelab/self-hosted/Bitwarden-Lite.md#test-a-restore). If no note covers all the words, it shows partial matches. The browser can reuse results for five minutes. The [smoke test](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/smoke-test.mjs) checks the first result for common queries, the grouping of section links and the homepage links to featured notes.
 
 At build time, `src/app/sitemap.ts` lists the homepage and every note in the [sitemap](/sitemap.xml). Each note’s `lastModified` value comes from the same saved update time shown at the top of the page.
+
+## Social preview images
+
+The homepage keeps its own image. For the notes index and each published note, `src/app/og/[...slug]/route.tsx` uses [Next.js ImageResponse](https://nextjs.org/docs/app/api-reference/functions/image-response) to render a 1200 × 630 PNG at build time. For example, the [cloud-init guide](../homelab/proxmox/cloud-init.md) has its own [preview image](/og/docs/homelab/proxmox/cloud-init.png). Editing the note title updates the card on the next build.
+
+Open Graph and Twitter cards point to the same image. The page also includes structured data for my homepage profile, the notes collection or an individual article. The article dates come from the revision history shown above the note.

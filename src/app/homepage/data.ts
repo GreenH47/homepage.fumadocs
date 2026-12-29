@@ -1,7 +1,6 @@
 import { PhoneCall } from 'lucide-react';
 import type { ExperienceDetails, ProjectDetails, TechDetails, TestimonialDetails } from './types';
-
-const S3_URL = 'https://s3.greenhuang.com';
+import { RESUME_URL, S3_URL } from '@/lib/portfolio';
 
 function imageUrl(path: string) {
   return `${S3_URL}/public/images/${path}`;
@@ -21,7 +20,6 @@ function thumbnail(path: string) {
 export const SITE_URL = 'https://greenhuang.com';
 export const FAVICON_URL = `${S3_URL}/favicon.ico`;
 export const OPEN_GRAPH_IMAGE_URL = `${S3_URL}/green-opengraph.png`;
-export const RESUME_URL = `${S3_URL}/GreenHuang-IT-Support.pdf`;
 export const GITHUB_URL = 'https://github.com/GreenH47';
 export const REPOSITORY_URL = `${GITHUB_URL}/homepage.fumadocs`;
 export const DOCS_SOURCE_URL = `${REPOSITORY_URL}/blob/master/content/docs`;
@@ -41,15 +39,6 @@ export const HOME_LINKS = [
   { text: 'Contact', url: '#contact' },
 ];
 
-// Search is also available from notes, so section links need the homepage path.
-export const PORTFOLIO_LINKS = [
-  { label: 'Employment', url: '/#employment', aliases: ['work history', 'experience', 'it support'] },
-  { label: 'Resume (PDF)', url: RESUME_URL, aliases: ['resume', 'résumé', 'cv', 'download resume'] },
-  { label: 'Homelab projects', url: '/#projects', aliases: ['projects', 'portfolio'] },
-  { label: 'Skills', url: '/#Skills', aliases: ['technical skills'] },
-  { label: 'Contact', url: '/#contact', aliases: ['contact me', 'get in touch'] },
-];
-
 export const CONTACT_EMAIL = 'inbox@greenhuang.com';
 export const EMAIL_URL = `mailto:${CONTACT_EMAIL}`;
 
@@ -66,138 +55,138 @@ export const SOCIAL_LINKS = [{ label: 'GitHub', url: GITHUB_URL }, ...CONTACT_LI
 export const SUPPORT_SKILLS: TechDetails[] = [
   {
     label: 'Windows',
-    description: 'Join Windows\u00a011 to a domain',
+    description: 'Domain sign-in on Windows\u00a011 PCs',
     logo: imageUrl('skills-logo/logo-windows.svg'),
     url: '/docs/homelab/windows-server/windows_lab#join-win-11-to-ad',
   },
   {
     label: 'Microsoft 365',
-    description: 'Manage tenant access and email security',
+    description: 'Account access and email security',
     logo: imageUrl('skills-logo/logo-m365.svg'),
     url: '/docs/M365/m365-tenant-security',
   },
   {
     label: 'Active Directory',
-    description: 'Add a second domain controller',
+    description: 'Reliable sign-in with two domain controllers',
     logo: imageUrl('skills-logo/logo-active-directory.svg'),
     url: '/docs/homelab/windows-server/join-second-dc',
   },
   {
     label: 'Networking',
-    description: 'Set up a WireGuard VPN',
+    description: 'Troubleshooting wired and Wi-Fi outages',
     logo: imageUrl('skills-logo/logo-networking.svg'),
-    url: '/docs/homelab/self-hosted/WGDashboard',
+    url: '/docs/homelab/networking/office-network-outages-and-wifi',
   },
   {
     label: 'Windows Server',
-    description: 'Share files across a domain',
+    description: 'Shared folders and file permissions',
     logo: imageUrl('skills-logo/logo-winserver.svg'),
     url: '/docs/homelab/windows-server/setup-fileserver',
   },
   {
     label: 'Microsoft Entra ID',
-    description: 'Connect Cloudflare Access to Entra ID',
+    description: 'Single sign-on for Cloudflare Access',
     logo: imageUrl('skills-logo/logo-entra.svg'),
     url: '/docs/homelab/self-hosted/entraid-cloudflare-access',
   },
   {
     label: 'Exchange Online',
-    description: 'Create mailboxes and grant access',
+    description: 'Mailboxes and delegated access',
     logo: imageUrl('skills-logo/logo-exchange.svg'),
     url: '/docs/M365/setup-m365-tenant#use-powershell-to-create-mailbox-and-grant-access',
   },
   {
     label: 'IT ticketing',
-    description: 'Track incidents in ServiceNow and Jira',
+    description: 'Tracking support requests in GLPI',
     logo: imageUrl('skills-logo/logo-ticketing.svg'),
-    url: '#employment',
+    url: '/docs/homelab/linux/install-and-setup-GLPI#ticketing-system',
   },
 ];
 
 export const MORE_SKILLS: TechDetails[] = [
   {
     label: 'RMM',
-    description: 'Provide remote support with Atera and Splashtop',
+    description: 'Remote device support with Atera and Splashtop',
     logo: imageUrl('skills-logo/logo-rmm.svg'),
     url: '#about',
   },
   {
     label: 'IT documentation',
-    description: 'Write troubleshooting guides and lab notes',
+    description: 'Step-by-step fixes and lab guides',
     logo: imageUrl('skills-logo/logo-documentation.svg'),
     url: '/docs',
   },
   {
     label: 'VoIP',
-    description: 'Troubleshoot business phone connections',
+    description: 'Diagnosing missed calls and one-way audio',
     logo: PhoneCall,
-    url: '#employment',
+    url: '/docs/homelab/networking/teams-and-voip-troubleshooting#the-phone-can-call-out-but-incoming-calls-do-not-ring',
   },
   {
     label: 'PC repair',
-    description: 'Diagnose hardware issues',
+    description: 'Hardware fault diagnosis',
     logo: imageUrl('skills-logo/logo-pc-repair.png'),
     url: '/docs/certification/CompTIA/A-plus/220-1201-Core1',
   },
   {
     label: 'Linux',
-    description: 'Configure SSH key access',
+    description: 'Remote sign-in with SSH keys',
     logo: imageUrl('skills-logo/logo-linux.svg'),
     url: '/docs/homelab/linux/setup-ssh',
   },
   {
     label: 'Proxmox VE',
-    description: 'Provision Ubuntu VMs with cloud-init',
+    description: 'Automated Ubuntu VM setup with cloud-init',
     logo: imageUrl('skills-logo/logo-proxmox.svg?v=20261227'),
     invertInDarkMode: true,
     url: '/docs/homelab/proxmox/cloud-init',
   },
   {
     label: 'Docker',
-    description: 'Deploy Bitwarden Lite on ARM64',
+    description: 'Self-hosted password storage with Bitwarden Lite',
     logo: imageUrl('skills-logo/logo-docker.svg'),
     url: '/docs/homelab/self-hosted/Bitwarden-Lite',
   },
   {
     label: 'Kubernetes',
-    description: 'Practise cluster administration',
+    description: 'Managing applications across a cluster',
     logo: imageUrl('skills-logo/logo-kubernetes.svg'),
     url: '/docs/certification/K8s/CKA_learning_note',
   },
   {
     label: 'PostgreSQL',
-    description: 'Deploy a database with Pigsty',
+    description: 'Database hosting with Pigsty',
     logo: imageUrl('logos/icon-postgresql.svg'),
     url: '/docs/homelab/postgresql/pigsty-dbaas',
   },
   {
     label: 'AWS',
-    description: 'Study cloud architecture for the SAA exam',
+    description: 'Cloud architecture for the SAA exam',
     logo: imageUrl('skills-logo/logo-aws.svg'),
     invertInDarkMode: true,
     url: '/docs/certification/aws/saa_c03',
   },
   {
     label: 'n8n',
-    description: 'Automate Bitwarden backups',
+    description: 'Automated Bitwarden backups',
     logo: imageUrl('skills-logo/logo-n8n.svg'),
     url: '/docs/homelab/self-hosted/Bitwarden-Lite#n8n-workflow',
   },
   {
     label: 'Bash',
-    description: 'Update packages and kernels on Ubuntu',
+    description: 'Ubuntu package and kernel updates',
     logo: imageUrl('skills-logo/logo-bash.svg'),
     url: '/docs/homelab/linux/update-ubuntu',
   },
   {
     label: 'Python',
-    description: 'Script database and file backups',
+    description: 'Database and file backup scripts',
     logo: imageUrl('skills-logo/logo-python.svg'),
     url: '/docs/homelab/self-hosted/Bitwarden-Lite#backup-flows',
   },
   {
     label: 'Next.js',
-    description: 'Build this site with Fumadocs',
+    description: 'Publishing documentation with Fumadocs',
     logo: imageUrl('logos/icon-nextjs.svg'),
     url: '/docs/about/about_site_building',
   },

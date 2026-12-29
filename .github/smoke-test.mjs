@@ -35,11 +35,23 @@ async function checkSearch() {
     ['Windows 11', '/docs/homelab/windows-server/windows_lab'],
     ['Windows Server', '/docs/homelab/windows-server/windows_lab'],
     ['win11', '/docs/homelab/windows-server/windows_lab'],
+    ['win11 domain', '/docs/homelab/windows-server/windows_lab'],
     ['cloud-init', '/docs/homelab/proxmox/cloud-init'],
+    ['Automating Ubuntu VM setup', '/docs/homelab/proxmox/cloud-init'],
+    ['PVE cloudinit', '/docs/homelab/proxmox/cloud-init'],
+    ['Ubuntu VM template', '/docs/homelab/proxmox/cloud-init'],
+    ['ubuntu template', '/docs/homelab/proxmox/cloud-init'],
+    ['EXO PowerShell', '/docs/M365/m365-tenant-security'],
+    ['how to set up M365', '/docs/M365/setup-m365-tenant'],
+    ['external forwarding', '/docs/M365/m365-tenant-security'],
     ['Bitwarden backups', '/docs/homelab/self-hosted/Bitwarden-Lite'],
+    ['Bit warden restore', '/docs/homelab/self-hosted/Bitwarden-Lite'],
+    ['password manager', '/docs/homelab/self-hosted/Bitwarden-Lite'],
+    ['printer skipping labels', '/docs/homelab/hardware/label-printer-skips-labels'],
     ['resume', 'https://s3.greenhuang.com/GreenHuang-IT-Support.pdf'],
     ['IT support', '/#employment'],
     ['projects', '/#projects'],
+    ['testimonials', '/#recommendations'],
     ['contact', '/#contact'],
     ['AD domain controller', '/docs/homelab/windows-server/join-second-dc'],
     ['K8s', '/docs/certification/K8s/CKA_learning_note'],
@@ -61,11 +73,20 @@ async function checkSearch() {
   );
   assert(results.some((result) => result.url.includes('#')), 'Missing search section links');
   let currentPage;
+  const sections = new Set();
   for (const result of results) {
     if (result.type === 'page') currentPage = result.url;
     assert.equal(result.url.split('#')[0], currentPage, 'Search result under the wrong page');
+    if (result.url.includes('#')) {
+      assert(!sections.has(result.url), `Duplicate section: ${result.url}`);
+      sections.add(result.url);
+    }
   }
   assert.deepEqual(await search('   '), []);
+  assert.deepEqual(await search('---'), []);
+  assert.deepEqual(await search('cloud-init', 0), []);
+  const restore = await search('Bitwarden restore', 2);
+  assert.equal(restore[1]?.url, '/docs/homelab/self-hosted/Bitwarden-Lite#test-a-restore');
   console.log('Search rankings and section links passed');
 }
 
@@ -131,11 +152,12 @@ while (true) {
 }
 
 await checkSearch();
-for (const path of ['/docs', '/sitemap.xml']) {
+for (const path of ['/docs', '/robots.txt', '/sitemap.xml']) {
   const response = await fetch(origin + path, { signal: AbortSignal.timeout(15_000) });
   assert.equal(response.status, 200, path);
   const body = await response.text();
   if (path === '/docs') assert.match(body, /Proxmox/);
+  if (path === '/robots.txt') assert(body.includes('Sitemap: https://greenhuang.com/sitemap.xml'));
   if (path === '/sitemap.xml') {
     assert.match(body, /<urlset\b/);
     const urls = Array.from(body.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => new URL(url));
@@ -165,7 +187,20 @@ for (const path of ['/docs', '/sitemap.xml']) {
       const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
       assert.ok(canonical, `Missing canonical URL for ${url.pathname}`);
       assert.equal(new URL(canonical).href, url.href, url.pathname);
-      assert.match(html, /<meta property="og:image" content="https:\/\//, url.pathname);
+      const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+      assert(image?.startsWith('https://'), url.pathname);
+      assert(html.includes(`<meta name="twitter:image" content="${image}"`), url.pathname);
+      assert(html.includes('<meta name="twitter:card" content="summary_large_image"'), url.pathname);
+      if (url.pathname !== '/') {
+        const preview = `/og${url.pathname}.png`;
+        assert.equal(image, url.origin + preview, url.pathname);
+        const response = await fetch(origin + preview, { signal: AbortSignal.timeout(15_000) });
+        assert.equal(response.status, 200, preview);
+        assert.match(response.headers.get('content-type'), /^image\/png/, preview);
+        const png = Buffer.from(await response.arrayBuffer());
+        assert.equal(png.readUInt32BE(16), 1200, preview);
+        assert.equal(png.readUInt32BE(20), 630, preview);
+      }
     }
   }
   console.log(path, response.status);

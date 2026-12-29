@@ -1,5 +1,6 @@
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { pageMetadata } from './metadata';
+import { ProfileSchema } from './structured-data';
 import { homeLinks, MobileBlogLink } from './layout.config';
 import HeroSection from './homepage/hero';
 import AboutMeSection from './homepage/about-me';
@@ -23,6 +24,7 @@ export default function HomePage() {
       links={homeLinks}
       themeSwitch={{ mode: 'light-dark-system' }}
     >
+      <ProfileSchema />
       <HeroSection />
       <AboutMeSection />
       <ExperienceSection />

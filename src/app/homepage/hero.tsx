@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import { ArrowDown, Download, MapPin } from 'lucide-react';
 
-import { HERO_IMAGE, RESUME_URL } from './data';
+import { RESUME_URL } from '@/lib/portfolio';
+import { HERO_IMAGE } from './data';
 import SocialIcons from './social-icons';
 import Container from './components/container';
 

@@ -10,7 +10,7 @@ const featuredNotes = [
     topic: 'Proxmox · cloud-init',
     title: 'Automating Ubuntu VM setup',
     summary:
-      'I built a reusable Proxmox template that configures SSH keys, networking and package updates when an Ubuntu VM first boots.',
+      'Use a Proxmox template to configure SSH keys, networking and package updates on first boot. Check that each new Ubuntu VM is ready to use.',
     href: '/docs/homelab/proxmox/cloud-init',
   },
   {
@@ -18,7 +18,7 @@ const featuredNotes = [
     topic: 'Microsoft 365 · Entra ID',
     title: 'Securing a Microsoft 365 tenant',
     summary:
-      'I reviewed admin access, blocked automatic forwarding to external addresses and added warnings to email from outside the organisation.',
+      'Check who can use admin tools, block automatic forwarding to external addresses and test sender warnings in Outlook.',
     href: '/docs/M365/m365-tenant-security',
   },
   {
@@ -26,7 +26,7 @@ const featuredNotes = [
     topic: 'Docker · PostgreSQL',
     title: 'Self-hosting Bitwarden Lite',
     summary:
-      'I deployed Bitwarden Lite on an ARM64 VPS, kept PostgreSQL on a private Docker network and automated backups with n8n.',
+      'Run a password manager on an ARM64 VPS with PostgreSQL on a private Docker network. Automate backups with n8n and test a restore.',
     href: '/docs/homelab/self-hosted/Bitwarden-Lite',
   },
 ];

@@ -51,7 +51,13 @@ function checkLink(source, page, href) {
   const url = new URL(source.resolveHref(href, page), origin + page.url);
   if (url.origin !== origin) return;
   const path = decodeURIComponent(url.pathname);
-  if (path === '/' || path === '/sitemap.xml') return;
+  if (path === '/' || path === '/sitemap.xml' || path === '/robots.txt') return;
+  if (path.startsWith('/og/')) {
+    if (!source.getPages().some((note) => path === `/og${decodeURI(note.url)}.png`)) {
+      return 'unknown social preview';
+    }
+    return;
+  }
   if (path.startsWith('/markdown/')) {
     if (!paths.has(path.slice('/markdown/'.length))) return 'unknown Markdown file';
     return;

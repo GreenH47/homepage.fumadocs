@@ -1,11 +1,11 @@
 ---
 title: Self-host Bitwarden Lite with PostgreSQL on an ARM64 VPS
-description: Deploy Bitwarden Lite with Docker Compose, keep PostgreSQL on a private network and automate backups with n8n.
+description: Deploy the Bitwarden Lite password manager with Docker Compose, automate PostgreSQL and file backups with n8n and test a restore.
 ---
 
 I wanted a password manager on my ARM64 VPS with a repeatable way to back up both the database and the files. I put Bitwarden Lite behind a reverse proxy, kept PostgreSQL on the Docker network and used n8n to run the backup.
 
-Jump to the [backup scripts](#backup-flows) or the [workflow and run results](#workflow-and-result). The [companion repository](https://github.com/GreenH47/bitwarden-n8n-backup) contains the project files.
+Jump to the [backup scripts](#backup-flows) to create a bundle, [test a restore](#test-a-restore) or check the [workflow and run results](#workflow-and-result). The [companion repository](https://github.com/GreenH47/bitwarden-n8n-backup) contains the project files.
 
 [Lite Deployment \| Bitwarden](https://bitwarden.com/help/install-and-deploy-lite/)
 
@@ -19,7 +19,13 @@ Jump to the [backup scripts](#backup-flows) or the [workflow and run results](#w
 
 # OS + network hardening baseline (VPS)
 
-```shell
+I used Ubuntu on ARM64 with Docker Compose, Nginx on the host and a certificate for the vault domain. Apply Ubuntu security updates and check that you can still reach the server by SSH. A release upgrade or kernel change is a separate maintenance job.
+
+Keep port `7500` on loopback, leave `5432` unpublished and restrict administrative access to trusted sources. Check the image versions in [Bitwarden’s Lite deployment guide](https://bitwarden.com/help/install-and-deploy-lite/) before deploying. The pinned tags below record my lab setup.
+
+These are the maintenance commands from my VPS. Review them individually. In particular, `do-release-upgrade` changes Ubuntu releases, and the HWE package here is for 24.04. Check the VPS provider’s kernel requirements first.
+
+```shell fold="Show my Ubuntu upgrade and reboot commands"
 sudo apt update
 sudo apt upgrade
 
@@ -40,6 +46,15 @@ sudo reboot
 # Set up Bitwarden Lite [#setup-bitwarden-server]
 
 ## Project files [#files-tree]
+
+Work as the host account that will run the backup. Start in a new project directory and keep the environment files private.
+
+```shell
+umask 077
+mkdir -p /home/ubuntu/bitwarden
+cd /home/ubuntu/bitwarden
+mkdir -p backups bw_data/bitwarden bw_data/logs bw_data/pg
+```
 
 ```shell
 ubuntu@mainserver:~/bitwarden$ tree
@@ -62,13 +77,16 @@ ubuntu@mainserver:~/bitwarden$ tree
 
 ## Docker Compose configuration [#yaml]
 
+Save this as `docker-compose.yml`. The [health check](https://docs.docker.com/compose/how-tos/startup-order/) waits for PostgreSQL to accept TCP connections before starting the vault. The double dollar signs leave the variables for the container shell to expand.
+
 ```yaml
 ---
 
 services:
   bitwarden:
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     env_file:
       - settings.env
     image: ghcr.io/bitwarden/lite:2026.1.0
@@ -85,6 +103,11 @@ services:
       - db.env
     image: postgres:18.1
     restart: always
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 5s
+      retries: 12
     volumes:
       - /home/ubuntu/bitwarden/bw_data/pg:/var/lib/postgresql
 
@@ -93,39 +116,50 @@ services:
 
 ## Environment files
 
-```yaml
+Replace every placeholder. Use the same database name, user and generated password in both files. The hostname `db` comes from the Compose service name. Obtain the installation ID and key from [Bitwarden](https://bitwarden.com/host/). Store a protected copy of these files separately from the backup bundle.
+
+```dotenv
 # db.env
 # database
-POSTGRES_DB=    <replace it>
-POSTGRES_USER=    <replace it>
-POSTGRES_PASSWORD=    <replace it>
+POSTGRES_DB=bitwarden_vault
+POSTGRES_USER=bitwarden
+POSTGRES_PASSWORD=<generated-password>
 
 # Hardening: create cluster with SCRAM auth (applies on first init only)
 POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256 --auth-local=scram-sha-256
 
 ```
 
-```yaml
+```dotenv
 # settings.env
 # bitwarden
-BW_DOMAIN=    <replace it>
+BW_DOMAIN=vault.example.com
 
-BW_INSTALLATION_ID=    <replace it>
-BW_INSTALLATION_KEY=    <replace it>
+BW_INSTALLATION_ID=<installation-id>
+BW_INSTALLATION_KEY=<installation-key>
 
 BW_DB_PROVIDER=postgresql
 BW_DB_SERVER=db
-BW_DB_DATABASE=    <replace it>
-BW_DB_USERNAME=    <replace it>
-BW_DB_PASSWORD=    <replace it>
+BW_DB_DATABASE=bitwarden_vault
+BW_DB_USERNAME=bitwarden
+BW_DB_PASSWORD=<generated-password>
 
 # After you’ve created your users, lock registration:
 globalSettings__disableUserRegistration=true
 ```
 
+This example closes registration. If you need to create the first account, restrict access to your own network during initial setup, temporarily enable registration, then close it again and recreate the Bitwarden container.
+
 ## Set file permissions [#setup-permission]
 
 ```shell
+chmod 600 db.env settings.env
+docker compose config --quiet
+```
+
+I tried two layouts. For the backup workflow, use the [host-owned directories and ACLs](#one-time-setup) below **instead of** these container-owned paths. Check numeric IDs first. The recursive changes in this first example were for fresh bind mounts.
+
+```shell fold="Show the alternative container-owned layout"
 sudo chown -R 1000:1000 /home/ubuntu/bitwarden/bw_data/bitwarden /home/ubuntu/bitwarden/bw_data/logs
 sudo chmod -R u+rwX,go-rwx /home/ubuntu/bitwarden/bw_data/bitwarden /home/ubuntu/bitwarden/bw_data/logs
 
@@ -139,14 +173,17 @@ Pull the images and start the services.
 ```shell
 docker compose pull
 docker compose up -d
-
+docker compose ps
+curl -I http://127.0.0.1:7500/
 ```
+
+Look for a healthy `db`, a running `bitwarden` and an HTTP response from the loopback port. If the vault restarts, check `docker compose logs --tail 50 bitwarden` locally for permission or connection errors. Changing `db.env` won’t reset a password in an existing PostgreSQL data directory.
 
 ## Configure the reverse proxy [#setup-reverse-proxy]
 
 I used `/etc/nginx/sites-enabled/<yourdomain>.conf` for the site configuration.
 
-```yaml
+```nginx
 # /etc/nginx/sites-enabled/<yourdomain>.conf
 server {
     listen 80;
@@ -178,7 +215,9 @@ server {
 
   
 	location / {
-        proxy_pass http://localhost:7500;
+        proxy_pass http://127.0.0.1:7500;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
     }
@@ -211,6 +250,18 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ## One-time setup
 
+Check the numeric identities on **your** host and images. These examples assume a fresh directory, standard Docker UID mapping and a host account with Compose access. Run `docker compose pull` first and run the last command from the n8n project directory.
+
+```shell
+id ubuntu
+docker compose run --rm --no-deps --entrypoint id bitwarden
+docker compose run --rm --no-deps --entrypoint id db postgres
+# In the n8n project
+docker compose exec n8n id
+```
+
+Confirm the actual service IDs if an entrypoint changes users at startup. Back in `/home/ubuntu/bitwarden`, substitute the verified IDs below. In my setup `ubuntu` was UID 1001. A shared numeric UID gives both processes the same host permissions, so I mount only the backup directory into n8n, read-only.
+
 Install ACL tools
 
 ```shell
@@ -229,7 +280,9 @@ mkdir -p /home/ubuntu/bitwarden/bw_data/bitwarden \
 
 ```
 
-Ownership + base permissions
+Ownership and base permissions
+
+I used the `docker` group for my host account. [Docker group members have root-level privileges](https://docs.docker.com/engine/install/linux-postinstall/). Only grant this to a trusted host operator.
 
 ```shell
 # Bitwarden persisted state + logs owned by ubuntu
@@ -253,7 +306,7 @@ sudo usermod -aG docker ubuntu
 
 ```
 
-ACLs so uid 1000 + 1001 can access Bitwarden state/logs (and inherit)
+These ACLs let UIDs 1000 and 1001 access Bitwarden state and logs. Check the actual Bitwarden process UID before granting it write access. The backup export needs read access for n8n. It doesn’t need write access to the host scripts.
 
 ```shell
 # Existing files/dirs: allow both uid 1000 and 1001 read/write (plus traverse on dirs)
@@ -267,33 +320,41 @@ sudo setfacl -R -d -m u:1000:rwX,u:1001:rwX \
   /home/ubuntu/bitwarden/bw_data/logs
 
 # ACLs for backups folder
-sudo setfacl -m u:1000:rwx,u:1001:rwx /home/ubuntu/bitwarden/backups
-sudo setfacl -d -m u:1000:rwx,u:1001:rwx /home/ubuntu/bitwarden/backups
+sudo setfacl -m u:1000:r-x,u:1001:rwx /home/ubuntu/bitwarden/backups
+sudo setfacl -d -m u:1000:r--,u:1001:rwx /home/ubuntu/bitwarden/backups
 
 ```
 
-Script permissions
+Save the [Python scripts](#backup-flows) before setting their permissions. Run them on the host as `ubuntu`. My original setup also allowed UID 1000 to execute the scripts. Skip those optional ACLs when n8n only reads the bundles.
 
 ```shell
 chmod +x /home/ubuntu/bitwarden/bw-backup.py
 chmod +x /home/ubuntu/bitwarden/delete-old-files.py
 
 # Allow both uid 1000 and 1001 to execute the scripts
-sudo setfacl -m u:1000:rwx,u:1001:rwx /home/ubuntu/bitwarden/bw-backup.py
+# sudo setfacl -m u:1000:r-x,u:1001:rwx /home/ubuntu/bitwarden/bw-backup.py
 
-sudo setfacl -m u:1000:rwx,u:1001:rwx /home/ubuntu/bitwarden/delete-old-files.py
+# sudo setfacl -m u:1000:r-x,u:1001:rwx /home/ubuntu/bitwarden/delete-old-files.py
 
 ```
+
+Return to [starting the stack](#setup-permission) after the permissions are ready.
 
 ## Backup workflow [#backup-flows]
 
 ### Back up PostgreSQL and Bitwarden files [#backup-for-database-and-bitwarden-data]
 
-Pass a UTC timestamp to the script to identify the backup run.
+Save the two Python scripts in the project directory. Run them on the **host**, for example through an SSH step in n8n. The read-only mount is for collecting output. It doesn’t give n8n access to Docker.
+
+Use one UTC timestamp per run. For a consistent recovery point, schedule a maintenance window and pause vault writes while the script dumps PostgreSQL and then archives the files. Leave the database running. Resume the vault even if the backup fails.
+
+Pass a UTC timestamp to the script to identify the backup run. The example uses a fixed timestamp. For a scheduled run, generate a fresh one with `date -u +%Y%m%dT%H%M%SZ`.
 
 ```shell
 python3 /home/ubuntu/bitwarden/bw-backup.py 20260124T020000Z
 ```
+
+Only upload after a zero exit status and a successful JSON result. The two files are `backups/<timestamp>.tar.gz` and its `.sha256` sidecar. The archive contains secrets and is compressed without encryption. Protect both local and offsite storage.
 
 ```python fold="Show bw-backup.py"
 #!/usr/bin/env python3
@@ -392,8 +453,13 @@ def run_capture(cmd: list[str], cwd: Path, desc: str, timeout: int = 60) -> str:
 
 def tar_dir_contents(src_dir: Path, out_tgz: Path) -> None:
     # Equivalent to: tar -C "${src_dir}" -czf "${out_tgz}" .
+    def abort(error: OSError) -> None:
+        raise error
+
+    if not any(src_dir.iterdir()):
+        fail("Empty Bitwarden directory. Check the bind mount.")
     with tarfile.open(out_tgz, mode="w:gz") as tf:
-        for root, dirs, files in os.walk(src_dir):
+        for root, dirs, files in os.walk(src_dir, onerror=abort):
             root_p = Path(root)
             rel_root = root_p.relative_to(src_dir)
 
@@ -476,24 +542,19 @@ def main() -> None:
     bundle_tgz = BACKUP_BASE / f"{dt}.tar.gz"
     bundle_sha = Path(str(bundle_tgz) + ".sha256")
 
-    # Replace existing output if rerun
-    cleanup_targets = [out_dir, bundle_tgz, bundle_sha]
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
-    if bundle_tgz.exists():
-        bundle_tgz.unlink()
-    if bundle_sha.exists():
-        bundle_sha.unlink()
+    # Keep earlier runs intact, including incomplete ones.
+    cleanup_targets = [out_dir]
+    if any(os.path.lexists(path) for path in (out_dir, bundle_tgz, bundle_sha)):
+        fail("Timestamp already used. Inspect the existing run and choose a new timestamp.")
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    os.chmod(out_dir, 0o750)
+    out_dir.mkdir(mode=0o700)
 
     # Basic docker sanity check
     run_capture(COMPOSE_CMD + ["version"], cwd=STACK_DIR, desc="Docker Compose")
 
     # Ensure db service is reachable and ready
     run_capture(
-        COMPOSE_CMD + ["exec", "-T", DB_SERVICE, "sh", "-lc", "pg_isready -q"],
+        COMPOSE_CMD + ["exec", "-T", DB_SERVICE, "sh", "-lc", 'pg_isready -q -U "$POSTGRES_USER" -d "$POSTGRES_DB"'],
         cwd=STACK_DIR,
         desc=f"Database healthcheck (service '{DB_SERVICE}')",
         timeout=30,
@@ -550,13 +611,14 @@ def main() -> None:
     os.chmod(sums_txt, 0o640)
 
     # 4) Bundle the whole folder into a single tar.gz
-    with tarfile.open(bundle_tgz, mode="w:gz") as tf:
+    with tarfile.open(bundle_tgz, mode="x:gz") as tf:
         tf.add(str(out_dir), arcname=dt)
 
     os.chmod(bundle_tgz, 0o640)
 
     bundle_hash = sha256_file(bundle_tgz)
-    bundle_sha.write_text(f"{bundle_hash}  {bundle_tgz.name}\n", encoding="utf-8")
+    with bundle_sha.open("x", encoding="utf-8") as checksum:
+        checksum.write(f"{bundle_hash}  {bundle_tgz.name}\n")
     os.chmod(bundle_sha, 0o640)
 
     # Delete the temp folder after bundling
@@ -579,21 +641,50 @@ if __name__ == "__main__":
 
 ```
 
+### Test a restore
+
+Start with a copy downloaded from offsite storage. Compare its checksum with a value kept independently of the download. On an **isolated recovery host**, put the matching archive and checksum in an empty working directory. Substitute the timestamp you downloaded. Run in Bash and stop on any error.
+
+```bash
+set -euo pipefail
+umask 077
+stamp=20260124T020000Z
+sha256sum -c "$stamp.tar.gz.sha256"
+tar -xzf "$stamp.tar.gz"
+cd "$stamp"
+sha256sum -c sha256sums.txt
+gzip -t "bitwarden-$stamp.sql.gz"
+tar -tzf "etc-bitwarden-$stamp.tar.gz" | sed -n '1,10p'
+```
+
+Both inner checksums should report `OK`. The SQL file is a [plain PostgreSQL dump](https://www.postgresql.org/docs/current/backup-dump.html). Use `psql` to load it into a **new, empty test database**. Point the PostgreSQL client at a disposable server and use the intended vault role as database owner. Check the connection before importing anything.
+
+```bash
+psql -X -d vault_restore -c '\conninfo'
+gzip -dc "bitwarden-$stamp.sql.gz" | psql -X -v ON_ERROR_STOP=1 -d vault_restore
+mkdir restored-state
+tar -xzf "etc-bitwarden-$stamp.tar.gz" -C restored-state
+```
+
+Mount `restored-state` at `/etc/bitwarden` in an isolated copy of the same Lite version. Set the test database host, database name and credentials in its separate environment file. Keep production endpoints and outbound email disconnected. Check that you can sign in, unlock the test vault and open a known attachment. Record the timestamp of the last successful test before retiring older backups.
+
 ### Review backups older than 30 days [#delete-files-and-folder-older-than-30-days]
 
-Preview the files selected by the retention rule. The timestamp sets the reference time for the age calculation. Check the preview and confirm that a recent backup can be restored before enabling deletion.
+Preview the files selected by the retention rule. The UTC timestamp sets the reference time. The script looks for an archive and its matching checksum, skips symlinks and keeps the newest pair by filename. Both files must be at least 30 days old by modification time. Inspect incomplete runs separately.
 
 ```shell
 DAYS=30 DRY_RUN=1 python3 /home/ubuntu/bitwarden/delete-old-files.py 20260124T020000Z
 ```
+
+Deletion requires `DRY_RUN=0`. Enable it only after reviewing the targets and confirming a recent offsite restore. Schedule cleanup separately so it never overlaps a backup or upload.
 
 ```python fold="Show delete-old-files.py"
 #!/usr/bin/env python3
 """
 /home/ubuntu/bitwarden/delete-old-files.py
 
-Permanently delete anything in BACKUP_BASE older than (or equal to) N days
-relative to the provided reference datetime (UTC).
+Preview complete backup pairs at least N days old relative to the supplied UTC time.
+Keep the newest complete pair. Set DRY_RUN=0 to delete the previewed files.
 
 Usage:
   python3 /home/ubuntu/bitwarden/delete-old-files.py 20260124T020000Z
@@ -602,8 +693,8 @@ Environment overrides (optional):
   DAYS=30        Number of days to keep (default from DEFAULT_DAYS_TO_KEEP)
   DRY_RUN=1      Only print what would be deleted (default from DEFAULT_DRY_RUN)
 
-Optional dry run:
-    DAYS=30 DRY_RUN=1 python3 /home/ubuntu/bitwarden/delete-old-files.py 20270124T020000Z
+Explicit dry run:
+    DAYS=30 DRY_RUN=1 python3 /home/ubuntu/bitwarden/delete-old-files.py 20260124T020000Z
 
 Output:
   Prints ONE human-readable summary line to stdout (so n8n can use {{$json.stdout}} directly).
@@ -626,7 +717,7 @@ from pathlib import Path
 # =========================
 BACKUP_BASE = Path("/home/ubuntu/bitwarden/backups")
 DEFAULT_DAYS_TO_KEEP = 30
-DEFAULT_DRY_RUN = False
+DEFAULT_DRY_RUN = True
 # =========================
 
 DATETIME_RE = re.compile(r"^\d{8}T\d{6}Z$")  # YYYYMMDDTHHMMSSZ
@@ -667,7 +758,9 @@ def get_env_bool(name: str, default: bool) -> bool:
     v = os.getenv(name)
     if v is None or v == "":
         return default
-    return v.strip() in ("1", "true", "TRUE", "yes", "YES", "on", "ON")
+    if v.strip() not in ("0", "1"):
+        raise ValueError(f"{name} must be 1 (preview) or 0 (delete)")
+    return v.strip() == "1"
 
 
 def safe_top_level_children(base: Path) -> list[Path]:
@@ -714,14 +807,19 @@ def run(ref_dt: datetime, days_to_keep: int, dry_run: bool) -> Result:
     # Match bash logic: delete items with mtime <= cutoff
     cutoff_epoch = cutoff_dt.timestamp()
 
-    targets: list[Path] = []
-    for p in safe_top_level_children(BACKUP_BASE):
-        try:
-            st = p.lstat()  # do not follow symlinks
-        except FileNotFoundError:
+    pairs = []
+    for p in sorted(safe_top_level_children(BACKUP_BASE)):
+        if not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z\.tar\.gz", p.name):
             continue
-        if st.st_mtime <= cutoff_epoch:
-            targets.append(p)
+        pair = (p, p.with_name(p.name + ".sha256"))
+        if all(not path.is_symlink() and path.is_file() for path in pair):
+            pairs.append(pair)
+
+    # Preserve the newest pair even if every backup is past the cutoff.
+    targets: list[Path] = []
+    for pair in pairs[:-1]:
+        if all(path.lstat().st_mtime <= cutoff_epoch for path in pair):
+            targets.extend(pair)
 
     reclaimed = 0
     deleted: list[Path] = []
@@ -742,10 +840,9 @@ def run(ref_dt: datetime, days_to_keep: int, dry_run: bool) -> Result:
 
         # Delete
         try:
-            if p.is_symlink() or p.is_file():
-                p.unlink()
-            else:
-                shutil.rmtree(p)
+            if p.is_symlink() or not p.is_file():
+                raise RuntimeError(f"Target changed during cleanup: {p}")
+            p.unlink()
             deleted.append(p)
         except Exception as e:
             raise RuntimeError(f"Failed deleting '{p}': {e}")
@@ -773,6 +870,8 @@ def main() -> int:
         days = get_env_int("DAYS", DEFAULT_DAYS_TO_KEEP)
         dry_run = get_env_bool("DRY_RUN", DEFAULT_DRY_RUN)
         ref_dt = parse_ref_datetime(dt_str)
+        if days < 1 or ref_dt > datetime.now(timezone.utc):
+            raise ValueError("Use DAYS >= 1 and a reference time no later than now")
     except Exception as e:
         print(f"FAILURE: {e}")
         return 2
@@ -830,20 +929,22 @@ if __name__ == "__main__":
 ```yaml
 services:
   n8n:
+    env_file:
+      - n8n.env
     volumes:
       - /home/ubuntu/n8n.webhook/data/n8n:/home/node/.n8n
       - /home/ubuntu/bitwarden/backups:/home/node/.n8n-files/bitwarden-backups:ro
 ```
 
-2. Allow the custom mount path.
+2. Allow the [custom mount path](https://docs.n8n.io/hosting/configuration/environment-variables/security/) inside the container. Keep other paths your workflows need in the semicolon-separated list. My second path, `/data/bitwarden-backups`, is only needed with a separate mount there.
 
-```yaml
+```dotenv
 # n8n.env
 N8N_RESTRICT_FILE_ACCESS_TO=/home/node/.n8n-files;/data/bitwarden-backups
 
 ```
 
-3. restart the node
+3. Recreate the n8n service from its project directory. Use the full stack restart below during a maintenance window, or `docker compose up -d n8n` to update just n8n.
 
 ```shell
 docker compose down
@@ -853,6 +954,8 @@ docker compose up -d
 ### Workflow and result
 
 Import the workflow, update the paths and credentials, and check the execution output against the files created by the backup run.
+
+Pass the same UTC timestamp to the host job and both upload steps. Confirm that the archive and checksum arrive in S3. On a failed run, stop the workflow before retention and inspect the host job log.
 
 [Exporting and importing workflows \| n8n Docs](https://docs.n8n.io/courses/level-one/chapter-6/)  
 

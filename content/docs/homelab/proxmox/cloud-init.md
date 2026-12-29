@@ -1,11 +1,13 @@
 ---
 title: Provision Proxmox VMs with cloud-init
-description: Build an Ubuntu 26.04 VM on Proxmox VE, configure SSH and networking with cloud-init and verify the first boot.
+description: Automate Ubuntu VM setup with a reusable 26.04 cloud-init template on Proxmox VE, then verify SSH keys, DHCP and the guest agent on a fresh clone.
 ---
 
 I wanted to bring up Ubuntu VMs without repeating the installer and the same account setup every time. I used an Ubuntu cloud image, a Proxmox cloud-init drive and a reusable configuration file for the first boot.
 
 The [VM console output](#vm-validation) shows cloud-init finishing its final stage and Ubuntu reaching the login prompt.
+
+The important choice comes [before the first boot](#clone-the-template). Leave VM `401` powered off if you want to clone it. Boot the clone to [check the result](#vm-validation). The console output in my original single-VM test came from `401` itself.
 
 # Preparation [#perparation]
 
@@ -20,7 +22,7 @@ wget https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-
 
 ## Generate an SSH key [#generate-ssh-key]
 
-Run these commands on the Windows workstation. Only the public key (`.pub`) goes into the VM configuration.
+Run these commands on the Windows workstation. Only the public key (`.pub`) goes into the VM configuration. Replace `C:\Users\huang` with your profile directory. Use a new filename if the key already exists. Anyone with access to the private key can run passwordless sudo in these clones.
 
 ```powershell
 mkdir C:\Users\huang\.ssh\pve-vms
@@ -31,7 +33,11 @@ ssh-keygen -t rsa -b 4096 -f C:\Users\huang\.ssh\pve-vms\pve-vm-key
 
 
 # Step-by-Step Provisioning in Proxmox
+
 ## Create a VM (no installer disk)
+
+On the Proxmox host, check `qm list` and `pvesm status`. Confirm your CPU supports the selected model and your bridge has access to DHCP.
+
 I used VM ID `401`, the `vmbr1` bridge and `local-zfs` storage. Choose a free ID and substitute your bridge, DNS servers and storage throughout the example.
 
 ```bash
@@ -53,7 +59,7 @@ qm create 401 \
 ```
 
 For comparison, this is the configuration **after** attaching and resizing the disk in the next step.
-```bash
+```text fold="Show the disk configuration from my lab"
 root@pve02:/var/lib/vz/template/iso# cat /etc/pve/qemu-server/401.conf
 
 root@pve02:/var/lib/vz/snippets# qm config 401
@@ -92,7 +98,7 @@ My disk was `local-zfs:vm-401-disk-0`. Attach the imported volume as `scsi0` and
 qm set 401 --scsi0 local-zfs:vm-401-disk-0,discard=on,iothread=1,ssd=1
 qm set 401 --boot order=scsi0
 
-# Optional: check the current size before growing the disk.
+# Check the current size first. Only grow a disk smaller than 32 GiB.
 qm config 401
 qm disk resize 401 scsi0 32G
 ```
@@ -100,6 +106,9 @@ qm disk resize 401 scsi0 32G
 
 
 ## Create a **cloud-config** script to install packages
+
+Enable **Snippets** under **Datacenter → Storage → local**. The `pvesm set` example below replaces the content list. Use it only if the list includes every type you need to keep. For migration, [make the snippet available on each target node](https://pve.proxmox.com/wiki/Cloud-Init_Support).
+
 ```shell
 mkdir -p /var/lib/vz/snippets
 
@@ -108,9 +117,17 @@ pvesm set local --content iso,vztmpl,backup,snippets
 nano /var/lib/vz/snippets/ubuntu-2604.yaml
 ```
 
-```bash
-root@pve02:/var/lib/vz/snippets# cat /var/lib/vz/snippets/ubuntu-2604.yaml
+I checked the saved file on the host with this command.
 
+```text
+root@pve02:/var/lib/vz/snippets# cat /var/lib/vz/snippets/ubuntu-2604.yaml
+```
+
+Start the file with `#cloud-config`. Replace the placeholder with your single public key line. My lab used the fixed hostname `ubuntu`. For multiple clones, omit that line so each VM can use the hostname from Proxmox metadata.
+
+**The Snap removal and cleanup commands are optional.** They purge packages and delete local data. On a stock image, you can end `runcmd` after enabling the guest agent. Review every path, including the home directory, before using my cleanup steps.
+
+```yaml
 #cloud-config
 
 hostname: ubuntu
@@ -175,12 +192,21 @@ runcmd:
 ```
 
 ## Attach that cloud-config to your VM
+
+The `user=` override replaces Proxmox’s generated user data. Changes to the SSH key in the Proxmox UI won’t update this file. The network data still comes from `ipconfig0`.
+
 ```shell
 qm set 401 --cicustom "user=local:snippets/ubuntu-2604.yaml"
 
 qm set 401 --ide2 local-zfs:cloudinit
 
-# validate 
+# Check the resolved snippet path
+pvesm path local:snippets/ubuntu-2604.yaml
+```
+
+My host returned the local path.
+
+```text
 root@pve02:/var/lib/vz/snippets# pvesm path local:snippets/ubuntu-2604.yaml
 /var/lib/vz/snippets/ubuntu-2604.yaml
 ```
@@ -228,7 +254,17 @@ vmgenid: a4dd61a8-3c4e-4e8e-97ce-793e7a4b7d89
 ```
 
 ## Dry run
-If everything is correct, it should dump the contents of your custom ubuntu-2604.yaml.  
+`qm cloudinit dump 401 user` shows [what Proxmox would generate](https://github.com/proxmox/pve-docs/blob/master/qm-cloud-init.adoc). Seeing `users: [default]` there doesn’t tell you whether cloud-init will create `greenhuang`. Check `cicustom` in `qm config 401` and read the referenced file directly.
+
+```bash
+snippet=$(pvesm path local:snippets/ubuntu-2604.yaml)
+cat "$snippet"
+```
+
+Compare the user and SSH key with your public key. On a machine with cloud-init installed, you can also [validate a copy of the YAML](https://docs.cloud-init.io/en/latest/howto/debug_user_data.html) with `cloud-init schema -c ubuntu-2604.yaml --annotate`.
+
+This was the generated user data in my lab.
+
 ```bash
 root@pve02:/var/lib/vz/snippets# qm cloudinit dump 401 user
 
@@ -243,7 +279,8 @@ users:
 package_upgrade: true
 ```
 
-Also check the network Cloud-Init generated by Proxmox  
+Check the network data generated by Proxmox. Compare the MAC address with `net0`, then check DHCP and the DNS servers.
+
 ```bash
 root@pve02:/var/lib/vz/snippets# qm cloudinit dump 401 network
 
@@ -263,8 +300,26 @@ config:
 ```
 
 
-# VM validation
+## Clone the template
+
+For a reusable Ubuntu VM template, convert **only the new, unbooted VM**. Check that `402` is free. A full clone needs space for its own disk and still references the shared YAML file.
+
 ```bash
+qm template 401
+qm clone 401 402 --name ubuntu-lab-01 --full 1
+qm config 402
+qm cloudinit update 402
+qm start 402
+qm terminal 402
+```
+
+Repeat the clone step with a new ID and name for each VM. If you only need one VM, skip conversion and cloning. Use `qm cloudinit update 401`, `qm start 401` and `qm terminal 401` instead.
+
+# VM validation
+
+My original single-VM test used `401`. If you cloned the template, leave `401` powered off and check the console of `402` instead.
+
+```text
 root@pve02:/var/lib/vz/snippets# qm cloudinit update 401
 generating cloud-init ISO
 
@@ -283,7 +338,33 @@ ubuntu login:
 
 ```
 
-If the settings look wrong, compare the [generated configuration](#dry-run) with the YAML file before retrying.
+If the settings look wrong, compare the [generated configuration](#dry-run) with the YAML file before retrying. Press `Ctrl+O` to leave the terminal. A login prompt alone doesn’t confirm that the SSH key works.
+
+Find the clone’s IP from its DHCP lease using the MAC address in `qm config 402`. On Windows, replace the example address with that lease and verify the host key before accepting it.
+
+```powershell
+ssh -i "$HOME\.ssh\pve-vms\pve-vm-key" greenhuang@192.0.2.42
+```
+
+Inside Ubuntu, check the result of the first boot.
+
+```bash
+cloud-init status --wait --long
+sudo cloud-init schema --system
+whoami
+ip -brief address
+getent hosts archive.ubuntu.com
+systemctl is-active qemu-guest-agent
+```
+
+| Check | Expected result | Where to look if it fails |
+| --- | --- | --- |
+| First boot | Cloud-init finishes without errors | Check `/var/log/cloud-init-output.log` for package failures and `/var/log/cloud-init.log` for configuration errors. |
+| SSH | The key signs in as `greenhuang` | Compare the public key and indentation in the [snippet](#dry-run). Password login is disabled. |
+| Network | The guest has a lease and resolves the Ubuntu archive | Check the bridge, DHCP scope and DNS settings. |
+| Guest agent | The service reports `active` | Confirm `agent: enabled=1` in Proxmox and check package installation in the guest. |
+
+After fixing first-boot user data, test a fresh clone. Rebooting an existing guest can leave tasks that only run once untouched.
 
 ## References
 

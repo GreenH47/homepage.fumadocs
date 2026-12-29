@@ -1,11 +1,16 @@
 ---
 title: Trace a network outage through a PoE switch and Wi-Fi uplink
-description: Use local printing, wired transfers and a two-router survey to isolate a failed switch, a routing boundary or a weak mesh uplink.
+description: Use a local printer and a file transfer to find out whether an outage affects a switch, a Wi-Fi uplink or the internet connection.
 ---
 
-When several people report that the internet is down, I ask them to repeat one task that normally stays in the building. In one incident, a terminal could no longer reach a nearby printer. Several wired devices had failed together. That gave me a smaller part of the network to check first.
+When the internet appears to be down, try a task that stays on the local network. Can a wired computer still print to a nearby printer? Comparing that result with access to an external page helps narrow down which part of the connection has failed.
 
-This guide combines the checks from that outage with a separate wireless survey. The final section is a lab plan for a temporary UniFi installation. Pick the branch that matches what still works.
+Start with the symptom that matches your network.
+
+- **Several wired devices stopped working together.** [Check the switch and its uplink](#recover-the-wired-devices-first).
+- **The printer works from only one area.** [Compare the two routers and their networks](#when-both-areas-have-internet-access).
+- **Wi-Fi is slow despite a strong signal.** [Compare wired and wireless transfers](#measure-the-wireless-path-separately).
+- **A new access point needs a temporary wireless uplink.** [Test the UniFi mesh before and after cabling](#validate-a-temporary-unifi-mesh-and-the-final-cable).
 
 ## Start with two paths
 
@@ -41,15 +46,15 @@ Test-NetConnection -ComputerName portal.lab.example.com -Port 443 -InformationLe
 
 ## Recover the wired devices first
 
-In the outage, the affected terminals and printers shared a failed Power over Ethernet (PoE) switch. I moved the essential connections to a working switch and verified that the terminals and printers could communicate again.
+In the outage example, a terminal lost access to a nearby printer at the same time as several other wired devices went offline. The affected terminals and printers shared a failed Power over Ethernet (PoE) switch. Moving the essential connections to a working switch restored communication between them.
 
-For a similar recovery, I would label both ends, record the original ports and confirm that the spare ports have the intended network settings. Check available PoE capacity for powered devices. Move one test connection first, verify its address and repeat the original print. Avoid creating a second switch-to-switch path while moving end devices.
+For a similar recovery, label both ends of each cable, record the original ports and confirm that the spare ports have the intended network settings. Check available PoE capacity for powered devices. Move one test connection first, verify its address and repeat the original print. Avoid creating a second switch-to-switch path while moving end devices.
 
 **Recorded outcome.** Essential service returned on the spare switch. This was a temporary recovery. A permanent replacement still needs the right port count, power budget and uplink. Account for devices left behind and retest each affected workflow after replacement.
 
 ## When both areas have internet access
 
-A separate survey found two independent networks with their own routers and internet services. Two successful speed tests could hide that separation. I sketch each wall port or access point, its switch, the gateway and the service required at that location. An untraced cable gets a question mark.
+A separate survey found two independent networks with their own routers and internet services. Two successful speed tests could hide that separation. Sketch each wall port or access point, its switch, the gateway and the service required at that location. Mark each untraced cable with a question mark.
 
 Here is a fictional worksheet. Network names are deliberately generic.
 
@@ -100,4 +105,4 @@ In this example the last two transfers use the same client at the same desk. The
 4. Repeat the transfer, a short walk between coverage areas and the original application test. If the link is unstable, return to the last tested position and record the coverage gap.
 5. After cabling, confirm that the controller reports Ethernet and check negotiated link speed. Repeat the same tests and verify that guest isolation still works. Check for any remaining wireless uplinks before changing mesh settings.
 
-For handover, keep the results by location and uplink type. A passing local print, a repeatable transfer and a working external page answer three different questions. The mesh figures above are practice data. There are no measured site speeds or completed cabling claims here.
+Keep the results by location and uplink type. A local print tests access to the printer, a file transfer measures local throughput and an external page checks internet access. The mesh figures above are practice data. Use the final cabling steps as a lab plan and record your own measurements.

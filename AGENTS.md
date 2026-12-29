@@ -2,6 +2,8 @@
 
 Prioritise the homepage, shared components and actively maintained notes when reviewing or optimising the site.
 
+Preserve my work. Edit or reorder existing material instead of deleting it. Keep my original examples, scripts, screenshots and lab output. When an example needs a correction, explain it alongside the original. Only remove material if I explicitly ask you to.
+
 ## Checks
 
 This is a personal website. Skip ESLint entirely. Do not run it locally, add it to CI or spend time on lint warnings. Use the build, content checks and relevant browser tests to catch problems readers would notice.

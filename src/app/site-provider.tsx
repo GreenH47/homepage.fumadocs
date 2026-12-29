@@ -5,7 +5,7 @@ import type { DefaultSearchDialogProps } from 'fumadocs-ui/components/dialog/sea
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import Link from 'next/link';
 import { lazy, useState, type ReactNode } from 'react';
-import { PORTFOLIO_LINKS } from './homepage/data';
+import { PORTFOLIO_LINKS } from '@/lib/portfolio';
 
 const SearchDialog = lazy(() => import('fumadocs-ui/components/dialog/search-default'));
 const links: DefaultSearchDialogProps['links'] = PORTFOLIO_LINKS.map(({ label, url }) => [label, url]);

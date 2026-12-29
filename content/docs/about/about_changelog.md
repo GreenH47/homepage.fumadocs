@@ -3,6 +3,16 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v4.11 · 2026-12-29 · Featured guides, search and sharing
+
+- Updated the homepage skills and featured guides to explain what each one helps readers do. **Networking** now opens the [wired and Wi-Fi outage guide](../homelab/networking/office-network-outages-and-wifi.md). **IT ticketing** and **VoIP** link directly to [GLPI tickets](../homelab/linux/install-and-setup-GLPI.md#ticketing-system) and [incoming call checks](../homelab/networking/teams-and-voip-troubleshooting.md#the-phone-can-call-out-but-incoming-calls-do-not-ring).
+- Added links by symptom to the networking guides so readers can jump straight to checks for a failed switch, a slow Wi-Fi uplink, a frozen screen share or a phone that won’t ring.
+- Added [template cloning and first-boot checks](../homelab/proxmox/cloud-init.md#clone-the-template). The guide now distinguishes Proxmox’s generated user data from the custom YAML file.
+- Corrected the [Microsoft 365 PowerShell examples](../M365/m365-tenant-security.md#block-from-cli) and added a test for external forwarding. My original lab commands are available in expandable sections.
+- Added a [Bitwarden Lite restore test](../homelab/self-hosted/Bitwarden-Lite.md#test-a-restore). Backup runs now reject a reused timestamp. Retention previews matching archive and checksum pairs by default and keeps the newest pair.
+- Improved search for `Ubuntu template`, `EXO PowerShell` and `Bitwarden restore`. Matching sections appear under the guide without repeated links to the same heading.
+- Kept homepage image data out of the search dialog’s JavaScript. Added structured data, a sitemap link in [robots.txt](/robots.txt) and an individual [social preview](./about_site_building.md#social-preview-images) for each note.
+
 ## v4.10 · 2026-12-29 · IT support guides and search
 
 - Added nine guides with reproducible scripts and sample output. The [Microsoft 365 guides](../index.mdx#microsoft-365) cover mailbox migration, mail delivery and offboarding.

@@ -3,9 +3,9 @@ title: Troubleshoot Teams screen sharing and incoming VoIP calls
 description: Compare wired, Wi-Fi and hotspot calls, then trace an incoming phone call from the provider to the handset and test two-way audio.
 ---
 
-When someone says a call failed, I ask what the other person saw or heard. A meeting can stay connected while the shared screen freezes. A phone can register and make calls while an incoming call never reaches it. Each symptom needs a different test.
+Start by asking what each person saw or heard. A meeting can stay connected while the shared screen freezes. A phone can register and make calls while an incoming call never reaches it. Each symptom needs a different test.
 
-These are two separate investigations. For a meeting that connects, start with the media comparison. For a phone that does not ring, start with the three phone calls. Both sections include the evidence I would need to close the case.
+For a meeting that connects but freezes, [compare the media streams](#teams-starts-normally-and-then-sharing-stalls). For a phone that does not ring, [trace three test calls](#the-phone-can-call-out-but-incoming-calls-do-not-ring). Both sections explain how to verify the result.
 
 ## Establish the last thing that worked
 
@@ -35,7 +35,7 @@ A hotspot changes both the local access network and the upstream path. If the sy
 
 With the appropriate support role, open [Teams Call Analytics](https://learn.microsoft.com/en-us/microsoftteams/use-call-analytics-to-troubleshoot-poor-call-quality) and match the affected session to the private time record. Compare the available screen sharing, camera and audio data with the successful session. Look at packet loss, jitter, round-trip time and device information for the affected direction. Mark missing measurements as unavailable. A blank entry cannot establish zero loss.
 
-**Recorded outcome.** The change of network gave a useful comparison. The cause remained open. No firewall change was proven necessary. I would retest the original sharing sequence after one identified change and include a second run during the period when the symptom usually appears.
+**Recorded outcome.** The change of network gave a useful comparison. The cause remained open. No firewall change was proven necessary. To verify a fix, repeat the original sharing sequence after one change and run it again during the period when the symptom usually appears.
 
 ## The phone can call out but incoming calls do not ring
 
@@ -95,4 +95,4 @@ Retest | Verify both audio directions
 
 The invented retest shows why a ring alone is insufficient. The caller still could not hear the recipient. A useful handover states the last confirmed event and the next person who can verify the missing step.
 
-**Recorded outcome.** The inbound case was open at handover. To close it, I would repeat an external call, confirm that the correct handset rings, answer it and verify both audio directions. If the number uses a schedule, also verify the intended destination outside the active period.
+**Recorded outcome.** The inbound case was open at handover. To verify the fix, repeat an external call, confirm that the correct handset rings, answer it and verify both audio directions. If the number uses a schedule, also verify the intended destination outside the active period.
