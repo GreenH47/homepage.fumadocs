@@ -8,6 +8,9 @@ description: Dated changes to Green Huang’s homepage and blog, from MkDocs on 
 - Choose a tag in search to browse matching notes, then type to narrow the list. **All tags** searches the full public collection, including older notes without tags.
 - Added 19 tags across 53 guides and study notes. Choose **Backups** to compare [Proxmox backups](../homelab/proxmox/proxmox-backup-server-setup.md) and [Bitwarden backups](../homelab/self-hosted/Bitwarden-Lite.md).
 - Searches for `employee leaving`, `phone not ringing` and `printer feeds two labels` now lead to the [mailbox handover](../M365/m365-user-handover-and-mailbox-storage.md), [incoming call](../homelab/networking/teams-and-voip-troubleshooting.md) and [label printer](../homelab/hardware/label-printer-skips-labels.md) guides. Each note can supply its own search phrases in Markdown.
+- Combine a topic with a partial phrase to narrow a search. For example, `Docker vault rec` brings up the Bitwarden guide with its [restore test](../homelab/self-hosted/Bitwarden-Lite.md#test-a-restore).
+- On phones, the tag filter sits below the search box to leave room for longer queries. Pressing Enter while results load no longer opens a previous result.
+- Local drafts and review copies stay out of the published site, search results, tag list, sitemap and social previews.
 - Added checks for tag filters, keyword ranking and keyboard navigation on phones and desktops.
 
 ## v4.12 · 2026-12-29 · Troubleshooting search, skills and accessibility
