@@ -1,6 +1,8 @@
 ---
 title: Connect Microsoft Entra ID to Cloudflare Access
 description: Register an Entra application, grant API permissions and use Microsoft sign-in to protect a self-hosted app.
+tags: [Security, Cloudflare, Microsoft 365]
+keywords: ["cloudflare sso", "microsoft single sign on"]
 ---
 
 [Microsoft Entra ID · Cloudflare One docs](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/)  

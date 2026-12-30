@@ -1,6 +1,8 @@
 ---
 title: Set up a Windows file server for an Active Directory domain
 description: Prepare the file server VM, troubleshoot setup issues and configure access to shared folders.
+tags: [Windows, Active Directory, Storage]
+keywords: ["shared drive", "folder permissions"]
 ---
 
 # VM setup

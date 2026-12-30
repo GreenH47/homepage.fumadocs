@@ -1,6 +1,8 @@
 ---
 title: Configure OPNsense routing and firewall rules in Proxmox
 description: Troubleshoot web console access and check DHCP, DNS and outbound NAT when lab VMs cannot reach the internet.
+tags: [Proxmox, Networking, Troubleshooting]
+keywords: ["vm no internet", "firewall setup"]
 ---
 [Virtualizing OPNsense on Proxmox as Your Primary Router - YouTube](https://www.youtube.com/watch?v=VcTGKBHcqmk)  
 

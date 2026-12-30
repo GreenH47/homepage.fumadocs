@@ -1,6 +1,8 @@
 ---
 title: AWS Solutions Architect Associate (SAA-C03) study notes
 description: Review AWS architecture decisions across IAM policies, EC2 placement, storage options and network security.
+tags: [Certification]
+keywords: ["aws architect exam"]
 ---
 
 # Reference

@@ -1,6 +1,7 @@
 ---
 title: Install and troubleshoot AdminDroid on Windows Server 2025
 description: Check system requirements, run the installer and use IIS, Event Viewer and AdminDroid logs to diagnose startup failures.
+tags: [Windows, Microsoft 365, Troubleshooting]
 ---
 
 

@@ -1,6 +1,8 @@
 ---
 title: Troubleshoot Teams screen sharing and incoming VoIP calls
 description: Compare wired, Wi-Fi and hotspot calls, then trace an incoming phone call from the provider to the handset and test two-way audio.
+tags: [Networking, Troubleshooting]
+keywords: ["phone not ringing", "cannot receive calls", "one way audio", "frozen screen share", "teams call quality"]
 ---
 
 Start by asking what each person saw or heard. A meeting can stay connected while the shared screen freezes. A phone can register and make calls while an incoming call never reaches it. Each symptom needs a different test.

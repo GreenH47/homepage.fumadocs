@@ -1,6 +1,8 @@
 ---
 title: Join a Linux VM to an Active Directory domain
 description: Check DNS discovery and Kerberos authentication before joining a Linux virtual machine to a Windows domain.
+tags: [Linux, Active Directory]
+keywords: ["ubuntu domain login"]
 ---
 AD structure may look like. Do not grant your database service accounts permission to log in to Ubuntu. Database access and operating system access should remain separate security boundaries. 
 ```

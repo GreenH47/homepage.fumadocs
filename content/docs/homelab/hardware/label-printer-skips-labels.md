@@ -1,6 +1,8 @@
 ---
 title: Why a label printer skips every second label
 description: Use a feed test, a stock measurement and three numbered labels to separate sensor, driver and template problems.
+tags: [Hardware, Troubleshooting]
+keywords: ["blank labels", "printer feeds two labels", "label alignment", "gap sensor calibration"]
 ---
 
 One label printed correctly, the next came out blank, and the pattern repeated. A regular gap like this is useful evidence. Before adjusting the template, I want to know whether the printer can find the next label when the computer sends nothing at all.

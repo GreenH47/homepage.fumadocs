@@ -1,6 +1,7 @@
 ---
 title: Use SPICE for a Windows VM console in Proxmox
 description: Install the Windows SPICE tools and change the VM display settings to connect through SPICE.
+tags: [Windows, Proxmox]
 ---
 # install SPICE on windows
 [SPICE - Proxmox VE](https://pve.proxmox.com/wiki/SPICE)  

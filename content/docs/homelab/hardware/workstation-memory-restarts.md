@@ -1,6 +1,8 @@
 ---
 title: Diagnose random workstation restarts with a RAM test
 description: Reproduce a workstation restart, compare memory modules in supported slots and verify the reduced configuration before replacement.
+tags: [Hardware, Troubleshooting]
+keywords: ["faulty memory", "bad ram", "pc randomly reboots", "computer keeps restarting"]
 ---
 
 A workstation restarted at irregular intervals. Updates and firmware were part of the initial checks, but the first repeatable failure came from a memory stress test. OCCT reported memory errors. With several modules installed, that still left an important question. Would the error follow a particular stick of memory?

@@ -1,6 +1,7 @@
 ---
 title: Install Dell iDRAC Service Module on Proxmox VE 9
 description: Add the Dell signing key and package repository, install iSM on Debian 13 and enable the service.
+tags: [Proxmox, Hardware]
 ---
 # **Description:描述：**  
 This note documents how to manually install the Dell iDRAC Service Module (iSM 5.4.0) on a Dell PowerEdge R740 running Proxmox VE 9 (Debian 13 Trixie). The package isn’t officially listed for Debian 13, but the Ubuntu 24.04 ("noble") repo works. After installation, iDRAC will display host OS details and network info.本说明介绍如何在运行 Proxmox VE 9（Debian 13 Trixie）的 Dell PowerEdge R740 上手动安装 Dell iDRAC 服务模块 (iSM 5.4.0)。该软件包尚未正式列出 Debian 13 版本，但 Ubuntu 24.04（“noble”）仓库可以运行。安装完成后，iDRAC 将显示主机操作系统详细信息和网络信息。

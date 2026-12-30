@@ -1,6 +1,8 @@
 ---
 title: Mailbox migration to Microsoft 365 from hosted Exchange or another tenant
 description: Choose a migration path, check aliases and DNS, then test sign-in, mail flow and files from a Windows 11 workstation.
+tags: [Microsoft 365, Exchange Online]
+keywords: ["move email to Microsoft 365", "tenant to tenant", "mail cutover"]
 ---
 
 The migration dashboard says **Completed**. A user opens Outlook, finds last week’s messages and asks why a message sent to an old alias this morning is missing. These are three different tests. The first concerns the copy job, the second checks historical data and the third checks where new mail goes.

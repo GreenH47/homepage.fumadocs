@@ -1,6 +1,8 @@
 ---
 title: Provision Proxmox VMs with cloud-init
 description: Automate Ubuntu VM setup with a reusable 26.04 cloud-init template on Proxmox VE, then verify SSH keys, DHCP and the guest agent on a fresh clone.
+tags: [Proxmox, Linux, Automation]
+keywords: ["golden image", "ubuntu template", "vm provisioning", "clone ubuntu", "first boot configuration"]
 ---
 
 I wanted to bring up Ubuntu VMs without repeating the installer and the same account setup every time. I used an Ubuntu cloud image, a Proxmox cloud-init drive and a reusable configuration file for the first boot.

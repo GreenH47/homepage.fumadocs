@@ -1,6 +1,8 @@
 ---
 title: Deploy GLPI with Docker Compose and Active Directory
 description: Configure Nginx, sync user accounts from Active Directory and set up GLPI for support tickets.
+tags: [Docker, Active Directory, Self-hosting]
+keywords: ["help desk", "service desk", "ticketing system", "remote support"]
 ---
 
 # GLPI project

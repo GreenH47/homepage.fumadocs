@@ -1,6 +1,8 @@
 ---
 title: Update Ubuntu packages, kernels and releases
 description: Choose between routine package updates, upgrades that change dependencies and a move to a new Ubuntu release.
+tags: [Linux]
+keywords: ["ubuntu release upgrade"]
 ---
 # update packages
 

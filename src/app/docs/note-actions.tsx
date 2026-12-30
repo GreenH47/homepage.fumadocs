@@ -2,9 +2,20 @@ import { buttonVariants } from 'fumadocs-ui/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from 'fumadocs-ui/components/ui/popover';
 import { ChevronDown, ExternalLink, FileText, Github, MessageCircle } from 'lucide-react';
 import { DOCS_SOURCE_URL, SITE_URL } from '@/app/homepage/data';
+import { isWorkNote } from '@/lib/source';
 
 export function NoteActions({ path, url }: { path: string; url: string }) {
   const file = path.split('/').map(encodeURIComponent).join('/');
+  if (isWorkNote(path)) {
+    return (
+      <>
+        <span className="text-sm text-fd-muted-foreground">Local work note</span>
+        <a className="ms-auto text-sm underline" href={`/markdown/${file}`}>
+          View as Markdown
+        </a>
+      </>
+    );
+  }
   const chat = new URLSearchParams({
     prompt: `Read ${new URL(url, SITE_URL).href}. I want to ask questions about it.`,
     hints: 'search',

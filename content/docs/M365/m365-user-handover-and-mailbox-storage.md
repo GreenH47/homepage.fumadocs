@@ -1,6 +1,8 @@
 ---
 title: Manage Microsoft 365 offboarding, group ownership and mailbox archives
 description: Check ownership, archive usage and delegated access before changing a departing user’s services. Includes a repeatable group audit and a two-user handover test.
+tags: [Microsoft 365, Exchange Online]
+keywords: ["employee leaving", "staff departure", "mailbox full", "transfer group ownership"]
 ---
 
 The first thing I ask about a departing user is who will take over their work. The answer is often different for a shared inbox, a project folder and a team the user owns. A replacement who can read yesterday’s email may still have no way to manage the group or find a file.

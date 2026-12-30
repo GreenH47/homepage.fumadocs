@@ -1,6 +1,8 @@
 ---
 title: Self-host n8n with Docker Compose and PostgreSQL
 description: Configure the containers and environment files, then troubleshoot SSH key formats and access to the Docker host.
+tags: [Self-hosting, Docker, PostgreSQL, Automation]
+keywords: ["workflow automation", "docker host access"]
 ---
 [Explore n8n Docs: Your Resource for Workflow Automation and Integrations \| n8n Docs](https://docs.n8n.io/)  
 # files tree

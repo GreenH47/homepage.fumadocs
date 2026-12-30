@@ -1,6 +1,8 @@
 ---
 title: Add a second Active Directory domain controller on Windows Server 2025
 description: Check domain health, promote a second server and verify Active Directory replication with repadmin and time synchronisation with w32tm.
+tags: [Windows, Active Directory]
+keywords: ["additional dc", "domain controller replication"]
 ---
 
 I added a second domain controller (DC) to my existing Active Directory domain, `greenhuang.local`. After promotion I checked that both servers appeared in the domain, that they replicated changes and that their clocks agreed.

@@ -1,6 +1,8 @@
 ---
 title: Run WireGuard and WGDashboard in Docker
 description: Start the VPN container, open the management dashboard and verify firewall rules and VPN connectivity on Ubuntu.
+tags: [Self-hosting, Networking, Docker]
+keywords: ["vpn setup", "wireguard vpn", "remote access vpn"]
 ---
 
 ## Introduction

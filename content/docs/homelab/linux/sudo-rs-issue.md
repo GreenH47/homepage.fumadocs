@@ -1,6 +1,7 @@
 ---
 title: Fix Oracle Cloud Agent sudo warnings on Ubuntu 26.04 ARM64
 description: Trace sudoers warnings to sudo-rs compatibility issues and test the switch to the original sudo implementation.
+tags: [Linux, Troubleshooting]
 ---
 
 

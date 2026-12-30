@@ -1,6 +1,7 @@
 ---
 title: Deploy PostgreSQL with Pigsty on an Ubuntu VM
 description: Provision an Ubuntu VM in Proxmox, run the Pigsty deployment playbook and change where PostgreSQL stores its write-ahead log.
+tags: [PostgreSQL, Linux, Self-hosting]
 ---
 
 Pigsty is a PostgreSQL infrastructure stack that provides HA, monitoring, backup, and automation out of the box. It can be deployed easily on a single Ubuntu VM, making it ideal for homelab setups.  

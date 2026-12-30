@@ -1,4 +1,5 @@
 import { loader } from 'fumadocs-core/source';
+import { noteSchema } from '../src/lib/note-schema.mjs';
 import history from '../src/lib/note-history.generated.json' with { type: 'json' };
 import dimensions from '../src/lib/note-image-sizes.json' with { type: 'json' };
 import { readNotes, validSize } from './notes.mjs';
@@ -10,9 +11,10 @@ const screenshots = new Set();
 
 if (!paths.has('index.mdx') && !paths.has('index.md')) errors.push('Missing the docs index');
 for (const { path, data, images } of notes) {
-  for (const field of ['title', 'description']) {
-    if (typeof data[field] !== 'string' || !data[field].trim()) {
-      errors.push(`${path}: missing front matter ${field}`);
+  const result = noteSchema.safeParse(data);
+  if (!result.success) {
+    for (const issue of result.error.issues) {
+      errors.push(`${path}: front matter ${issue.path.join('.')}: ${issue.message}`);
     }
   }
   for (const url of images) {

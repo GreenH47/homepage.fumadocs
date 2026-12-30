@@ -1,6 +1,7 @@
 ---
 title: Update Mellanox ConnectX-4 Lx firmware on Proxmox VE 9.2
 description: Identify the 25 GbE adapter, back up its firmware, apply the update and test the link after rebooting.
+tags: [Proxmox, Hardware, Networking]
 ---
 
 # System information

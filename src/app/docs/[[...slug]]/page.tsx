@@ -1,4 +1,4 @@
-import { source } from '@/lib/source';
+import { isWorkNote, source } from '@/lib/source';
 import { NoteActions } from '@/app/docs/note-actions';
 import { NoteDates } from '@/app/docs/note-dates';
 import { getNoteDates } from '@/lib/note-dates';
@@ -19,17 +19,20 @@ function getDoc(slug?: string[]) {
 export default async function Page(props: { params: Promise<{ slug?: string[] }> }) {
   const params = await props.params;
   const page = getDoc(params.slug);
+  const local = isWorkNote(page.path);
 
   const { body: MDXContent, toc } = await page.data.load();
 
   return (
     <DocsPage toc={toc} full={page.data.full} tabIndex={-1} className="scroll-mt-28">
-      <NoteSchema
-        path={page.url}
-        title={page.data.title}
-        description={page.data.description}
-        dates={getNoteDates(page.path)}
-      />
+      {!local && (
+        <NoteSchema
+          path={page.url}
+          title={page.data.title}
+          description={page.data.description}
+          dates={getNoteDates(page.path)}
+        />
+      )}
       <header className="border-b pb-5 md:pb-6">
         <DocsTitle className="text-[1.625rem] leading-tight tracking-tight text-balance md:text-3xl">
           {page.data.title}
@@ -68,6 +71,9 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: { params: Promise<{ slug?: string[] }> }) {
   const params = await props.params;
   const page = getDoc(params.slug);
+  if (isWorkNote(page.path)) {
+    return { title: page.data.title, robots: { index: false, follow: false } };
+  }
 
   const dates = getNoteDates(page.path);
   return pageMetadata(page.url, page.data.title, page.data.description, dates);

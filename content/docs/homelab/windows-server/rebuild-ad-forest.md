@@ -1,6 +1,7 @@
 ---
 title: Rebuild and verify an Active Directory forest
 description: Check DNS, Kerberos discovery and time services, then enable the Active Directory Recycle Bin and review account security.
+tags: [Windows, Active Directory]
 ---
 [Configure Security Baselines for Windows Server 2025 \| Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines?utm_source=chatgpt.com&tabs=online%2Cconfigure)  
 

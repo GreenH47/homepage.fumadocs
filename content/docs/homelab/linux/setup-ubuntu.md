@@ -1,6 +1,8 @@
 ---
 title: Configure networking and SSH on an Ubuntu VM in Proxmox
 description: Set a static address with Netplan, resolve .local names through DNS and install Nginx and SSH.
+tags: [Linux, Networking, Proxmox]
+keywords: ["netplan static ip"]
 ---
 
 [Create a Ubuntu VM in Proxmox and setup networking | Snel.com](https://www.snel.com/support/ubuntu-vm-in-proxmox-and-networking-setup/)  

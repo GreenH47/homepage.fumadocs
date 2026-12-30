@@ -1,6 +1,8 @@
 ---
 title: Apply an Exchange Server cumulative update
 description: Identify the installed Exchange build, apply the update and recover services that fail to restart.
+tags: [Windows, Exchange Server]
+keywords: ["exchange cu"]
 ---
 
 check exchange server version  

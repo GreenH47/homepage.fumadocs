@@ -1,6 +1,8 @@
 ---
 title: Set up trusted HTTPS on port 443 for Proxmox VE
 description: Configure internal DNS and use the built-in ACME client with Cloudflare DNS validation to issue a certificate for the web console.
+tags: [Proxmox, Cloudflare, Security]
+keywords: ["proxmox certificate", "acme dns challenge"]
 ---
 [Proxmox Let's Encrypt ACME Certificate Setup Guide \| Proxmox Pulse](https://proxmoxpulse.com/articles/proxmox-lets-encrypt-acme-certificate/)  
 [Medium](https://medium.com/@gudshuis/38-ssl-cert-lets-encrypt-for-proxmox-server-master-with-cloudflare-plugin-70110cd856de)  

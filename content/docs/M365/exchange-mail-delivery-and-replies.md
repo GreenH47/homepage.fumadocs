@@ -1,6 +1,8 @@
 ---
 title: Trace missing Outlook mail, inbox rules and automatic replies in Exchange Online
 description: Follow a message from Exchange Online to the mailbox, check overlapping rules and test automatic responses with controlled senders.
+tags: [Microsoft 365, Exchange Online, Troubleshooting]
+keywords: ["inbox empty", "outlook not receiving mail", "email not received", "mail stuck in transit", "vacation responder"]
 ---
 
 “I never received it” can mean the message never reached the mailbox, a rule filed it somewhere unexpected, or the sender never saw the response they expected. I start by asking **which message is missing, and from whose mailbox?**

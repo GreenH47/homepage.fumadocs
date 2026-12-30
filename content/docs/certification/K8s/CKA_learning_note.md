@@ -1,6 +1,8 @@
 ---
 title: Certified Kubernetes Administrator (CKA) study notes
 description: Review cluster setup, workload scheduling, networking, storage and troubleshooting with Kubernetes command examples.
+tags: [Certification]
+keywords: ["kubernetes exam"]
 ---
 
 [Getting started | Kubernetes](https://kubernetes.io/docs/setup/)  

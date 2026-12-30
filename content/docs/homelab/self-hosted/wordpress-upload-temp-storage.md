@@ -1,6 +1,8 @@
 ---
 title: Why small WordPress uploads worked while larger files failed
 description: Trace a WordPress disk write error through PHP limits, temporary storage and directory permissions, then repeat the failed upload.
+tags: [Self-hosting, Troubleshooting]
+keywords: ["media library error", "failed to write file to disk", "large uploads fail", "php temp folder"]
 ---
 
 A small image appeared in the WordPress media library immediately. A larger video stopped with **Failed to write file to disk**. Raising the PHP limits did nothing. The hosting dashboard showed plenty of free space at the top of the page. Further down, the temporary storage told a different story.

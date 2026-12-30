@@ -1,6 +1,8 @@
 ---
 title: Set up a Microsoft 365 tenant, custom domain and mailboxes
 description: Compare Microsoft 365 (M365) plans, verify a custom domain and use Exchange Online PowerShell to create shared mailboxes and grant access.
+tags: [Microsoft 365, Exchange Online]
+keywords: ["business email setup", "connect a domain", "shared inbox"]
 ---
 
 My Microsoft 365 setup uses one sign-in and separate shared mailboxes for billing, service accounts and newsletters. This note covers the plan comparison, domain verification and mailbox permissions. I’ve kept the [M365 access and email security settings](./m365-tenant-security.md) in a separate note.

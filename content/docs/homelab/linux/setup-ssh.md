@@ -1,6 +1,8 @@
 ---
 title: Set up SSH key authentication on Linux
 description: Start the SSH server, generate an Ed25519 key pair and troubleshoot common login errors.
+tags: [Linux, Security]
+keywords: ["passwordless ssh"]
 ---
 # Step 1 — Install and Start the SSH Server
 ```bash

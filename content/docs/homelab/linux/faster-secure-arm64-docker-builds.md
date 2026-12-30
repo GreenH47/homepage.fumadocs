@@ -1,6 +1,8 @@
 ---
 title: How I cut my ARM64 Docker build and push from 11m 29s to 1m 42s
 description: I moved my Next.js build from QEMU to a native ARM64 GitHub Actions runner, halved the runtime image and added security checks before publishing to Docker Hub.
+tags: [Docker, Automation]
+keywords: ["native arm builds", "speed up docker", "github actions arm64"]
 ---
 
 My commit message was `rewrite title and desc`. GitHub Actions spent **11 minutes and 29 seconds** getting those edits into a Docker image.

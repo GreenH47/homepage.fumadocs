@@ -1,6 +1,8 @@
 ---
 title: Protect a self-hosted app with Cloudflare Access email codes
 description: Create an access policy for approved email addresses and test the one-time PIN sign-in flow.
+tags: [Self-hosting, Security, Cloudflare]
+keywords: ["email otp", "passwordless access"]
 ---
 Cloudflare Access adds an authentication layer before traffic ever hits your tunnel. You create an _Access Application_ for your tunnel’s hostname, and then define policies that only allow specific identities (e.g., your email, Google account, GitHub account, etc.).  
 

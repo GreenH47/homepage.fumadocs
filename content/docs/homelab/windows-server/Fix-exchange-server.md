@@ -1,6 +1,7 @@
 ---
 title: Restore Exchange connectivity after an Active Directory forest change
 description: Check replication, correct site and subnet mappings, refresh Netlogon and restart Exchange services.
+tags: [Windows, Exchange Server, Active Directory, Troubleshooting]
 ---
 ### **Context**
 

@@ -1,6 +1,8 @@
 ---
 title: Microsoft 365 tenant security for admin access and email
 description: Review Microsoft 365 (M365) tenant security settings for Entra ID, Exchange Online PowerShell, external forwarding, sender warnings and audit logs.
+tags: [Microsoft 365, Exchange Online, Security]
+keywords: ["block automatic forwarding", "tenant hardening", "external sender warning"]
 ---
 
 After [setting up my Microsoft 365 tenant and mailboxes](./setup-m365-tenant.md), I reviewed who needed admin tools, blocked automatic forwarding to external addresses and added a warning for external mail.

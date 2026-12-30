@@ -72,7 +72,8 @@ test('search opens from the header and navigates to the tenant guide', async ({ 
   await expect(dialog.getByRole('option', { name: 'Employment' })).toBeVisible();
   const input = dialog.locator('input');
   await input.fill('resume');
-  const first = dialog.getByRole('option').first();
+  const results = dialog.getByRole('listbox').getByRole('option');
+  const first = results.first();
   await expect(first).toContainText('Resume');
   await input.fill('wifi outage');
   await expect(first).toContainText('Trace a network outage');
@@ -86,7 +87,7 @@ test('search opens from the header and navigates to the tenant guide', async ({ 
   await expect(first).toContainText('Provision Proxmox VMs');
   await input.fill('bit warden restore');
   await expect(first).toContainText('Self-host Bitwarden Lite');
-  await expect(dialog.getByRole('option').nth(1)).toContainText('Test a restore');
+  await expect(results.nth(1)).toContainText('Test a restore');
   await input.fill('tenant security');
   await expect(first).toContainText('Microsoft 365');
   await checkWidth(page);
@@ -98,6 +99,61 @@ test('search opens from the header and navigates to the tenant guide', async ({ 
   await expect(page.locator('#block-access-to-microsoft-graph-powershell-access')).toBeVisible();
   await expect(dialog).toBeHidden();
   await checkWidth(page);
+});
+
+test('browse a tag, narrow by keyword and clear the filter', async ({ page, isMobile }) => {
+  if (process.platform !== 'darwin') {
+    await expect(page.locator('[data-search-full] kbd').first()).toHaveText('Ctrl');
+  }
+  const open = page.getByRole('button', { name: /search/i }).first();
+  if (isMobile) await open.tap();
+  else await page.keyboard.press('Control+k');
+  const dialog = page.getByRole('dialog');
+  const input = dialog.getByRole('combobox', { name: 'Search', exact: true });
+  const tags = dialog.getByRole('combobox', { name: 'Filter by tag' });
+  const results = dialog.getByRole('listbox');
+  await expect(input).toBeFocused();
+  if (!isMobile) {
+    await input.press('Tab');
+    await expect(tags).toBeFocused();
+    await tags.press('ArrowDown');
+    await expect(tags).not.toHaveValue('');
+  }
+  await tags.selectOption('Backups');
+  await expect(results).toContainText('Proxmox Backup Server');
+  await expect(results).toContainText('Bitwarden Lite');
+  await expect(results).not.toContainText('Employment');
+  // Hold the response while pressing Enter so the previous list cannot win a race.
+  const pending = Promise.withResolvers();
+  await page.route('**/api/search?*', (route) => pending.resolve(route), { times: 1 });
+  await input.fill('vault recovery');
+  const request = await pending.promise;
+  await input.press('Enter');
+  await request.continue();
+  await expect(dialog).toBeVisible();
+  await expect(results).not.toContainText('Proxmox Backup Server');
+  await expect(results.getByRole('option').first()).toContainText('Bitwarden Lite');
+  await tags.selectOption('Microsoft 365');
+  await expect(dialog.getByText('No results found')).toBeVisible();
+  await expect(dialog).not.toContainText('Bitwarden Lite');
+  await input.fill('employee leaving');
+  await expect(results.getByRole('option').first()).toContainText('offboarding');
+  await checkWidth(page);
+  await input.fill('');
+  await expect(results).toContainText('tenant security');
+  await tags.selectOption('');
+  await expect(results).toContainText('Employment');
+  await tags.selectOption('Networking');
+  await expect(results).toContainText('Trace a network outage');
+  await input.press('Escape');
+  await expect(dialog).toBeHidden();
+  if (isMobile) await open.tap();
+  else await page.keyboard.press('Control+k');
+  await expect(tags).toHaveValue('');
+  await expect(results).toContainText('Employment');
+  await dialog.getByRole('button', { name: /Close Search/ }).press('Enter');
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL('/');
 });
 
 test('a featured note has its own share image and first-boot instructions', async ({ page }) => {

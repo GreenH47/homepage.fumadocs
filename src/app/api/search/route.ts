@@ -1,10 +1,52 @@
-import { source } from '@/lib/source';
+import { getPublishedPages, source } from '@/lib/source';
 import { PORTFOLIO_LINKS } from '@/lib/portfolio';
 import type { SortedResult } from 'fumadocs-core/search';
 import { createFromSource } from 'fumadocs-core/search/server';
 
 const defaultLimit = 60;
 const maxSections = 3;
+
+// Keep author-supplied phrases separate from snippets. They can find a note
+// even when none of the reader's words appear in the rendered Markdown.
+const notes = getPublishedPages().map(({ url, data }) => {
+  const page: SortedResult = { type: 'page', id: url, url, content: data.title };
+  const tags = (data.tags ?? []).map(tagKey);
+  const topics = tags.map((tag) => words(tag).join(' '));
+  const keywords = (data.keywords ?? []).map((text) => words(expandQuery(text)));
+  const title = words(expandQuery(data.title)).join(' ');
+  const labels = new Set([title, ...topics].join(' ').split(' '));
+  const phrases = keywords.map((tokens) => tokens.join(' '));
+  return { page, tags, topics, keywords, phrases, title, labels };
+});
+
+function tagKey(tag: string) {
+  return expandQuery(tag).toLowerCase();
+}
+
+// Compare the original query before the support-question rewrites. Exact
+// title, keyword and tag matches outrank even the strongest partial title.
+function metadataScore(note: (typeof notes)[number], phrase: string, terms: string[]) {
+  if (note.title === phrase) return 8;
+  if (note.phrases.includes(phrase)) return 7;
+  if (note.topics.includes(phrase)) return 6;
+  if (!note.topics.length && !note.keywords.length) return 0;
+
+  // A query like "Docker vault rec" can combine a tag with a partial phrase.
+  // Keep the remaining terms together in a single keyword.
+  if (terms.length === 1 && phrase.length < 4) return 0;
+  const missing = terms.filter((term) => !note.labels.has(term));
+  if (!missing.length) return 2.25;
+  const last = terms.at(-1)!;
+  const allowPrefix = terms.length > 1 && last.length >= 3;
+  const matches = note.keywords.some((tokens) =>
+    missing.every(
+      (term) =>
+        tokens.includes(term) ||
+        (allowPrefix && term === last && tokens.some((token) => token.startsWith(term))),
+    ),
+  );
+  return matches ? 2.25 : 0;
+}
 
 // Fumadocs returns only the best few snippets per note. Keep the headings
 // and description available even when repeated mentions fill those slots.
@@ -17,7 +59,7 @@ const summaries = new Map<
   }
 >();
 
-const engine = createFromSource(source, {
+const engine = createFromSource({ ...source, getPages: getPublishedPages }, {
   search: { groupBy: { properties: ['page_id'], maxResult: maxSections } },
   async buildIndex({ url, data }) {
     const structuredData = await data.structuredData();
@@ -26,7 +68,14 @@ const engine = createFromSource(source, {
       description: words(data.description ?? ''),
       headings: structuredData.headings.map((h) => ({ ...h, tokens: words(h.content) })),
     });
-    return { id: url, url, title: data.title, description: data.description, structuredData };
+    return {
+      id: url,
+      url,
+      title: data.title,
+      description: data.description,
+      structuredData,
+      tag: data.tags?.map(tagKey),
+    };
   },
 });
 
@@ -116,7 +165,7 @@ function words(text: string): string[] {
   return normalised.match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
-function rankPages(results: SortedResult[], terms: string[]) {
+function rankPages(results: SortedResult[], terms: string[], original: string[], tags: string[]) {
   const phrase = terms.join(' ');
 
   function rank(group: SortedResult[]) {
@@ -155,7 +204,24 @@ function rankPages(results: SortedResult[], terms: string[]) {
 
   // Keep page links first and preserve full-text order within each tier.
   const pages = Map.groupBy(results, (result) => result.url.split('#', 1)[0]);
-  const ranked = [...pages.values()].map(rank).sort((a, b) => b.score - a.score);
+  const exact = original.join(' ');
+  const scores = new Map<string, number>();
+  for (const note of notes) {
+    if (!tags.every((tag) => note.tags.includes(tag))) continue;
+    const score = metadataScore(note, exact, original);
+    if (!score) continue;
+    const { page } = note;
+    scores.set(page.url, score);
+    if (!pages.has(page.url)) pages.set(page.url, [page]);
+  }
+  const ranked = [...pages.values()]
+    .map(rank)
+    .map(({ group, score }) => ({
+      group,
+      score: Math.max(score, scores.get(group[0].url) ?? score),
+      textScore: score,
+    }))
+    .sort((a, b) => b.score - a.score || b.textScore - a.textScore);
   const complete = ranked.filter((entry) => entry.score > 0);
   const selected = terms.length > 1 && complete.length ? complete : ranked;
 
@@ -172,11 +238,25 @@ function rankPages(results: SortedResult[], terms: string[]) {
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
-  const query = supportQuery(expandQuery(params.get('query') ?? ''));
+  const input = expandQuery(params.get('query') ?? '');
+  const tags = params
+    .getAll('tag')
+    .flatMap((value) => value.split(','))
+    .map(tagKey)
+    .filter(Boolean);
+  const query = supportQuery(input);
   const requested = Number(params.get('limit') ?? defaultLimit);
   const limit = Number.isInteger(requested) ? requested : defaultLimit;
   const terms = words(query);
-  if (!terms.length || limit <= 0) return Response.json([]);
+  if (limit <= 0) return Response.json([]);
+  if (!input && tags.length) {
+    const matches = notes
+      .filter((note) => tags.every((tag) => note.tags.includes(tag)))
+      .map((note) => note.page)
+      .sort((a, b) => a.content.localeCompare(b.content, 'en'));
+    return Response.json(matches.slice(0, limit));
+  }
+  if (!terms.length) return Response.json([]);
 
   const phrase = query.toLowerCase();
   const shortcut =
@@ -203,10 +283,10 @@ export async function GET(request: Request) {
     // Consider a wider set of pages even when the caller wants just the top hit.
     limit: Math.max(defaultLimit * 2, limit),
     locale: params.get('locale'),
-    tag: params.get('tag')?.split(','),
+    tag: tags,
     mode: params.get('mode') === 'vector' ? 'vector' : 'full',
   });
-  return Response.json([...portfolio, ...rankPages(results, terms)].slice(0, limit), {
+  return Response.json([...portfolio, ...rankPages(results, terms, words(input), tags)].slice(0, limit), {
     headers: { 'Cache-Control': 'private, max-age=300' },
   });
 }

@@ -1,6 +1,8 @@
 ---
 title: Self-host Bitwarden Lite with PostgreSQL on an ARM64 VPS
 description: Deploy the Bitwarden Lite password manager with Docker Compose, automate PostgreSQL and file backups with n8n and test a restore.
+tags: [Self-hosting, Docker, PostgreSQL, Backups, Security]
+keywords: ["password manager", "password vault", "vault recovery", "restore passwords"]
 ---
 
 I wanted a password manager on my ARM64 VPS with a repeatable way to back up both the database and the files. I put Bitwarden Lite behind a reverse proxy, kept PostgreSQL on the Docker network and used n8n to run the backup.

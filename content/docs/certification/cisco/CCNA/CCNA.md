@@ -1,6 +1,8 @@
 ---
 title: CCNA 200-301 networking fundamentals
 description: Compare network devices, copper and fibre cabling, Ethernet standards and the layers of the OSI and TCP/IP models.
+tags: [Certification, Networking]
+keywords: ["cisco networking exam"]
 ---
 
 [Cisco Certified Network Associate - Cisco](https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html)  

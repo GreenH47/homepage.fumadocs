@@ -1,12 +1,12 @@
 import { ImageResponse } from 'next/og';
 import { notFound } from 'next/navigation';
-import { source } from '@/lib/source';
+import { getPublishedPages } from '@/lib/source';
 import { previewPath, previewSize } from '@/app/metadata';
 
 // Mirror the published routes, including /docs itself. There is no public
 // text parameter, and the standalone server only needs the rendered PNGs.
 const cards = new Map(
-  source.getPages().map((page) => [decodeURI(previewPath(page.url).slice('/og/'.length)), page]),
+  getPublishedPages().map((page) => [decodeURI(previewPath(page.url).slice('/og/'.length)), page]),
 );
 
 export const dynamic = 'force-static';

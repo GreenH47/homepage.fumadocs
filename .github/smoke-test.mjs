@@ -5,10 +5,15 @@ assert.notEqual(process.getuid(), 0, 'The server must run as a non-root user');
 
 const origin = 'http://127.0.0.1:3000';
 
-async function search(query, limit) {
+function isLocalNote(path) {
+  return /^\/docs\/(?:worknotes|test)(?:\/|$)/.test(path);
+}
+
+async function search(query, limit, tag) {
   const url = new URL('/api/search', origin);
   url.searchParams.set('query', query);
   if (limit !== undefined) url.searchParams.set('limit', limit);
+  if (tag) url.searchParams.set('tag', tag);
   const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
   assert.equal(response.status, 200, query);
   return response.json();
@@ -76,6 +81,18 @@ async function checkSearch() {
     ['K8s', '/docs/certification/K8s/CKA_learning_note'],
     ['Docker build', '/docs/homelab/linux/faster-secure-arm64-docker-builds'],
     ['FIT5225 Docker', '/docs/Uni-course-notes/fit5225_note'],
+    ['employee leaving', '/docs/M365/m365-user-handover-and-mailbox-storage'],
+    ['How do I transfer group ownership?', '/docs/M365/m365-user-handover-and-mailbox-storage'],
+    ['M365 mailbox full', '/docs/M365/m365-user-handover-and-mailbox-storage'],
+    ['phone not ringing', '/docs/homelab/networking/teams-and-voip-troubleshooting'],
+    ['printer feeds two labels', '/docs/homelab/hardware/label-printer-skips-labels'],
+    ['large uploads fail', '/docs/homelab/self-hosted/wordpress-upload-temp-storage'],
+    ['golden image', '/docs/homelab/proxmox/cloud-init'],
+    ['vault recovery', '/docs/homelab/self-hosted/Bitwarden-Lite'],
+    ['vault rec', '/docs/homelab/self-hosted/Bitwarden-Lite'],
+    ['Docker vault recovery', '/docs/homelab/self-hosted/Bitwarden-Lite'],
+    ['service desk', '/docs/homelab/linux/install-and-setup-GLPI'],
+    ['move network shares', '/docs/homelab/windows-server/windows-file-server-migration'],
   ];
   for (const [query, expected] of cases) {
     const hits = await search(query, 1);
@@ -106,7 +123,30 @@ async function checkSearch() {
   assert.deepEqual(await search('cloud-init', 0), []);
   const restore = await search('Bitwarden restore', 2);
   assert.equal(restore[1]?.url, '/docs/homelab/self-hosted/Bitwarden-Lite#test-a-restore');
-  console.log('Search rankings and section links passed');
+
+  const backups = await search('', undefined, 'Backups');
+  assert(backups.every((item) => item.type === 'page'));
+  assert(backups.some((item) => item.url.endsWith('/proxmox-backup-server-setup')));
+  assert(backups.some((item) => item.url.endsWith('/Bitwarden-Lite')));
+  assert.equal((await search(' ', 1, 'backups')).length, 1);
+  const vault = '/docs/homelab/self-hosted/Bitwarden-Lite';
+  assert.deepEqual((await search('', undefined, 'Docker,Backups')).map((hit) => hit.url), [vault]);
+  assert.equal((await search('vault recovery', 1, 'DOCKER'))[0]?.url, vault);
+  assert.equal(
+    (await search('employee leaving', 1, 'M365'))[0]?.url,
+    '/docs/M365/m365-user-handover-and-mailbox-storage',
+  );
+  const exams = await search('vault recovery', undefined, 'Certification');
+  assert(exams.every((item) => item.url.startsWith('/docs/certification/')));
+  assert.deepEqual(await search('resume', 1, 'unknown-tag'), []);
+  assert.deepEqual(await search('backup', 1, 'unknown-tag'), []);
+  const filtered = await search('backup', undefined, 'Proxmox,Backups');
+  assert(filtered.length > 1, 'Missing full-text results under both tag filters');
+  assert(filtered.every((item) => item.url.split('#')[0].endsWith('/proxmox-backup-server-setup')));
+  for (const hit of [...results, ...backups, ...(await search('network outage'))]) {
+    assert(!isLocalNote(hit.url), 'Local work note in public search results');
+  }
+  console.log(`${cases.length} search rankings, tag filters and section links passed`);
 }
 
 function checkPortfolio(html, paths) {
@@ -184,7 +224,7 @@ for (const path of ['/docs', '/robots.txt', '/sitemap.xml']) {
     assert(urls.every((url) => url.origin === 'https://greenhuang.com'));
     assert.equal(new Set(paths).size, paths.length, 'Duplicate sitemap paths');
     assert(paths.includes('/') && paths.includes('/docs'));
-    assert(!paths.some((path) => path.includes('/worknotes/') || path.endsWith('.draft')), 'Draft in sitemap');
+    assert(!paths.some((path) => isLocalNote(path) || path.endsWith('.draft')), 'Local note or draft in sitemap');
     assert(paths.some((p) => p.startsWith('/docs/')));
 
     // A stale URL must fail even if it redirects to a working page.

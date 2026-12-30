@@ -5,16 +5,14 @@ import type { DefaultSearchDialogProps } from 'fumadocs-ui/components/dialog/sea
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import Link from 'next/link';
 import { lazy, useState, type ReactNode } from 'react';
-import { PORTFOLIO_LINKS } from '@/lib/portfolio';
 
-const SearchDialog = lazy(() => import('fumadocs-ui/components/dialog/search-default'));
-const links: DefaultSearchDialogProps['links'] = PORTFOLIO_LINKS.map(({ label, url }) => [label, url]);
+const SearchDialog = lazy(() => import('./search-dialog'));
 
 function DeferredSearch(props: DefaultSearchDialogProps) {
   // Keep the dialog mounted after first use for focus restoration and close animations.
   const [mounted, setMounted] = useState(props.open);
   if (props.open && !mounted) setMounted(true);
-  return mounted ? <SearchDialog {...props} links={links} /> : null;
+  return mounted ? <SearchDialog {...props} /> : null;
 }
 
 // Avoid fetching every visible note on the index or the homepage from the docs header.
@@ -22,9 +20,15 @@ const SiteLink: Framework['Link'] = ({ href = '#', prefetch = false, ...props })
   <Link href={href} prefetch={prefetch} {...props} />
 );
 
-export function SiteProvider({ children }: { children: ReactNode }) {
+export function SiteProvider({ children, tags }: { children: ReactNode; tags: string[] }) {
   return (
-    <RootProvider components={{ Link: SiteLink }} search={{ SearchDialog: DeferredSearch }}>
+    <RootProvider
+      components={{ Link: SiteLink }}
+      search={{
+        SearchDialog: DeferredSearch,
+        options: { tags: tags.map((name) => ({ name, value: name })) },
+      }}
+    >
       {children}
     </RootProvider>
   );

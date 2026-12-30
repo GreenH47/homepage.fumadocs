@@ -1,6 +1,8 @@
 ---
 title: Plan a NAS migration to Windows Server and test DFS access
 description: Identify which clients still depend on the old service, preview a copy, check permissions and validate DFS referrals before retiring a file server.
+tags: [Windows, Storage]
+keywords: ["move network shares", "file share cutover", "nas replacement"]
 ---
 
 A drive letter can look exactly the same after a migration while the client is still talking to the old server. That is why I want three pieces of evidence before I retire a file service. I need to know where the client connected, which version of the file it opened and what the signed-in user could do with it.

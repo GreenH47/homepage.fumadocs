@@ -3,6 +3,13 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v5.0 · 2026-12-30 · Search by topic or symptom
+
+- Choose a tag in search to browse matching notes, then type to narrow the list. **All tags** searches the full public collection, including older notes without tags.
+- Added 19 tags across 53 guides and study notes. Choose **Backups** to compare [Proxmox backups](../homelab/proxmox/proxmox-backup-server-setup.md) and [Bitwarden backups](../homelab/self-hosted/Bitwarden-Lite.md).
+- Searches for `employee leaving`, `phone not ringing` and `printer feeds two labels` now lead to the [mailbox handover](../M365/m365-user-handover-and-mailbox-storage.md), [incoming call](../homelab/networking/teams-and-voip-troubleshooting.md) and [label printer](../homelab/hardware/label-printer-skips-labels.md) guides. Each note can supply its own search phrases in Markdown.
+- Added checks for tag filters, keyword ranking and keyboard navigation on phones and desktops.
+
 ## v4.12 · 2026-12-29 · Troubleshooting search, skills and accessibility
 
 - Searching for `no internet`, `computer keeps restarting` or `email not received` now brings up the matching troubleshooting guide first. More specific searches such as `CCNA networking` still find the course notes.
