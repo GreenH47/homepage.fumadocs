@@ -1,15 +1,16 @@
 import { spawnSync } from 'node:child_process';
 import { createMDX } from 'fumadocs-mdx/next';
+import { getSiteVersion } from './src/lib/site-version.mjs';
 
 const withMDX = createMDX();
 
-// Docker receives the revision from the build command. Locally, ignore tags
-// so the link always points to a commit, including on a tagged checkout.
-const revision = process.env.BUILD_COMMIT || spawnSync(
+// Keep the GitHub destination independent of the displayed release label.
+const buildCommit = process.env.BUILD_COMMIT || spawnSync(
   'git',
   ['describe', '--always', '--abbrev=40', '--exclude=*', '--dirty'],
   { encoding: 'utf8', windowsHide: true },
 ).stdout?.trim();
+const revision = buildCommit && /^[a-f0-9]{40}(-dirty)?$/i.test(buildCommit) ? buildCommit : '';
 
 /** @type {import('next').NextConfig} */
 const config = {
@@ -18,7 +19,8 @@ const config = {
 
   env: {
     SITE_BUILT_AT: new Date().toISOString(),
-    SITE_REVISION: revision && /^[a-f0-9]{40}(-dirty)?$/i.test(revision) ? revision : '',
+    SITE_REVISION: revision,
+    SITE_VERSION: getSiteVersion(revision.slice(0, 40) || 'HEAD'),
   },
 
   // The image host rejects requests that send a localhost referrer.

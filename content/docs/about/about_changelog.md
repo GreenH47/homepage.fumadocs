@@ -12,6 +12,8 @@ description: Dated changes to Green Huang’s homepage and blog, from MkDocs on 
 - On phones, the tag filter sits below the search box to leave room for longer queries. Pressing Enter while results load no longer opens a previous result.
 - Local drafts and review copies stay out of the published site, search results, tag list, sitemap and social previews.
 - Added checks for tag filters, keyword ranking and keyboard navigation on phones and desktops.
+- The homepage footer now links the version number to the exact GitHub commit used for the build. Untagged builds use the latest version in this changelog.
+- Shortened the [README](https://github.com/GreenH47/homepage.fumadocs/blob/master/README.md) to cover the site’s framework, local setup and project structure. The build guide now covers [writing and tagging notes](./about_site_building.md#edit-and-check-a-note), [browser checks](./about_site_building.md#browser-checks) and [running the site with Docker](./about_site_building.md#run-with-docker).
 
 ## v4.12 · 2026-12-29 · Troubleshooting search, skills and accessibility
 

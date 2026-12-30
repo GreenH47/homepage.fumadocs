@@ -177,9 +177,12 @@ function checkPortfolio(html, paths) {
   assert(Number.isFinite(Date.parse(builtAt)), 'Missing or invalid build date');
   const commit = process.env.EXPECTED_COMMIT;
   if (commit) {
+    const version = process.env.EXPECTED_VERSION;
+    assert(version, 'Missing expected release version');
     const url = `https://github.com/GreenH47/homepage.fumadocs/commit/${commit}`;
-    assert(footer.includes(`href="${url}"`), 'Footer links to the wrong commit');
-    assert(footer.includes(`>${commit.slice(0, 7)}</a>`), 'Incorrect short commit in footer');
+    const link = footer.match(/<a\b[^>]*href="([^"]+\/commit\/[a-f0-9]{40})"[^>]*>([^<]+)<\/a>/i);
+    assert.equal(link?.[1], url, 'Footer links to the wrong commit');
+    assert.equal(link?.[2], version, 'Incorrect release version in footer');
   }
   return anchors;
 }

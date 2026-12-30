@@ -2,6 +2,7 @@ import { FUMADOCS_URL, REPOSITORY_URL } from './data';
 
 const builtAt = new Date(process.env.SITE_BUILT_AT!);
 const [commit, dirty] = (process.env.SITE_REVISION ?? '').split('-');
+const version = process.env.SITE_VERSION;
 const timeZone = 'Australia/Melbourne';
 const buildDate = new Intl.DateTimeFormat('en-AU', {
   timeZone,
@@ -36,18 +37,20 @@ export default function Footer() {
         <span>
           Built <time dateTime={builtAt.toISOString()}>{buildDate.format(builtAt)}</time>
         </span>
-        {commit && (
+        {commit ? (
           <span>
-            Commit{' '}
+            {version ? 'Version' : 'Commit'}{' '}
             <a
               href={`${REPOSITORY_URL}/commit/${commit}`}
-              title={commit}
+              title={`View commit ${commit} on GitHub`}
               className="font-mono underline underline-offset-4 hover:text-fd-foreground"
             >
-              {commit.slice(0, 7)}
+              {version || commit.slice(0, 7)}
             </a>
             {dirty && ' + local changes'}
           </span>
+        ) : (
+          version && <span>Version {version}</span>
         )}
       </p>
     </footer>

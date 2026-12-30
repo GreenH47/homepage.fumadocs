@@ -27,6 +27,7 @@ COPY src/ ./src/
 COPY content/docs/ ./content/docs/
 ENV DOCKER_STANDALONE=1
 ARG BUILD_COMMIT
+ARG BUILD_VERSION
 RUN --mount=type=cache,target=/app/.next/cache \
     pnpm run build
 

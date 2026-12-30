@@ -1,13 +1,13 @@
 ---
 title: How this site uses Fumadocs and Next.js
-description: Run the site locally or with Docker and see how Next.js and Fumadocs handle note dates, responsive images and search.
+description: Run the site locally or with Docker, write and tag a note, and check links, screenshots and search before publishing.
 ---
 
 I use Next.js for [my homepage](/) and Fumadocs for [my technical notes](/docs). The two share a layout, a theme and contact links. The [homepage changelog](./about_changelog.md) covers the earlier versions and the AI-assisted refactor in v4.0.
 
 ## Run locally
 
-Install Git and Node.js 24.24.0, the version in `.nvmrc`. Clone the repository and enter the project directory.
+Install Git and Node.js 24.24.0, the version in `.nvmrc`. Later 24.x releases also work. Clone the repository and enter the project directory.
 
 ```sh
 git clone https://github.com/GreenH47/homepage.fumadocs.git
@@ -21,7 +21,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [the homepage](http://localhost:3000) or [the blog](http://localhost:3000/docs). Edit the original files in `content/docs/` to preview changes.
+Open [the homepage](http://localhost:3000) or [the blog](http://localhost:3000/docs). Edit the original files in `content/docs/` to preview changes. A full clone lets the site calculate note dates and revision links. Shallow clones use the saved dates.
 
 ## Preview a production build
 
@@ -34,6 +34,65 @@ pnpm start
 
 Visit [localhost:3000](http://localhost:3000) to check the built site. Run `pnpm build` again after changing the source.
 
+## Edit and check a note
+
+1. Create a `.md` or `.mdx` file under [`content/docs/`](https://github.com/GreenH47/homepage.fumadocs/tree/master/content/docs). Give it a title and description in the YAML front matter at the top of the file.
+2. Add a link in `content/docs/index.mdx` so readers can find it on the [notes index](../index.mdx).
+3. Run `pnpm dev` and open the note at [localhost:3000/docs](http://localhost:3000/docs). You can preview a new note before its first commit. Its [creation and update dates](#creation-and-update-dates) appear after you commit it.
+
+### Help readers find a note
+
+Use optional `tags` for topics that readers can browse and `keywords` for phrases they might type. For example, a reader who searches for `employee leaving` can find the [offboarding guide](../M365/m365-user-handover-and-mailbox-storage.md) without knowing its title.
+
+```yaml
+---
+title: Manage Microsoft 365 offboarding, group ownership and mailbox archives
+description: Check group ownership, mailbox storage and delegated access before handover.
+tags: [Microsoft 365, Exchange Online]
+keywords: ["employee leaving", "mailbox full", "transfer group ownership"]
+---
+```
+
+Reuse an existing tag where possible. Each list accepts non-empty strings and rejects duplicates. Keep each tag free of commas. The API uses commas to combine filters, so `/api/search?tag=Docker,Backups` lists notes with both tags.
+
+Choose a tag in the search dialog. Leave the search box empty to browse the tagged notes or type a phrase to narrow the list. **All tags** includes notes without tags. Only published notes contribute tags and results.
+
+### Keep work notes local
+
+Use `content/docs/worknotes/` for new notes and `content/docs/test/` for copies under review. Keep each note’s title and description in its front matter. Run `pnpm dev` to preview the folders at `/docs/worknotes` and `/docs/test` when they contain an `index.md`.
+
+Git and Docker ignore both folders. Local builds render the pages and their raw Markdown. Keep the local server and its build output private. The site excludes both folders from search, the tag list, the sitemap and social previews.
+
+### Run checks
+
+I run `pnpm check:content` before committing a note. It works offline and uses Fumadocs to resolve links and heading IDs. The same check runs during local production builds and Docker builds.
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm sync:images` | Refresh saved screenshot dimensions after adding or removing images. Commit the updated manifest with the note. |
+| `pnpm check:content` | Check front matter, duplicate routes, links, headings, screenshot dimensions and saved revisions. |
+| `pnpm sync:history` | Refresh local revision data after committing while the dev server is open, or before a manual Docker build. |
+| `pnpm test:history` | Check creation and update links using a temporary Git repository. |
+| `pnpm build` | Check content and generate the production site with Turbopack. A clean build downloads Inter from Google Fonts. |
+| `pnpm start` | Serve the production build on port 3000. Stop the development server first. |
+| `pnpm test:browser` | Test the built site in Chromium at mobile and desktop widths. |
+
+## Browser checks
+
+Install Chromium once after installing dependencies, or again after updating Playwright. Then build the site and run the tests.
+
+```sh
+pnpm exec playwright install --only-shell chromium
+pnpm build
+pnpm test:browser
+```
+
+Playwright starts a temporary server on port 3100 and stops it when the tests finish. Set `PLAYWRIGHT_BASE_URL` to test an existing server.
+
+The tests use the keyboard to skip navigation and open a skill, then run axe on the expanded homepage and a guide in dark mode. They also check that readers can browse a tag, narrow the results and clear the filter.
+
+If a browser test fails in CI, download the `playwright-results` artifact within seven days. It contains screenshots and traces. Extract the artifact and open a trace locally with `pnpm exec playwright show-trace path/to/trace.zip`.
+
 ## Run with Docker
 
 The published image targets Linux ARM64. Use an ARM64 host or enable ARM64 emulation. Run the commands below from the repository root.
@@ -42,35 +101,34 @@ The published image targets Linux ARM64. Use an ARM64 host or enable ARM64 emula
 
 ```sh
 docker compose up -d
+docker compose ps
 ```
 
 Compose pulls `greenh47/homepage-fumadocs:nextjs` and serves it at [127.0.0.1:7000](http://127.0.0.1:7000). Run `docker compose down` to stop it.
 
+To run a specific published image, set `HOMEPAGE_IMAGE` to `greenh47/homepage-fumadocs:<full-commit-sha>` before starting Compose. [Git release tags](https://github.com/GreenH47/homepage.fumadocs/tags) identify the corresponding source revisions.
+
 ### Build an image with local changes
 
-Generate the note dates from a full clone before sending the build context to Docker.
+Generate the note dates from a full clone before sending the build context to Docker. Pass the commit and version to the image so the footer matches your checkout.
 
 ```sh
 node scripts/sync-note-history.mjs
-docker build --platform linux/arm64 --build-arg BUILD_COMMIT="$(git rev-parse HEAD)" -t greenh47/homepage-fumadocs:local .
+docker build --platform linux/arm64 --build-arg BUILD_COMMIT="$(git rev-parse HEAD)" --build-arg BUILD_VERSION="$(node src/lib/site-version.mjs)" -t greenh47/homepage-fumadocs:local .
 docker run --rm --platform linux/arm64 -p 127.0.0.1:8000:3000 greenh47/homepage-fumadocs:local
 ```
 
 Open [127.0.0.1:8000](http://127.0.0.1:8000). The Dockerfile enables Next.js standalone output and runs `node server.js`. Press `Ctrl+C` to stop the container.
 
-CI sets `HOMEPAGE_IMAGE` to the image it just built and starts the production Compose service with `--pull never`. The smoke test runs after the health check passes, so search and image optimisation run with the same resource limits and cache mount as the deployed site. [GitHub Actions](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/workflows/cicd.yml) scans the tested image and publishes it to Docker Hub on successful pushes to `master`.
+### How the image is tested and published
 
-Buildx saves reusable layers for the site and browser test runner in separate [GitHub Actions caches](https://docs.docker.com/build/cache/backends/gha/). The Chromium container runs Playwright against the same Compose service at mobile and desktop widths. The published image contains only the site runtime.
+[GitHub Actions](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/workflows/cicd.yml) builds the image on ARM64, sets `HOMEPAGE_IMAGE` to that image and starts the production Compose service with `--pull never`. The [smoke test](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/smoke-test.mjs) runs after the health check passes, so search and image optimisation run with the same resource limits and cache mount as the deployed site.
 
-The tests use the keyboard to skip navigation and open a skill, then run axe on the expanded homepage and a guide in dark mode. If a browser test fails, the workflow saves its screenshot and trace in the `playwright-results` artifact for seven days.
+Buildx saves reusable layers for the site and browser test runner in separate [GitHub Actions caches](https://docs.docker.com/build/cache/backends/gha/). The Chromium container runs the [browser checks](#browser-checks) against the same Compose service at mobile and desktop widths. The published image contains only the site runtime.
 
-To run the same browser checks locally, install the browser once with `pnpm exec playwright install --only-shell chromium`. Run `pnpm build` and then `pnpm test:browser`. Playwright starts a temporary server on port 3100.
+Trivy scans the tested image. On successful pushes to `master`, GitHub Actions publishes the image to [Docker Hub](https://hub.docker.com/r/greenh47/homepage-fumadocs) with two tags, the full commit SHA and `nextjs`.
 
 ## How a note becomes a page
-
-To publish a note, add a `.md` or `.mdx` file under `content/docs/` with a title and description in its front matter. Link it from `content/docs/index.mdx` to include it on the blog landing page.
-
-I run `pnpm check:content` to check the notes without building the site. It uses Fumadocs to resolve paths and heading IDs, checks for duplicate URLs and validates the saved screenshot dimensions and history references. The check runs offline, including during Docker builds. A new note can appear before its first commit.
 
 This page starts in `content/docs/about/about_site_building.md`. Its folder and filename give it the URL `/docs/about/about_site_building`.
 
@@ -122,11 +180,13 @@ pnpm sync:images
 | `skills.tsx` | Shows what each of eight IT support skills is used for and links to the relevant notes. **Show more skills** reveals the remaining skills. |
 | `social-icons.tsx` | Renders the same set of links in the introduction and contact section. |
 | `contact.tsx` | Displays the email address as a `mailto:` link and includes a copy button. |
-| `footer.tsx` | Shows the build time in Melbourne and links the short commit ID to the full revision on GitHub. |
+| `footer.tsx` | Shows the Melbourne build time and links the version number to the exact commit on GitHub. |
 
 The sections render on the server. Only `components/copy-email-button.tsx` needs client-side JavaScript to write to the clipboard and show feedback. Headings, paragraphs and links use standard HTML.
 
-The footer identifies the build served at `/`. For a local build, `next.config.mjs` reads the current commit from Git and flags changes to tracked files. The Docker build excludes `.git`, so GitHub Actions passes the image’s full commit ID through `BUILD_COMMIT`. Without Git or a supplied revision, the footer shows just the build time.
+Select the version in the homepage footer to open the commit used for that build. [`src/lib/site-version.mjs`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/lib/site-version.mjs) uses a release tag such as `v5.0` when it points to that commit. For an untagged commit, it reads the first version heading in the [changelog](./about_changelog.md).
+
+For a local build, `next.config.mjs` reads the current commit from Git and flags changes to tracked files. Docker excludes `.git`, so GitHub Actions supplies the full commit ID through `BUILD_COMMIT` and the label through `BUILD_VERSION`. If the commit ID is unavailable, the version appears as plain text.
 
 ## Shared links and images
 
@@ -144,7 +204,7 @@ The LeetCode and SC-300 notes reference images under `https://s3.greenhuang.com/
 
 [`src/app/site-provider.tsx`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/site-provider.tsx) wraps the site in the Fumadocs provider. Its `SiteLink` turns off prefetching by default so opening the blog index doesn’t trigger a request for every visible note.
 
-When you first open search, `DeferredSearch` loads the search dialog. It stays mounted after closing so it can finish its animation and return focus to the page. On the server, [`src/app/api/search/route.ts`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/api/search/route.ts) uses Fumadocs to search the same collection as the sidebar.
+When you first open search, `DeferredSearch` loads the search dialog. It stays mounted after closing so it can finish its animation and return focus to the page. On the server, [`src/app/api/search/route.ts`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/api/search/route.ts) uses Fumadocs to search published notes. The [tags and keywords](#help-readers-find-a-note) in each note’s front matter let readers browse a topic or find a guide by a symptom.
 
 Opening the dialog shows shortcuts to employment, my resume, projects, skills, recommendations and contact information. The search route expands abbreviations such as `M365`, `Win11`, `EXO` and `K8s`. A search for `M365 setup` finds the [tenant setup guide](../M365/setup-m365-tenant.md) because the ranking treats “setup” and “set up” alike. Matching titles and section headings take priority over passing mentions. Each result keeps its headings and excerpts together.
 
@@ -154,7 +214,7 @@ Fumadocs builds the search index in memory on the first full-text query. The Com
 
 For a multiword query, the route looks for the words in the title and checks any remaining words against a single heading, description or excerpt. For example, `Bitwarden restore` brings up the guide followed by [Test a restore](../homelab/self-hosted/Bitwarden-Lite.md#test-a-restore). If no note covers all the words, it shows partial matches. The browser can reuse results for five minutes. The [smoke test](https://github.com/GreenH47/homepage.fumadocs/blob/master/.github/smoke-test.mjs) checks the first result for common queries, the grouping of section links and the homepage links to featured notes.
 
-At build time, `src/app/sitemap.ts` lists the homepage and every note in the [sitemap](/sitemap.xml). Each note’s `lastModified` value comes from the same saved update time shown at the top of the page.
+At build time, `src/app/sitemap.ts` lists the homepage and every published note in the [sitemap](/sitemap.xml). Each note’s `lastModified` value comes from the same saved update time shown at the top of the page.
 
 ## Social preview images
 
