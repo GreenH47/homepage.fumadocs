@@ -1,5 +1,8 @@
+import { Search } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { SearchLink } from '@/app/search-preset';
+import { topicSearch } from '@/lib/topics';
 import type { TechDetails as TechDetailsProps } from '../types';
 import { mergeClasses } from '../utils';
 
@@ -8,6 +11,7 @@ export default function TechDetails({
   logo: Logo,
   label,
   description,
+  searchTerm = label,
   invertInDarkMode,
 }: TechDetailsProps) {
   const iconClass = mergeClasses(
@@ -15,27 +19,45 @@ export default function TechDetails({
     invertInDarkMode && 'dark:hue-rotate-180 dark:invert',
   );
 
-  const content = (
-    <span className="flex flex-col items-center gap-1.5 text-center wrap-anywhere">
+  const skill = (
+    <>
       {typeof Logo === 'string' ? (
         <Image src={Logo} alt="" width={44} height={44} className={iconClass} />
       ) : (
         <Logo aria-hidden="true" className={iconClass} strokeWidth={1.5} />
       )}
-      <span className="text-sm font-semibold decoration-fd-muted-foreground/50 underline-offset-4 group-hover:decoration-current group-[a]:underline sm:text-base">
+      <span className="inline-flex items-center gap-1.5 text-sm font-semibold sm:text-base">
         {label}
+        {url && <Search aria-hidden="true" className="size-3.5 shrink-0 text-fd-muted-foreground" />}
       </span>
-      <span className="max-w-48 text-sm text-balance text-fd-muted-foreground">{description}</span>
-    </span>
+    </>
   );
-  if (!url) return content;
+  const heading = 'flex flex-col items-center gap-1.5';
+  const caption = 'max-w-48 text-sm text-balance text-fd-muted-foreground';
   return (
-    <Link
-      href={url}
-      prefetch={false}
-      className="group block h-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
-    >
-      {content}
-    </Link>
+    <div className="flex flex-col items-center gap-1.5 text-center wrap-anywhere">
+      {url ? (
+        <>
+          <SearchLink
+            preset={topicSearch(searchTerm)}
+            className={`group ${heading} rounded-lg underline-offset-4 hover:underline`}
+          >
+            {skill}
+          </SearchLink>
+          <Link
+            href={url}
+            prefetch={false}
+            className={`${caption} min-h-6 rounded-sm underline decoration-fd-muted-foreground/50 underline-offset-4 hover:text-fd-foreground hover:decoration-current`}
+          >
+            {description}
+          </Link>
+        </>
+      ) : (
+        <>
+          <span className={heading}>{skill}</span>
+          <span className={caption}>{description}</span>
+        </>
+      )}
+    </div>
   );
 }

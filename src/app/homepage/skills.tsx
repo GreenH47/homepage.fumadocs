@@ -20,9 +20,12 @@ function SkillList({ skills }: { skills: Skill[] }) {
 export default function SkillsSection() {
   return (
     <Container id="Skills" className="py-8 md:py-12">
-      <h2 className="self-center">
-        <Tag label="Skills" />
-      </h2>
+      <div className="space-y-3 text-center">
+        <h2><Tag label="Skills" /></h2>
+        <p className="text-sm text-balance text-fd-muted-foreground">
+          Select a skill to find related notes or its description to open the guide.
+        </p>
+      </div>
       <SkillList skills={SUPPORT_SKILLS} />
       <details className="group/skills">
         <summary className="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-lg px-4 text-sm font-medium hover:bg-fd-accent [&::-webkit-details-marker]:hidden">

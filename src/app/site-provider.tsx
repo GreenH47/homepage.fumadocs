@@ -5,6 +5,7 @@ import type { DefaultSearchDialogProps } from 'fumadocs-ui/components/dialog/sea
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import Link from 'next/link';
 import { lazy, useState, type ReactNode } from 'react';
+import { SearchPresetProvider } from './search-preset';
 
 const SearchDialog = lazy(() => import('./search-dialog'));
 
@@ -22,14 +23,16 @@ const SiteLink: Framework['Link'] = ({ href = '#', prefetch = false, ...props })
 
 export function SiteProvider({ children, tags }: { children: ReactNode; tags: string[] }) {
   return (
-    <RootProvider
-      components={{ Link: SiteLink }}
-      search={{
-        SearchDialog: DeferredSearch,
-        options: { tags: tags.map((name) => ({ name, value: name })) },
-      }}
-    >
-      {children}
-    </RootProvider>
+    <SearchPresetProvider>
+      <RootProvider
+        components={{ Link: SiteLink }}
+        search={{
+          SearchDialog: DeferredSearch,
+          options: { tags: tags.map((name) => ({ name, value: name })) },
+        }}
+      >
+        {children}
+      </RootProvider>
+    </SearchPresetProvider>
   );
 }

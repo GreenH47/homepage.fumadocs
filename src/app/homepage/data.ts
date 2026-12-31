@@ -79,6 +79,7 @@ export const SUPPORT_SKILLS: TechDetails[] = [
   },
   {
     label: 'Windows Server',
+    searchTerm: 'file server',
     description: 'Shared folders and file permissions',
     logo: imageUrl('skills-logo/logo-winserver.svg'),
     url: '/docs/homelab/windows-server/setup-fileserver',
@@ -97,6 +98,7 @@ export const SUPPORT_SKILLS: TechDetails[] = [
   },
   {
     label: 'IT ticketing',
+    searchTerm: 'ticketing system',
     description: 'Assigning and closing GLPI support tickets',
     logo: imageUrl('skills-logo/logo-ticketing.svg'),
     url: '/docs/homelab/linux/install-and-setup-GLPI#ticketing-system',
@@ -106,12 +108,14 @@ export const SUPPORT_SKILLS: TechDetails[] = [
 export const MORE_SKILLS: TechDetails[] = [
   {
     label: 'RMM',
+    searchTerm: 'remote support',
     description: 'Remote support with Atera and Splashtop',
     logo: imageUrl('skills-logo/logo-rmm.svg'),
     url: '/docs/homelab/linux/install-and-setup-GLPI#remote-support-with-atera-and-splashtop',
   },
   {
     label: 'IT documentation',
+    searchTerm: 'Fumadocs',
     description: 'Step-by-step fixes and lab guides',
     logo: imageUrl('skills-logo/logo-documentation.svg'),
     url: '/docs',
@@ -124,6 +128,7 @@ export const MORE_SKILLS: TechDetails[] = [
   },
   {
     label: 'PC repair',
+    searchTerm: 'Hardware',
     description: 'Testing RAM after random restarts',
     logo: imageUrl('skills-logo/logo-pc-repair.png'),
     url: '/docs/homelab/hardware/workstation-memory-restarts',
@@ -174,12 +179,14 @@ export const MORE_SKILLS: TechDetails[] = [
   },
   {
     label: 'Bash',
+    searchTerm: 'Ubuntu',
     description: 'Ubuntu package and kernel updates',
     logo: imageUrl('skills-logo/logo-bash.svg'),
     url: '/docs/homelab/linux/update-ubuntu',
   },
   {
     label: 'Python',
+    searchTerm: 'backup scripts',
     description: 'Database and file backup scripts',
     logo: imageUrl('skills-logo/logo-python.svg'),
     url: '/docs/homelab/self-hosted/Bitwarden-Lite#backup-flows',

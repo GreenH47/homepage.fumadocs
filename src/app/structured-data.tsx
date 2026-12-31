@@ -1,6 +1,6 @@
 import type { getNoteDates } from '@/lib/note-dates';
 import { HERO_IMAGE, SITE_URL, SOCIAL_LINKS } from './homepage/data';
-import { previewPath } from './metadata';
+import { isCollection, previewPath } from './metadata';
 
 const author = { '@type': 'Person', name: 'Green Huang', url: SITE_URL };
 
@@ -47,7 +47,7 @@ export function NoteSchema({
   return (
     <JsonLd
       data={{
-        '@type': path === '/docs' ? 'CollectionPage' : 'Article',
+        '@type': isCollection(path) ? 'CollectionPage' : 'Article',
         url: new URL(path, SITE_URL).href,
         headline: title,
         description,

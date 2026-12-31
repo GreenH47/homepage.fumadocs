@@ -4,6 +4,10 @@ import { OPEN_GRAPH_IMAGE_URL, SITE_URL } from './homepage/data';
 
 export const previewSize = { width: 1200, height: 630 };
 
+export function isCollection(path: string) {
+  return path === '/docs' || path === '/docs/tags';
+}
+
 export function previewPath(path: string) {
   return `/og${path}.png`;
 }
@@ -30,7 +34,7 @@ export function pageMetadata(
     alternates: { canonical: path },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
     openGraph: {
-      ...(path.startsWith('/docs/')
+      ...(path.startsWith('/docs/') && !isCollection(path)
         ? {
             type: 'article',
             authors: [SITE_URL],

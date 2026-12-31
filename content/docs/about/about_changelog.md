@@ -3,6 +3,14 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## v5.1 · 2026-12-31 · Browse related notes
+
+- Select a skill name or project technology to search for related notes without leaving the homepage. Copy the link to share the same results. Skill descriptions and featured project titles still open the original guides.
+- Explore 19 tags and 105 keywords in [Browse tags and keywords](../tags.mdx). Type part of a topic or phrase to filter the list.
+- Select a tag below a note’s description to see all notes with that tag. The number shows how many notes you’ll find. Expand **Related searches** to search for a phrase without typing it.
+- The homepage and docs now share a footer with the Melbourne build time and a version link to the exact commit. **Back to top** and the previous and next note links are still available.
+- Searching for `RMM` now puts the [GLPI guide](../homelab/linux/install-and-setup-GLPI.md#remote-support-with-atera-and-splashtop) first. Automated checks cover shared search links, keyboard navigation and the footer on every public page.
+
 ## v5.0 · 2026-12-30 · Search by topic or symptom
 
 - Choose a tag in search to browse matching notes, then type to narrow the list. **All tags** searches the full public collection, including older notes without tags.

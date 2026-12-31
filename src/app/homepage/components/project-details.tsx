@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import { ExternalLink } from 'lucide-react';
+import { SearchLink } from '@/app/search-preset';
+import { topicSearch } from '@/lib/topics';
 
 import type { ProjectDetails as ProjectDetailsType } from '../types';
 import { mergeClasses } from '../utils';
@@ -50,7 +52,13 @@ const ProjectDetails = ({
         <p className="text-fd-muted-foreground">{description}</p>
         <div className="flex flex-wrap gap-2">
           {technologies.map((technology) => (
-            <Tag key={technology} label={technology} />
+            <SearchLink
+              key={technology}
+              preset={topicSearch(technology)}
+              className="rounded-xl underline-offset-4 hover:underline"
+            >
+              <Tag label={technology} />
+            </SearchLink>
           ))}
         </div>
         <a

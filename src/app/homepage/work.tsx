@@ -1,5 +1,8 @@
 import { ArrowRight, KeyRound, Server, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
+import { Fragment } from 'react';
+import { SearchLink } from '@/app/search-preset';
+import { topicSearch } from '@/lib/topics';
 import { PROJECTS } from './data';
 import ProjectDetails from './components/project-details';
 import Container from './components/container';
@@ -7,7 +10,7 @@ import Container from './components/container';
 const featuredNotes = [
   {
     icon: Server,
-    topic: 'Proxmox · cloud-init',
+    topics: ['Proxmox', 'cloud-init'],
     title: 'Automating Ubuntu VM setup',
     summary:
       'Use a Proxmox template to configure SSH keys, networking and package updates on first boot. Check that each new Ubuntu VM is ready to use.',
@@ -15,7 +18,7 @@ const featuredNotes = [
   },
   {
     icon: ShieldCheck,
-    topic: 'Microsoft 365 · Entra ID',
+    topics: ['Microsoft 365', 'Entra ID'],
     title: 'Securing a Microsoft 365 tenant',
     summary:
       'Check who can use admin tools, block automatic forwarding to external addresses and test sender warnings in Outlook.',
@@ -23,7 +26,7 @@ const featuredNotes = [
   },
   {
     icon: KeyRound,
-    topic: 'Docker · PostgreSQL',
+    topics: ['Docker', 'PostgreSQL'],
     title: 'Self-hosting Bitwarden Lite',
     summary:
       'Run a password manager on an ARM64 VPS with PostgreSQL on a private Docker network. Automate backups with n8n and test a restore.',
@@ -50,28 +53,40 @@ const WorkSection = () => {
         </div>
 
         <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
-          {featuredNotes.map(({ icon: Icon, topic, title, summary, href }) => (
-            <Link
+          {featuredNotes.map(({ icon: Icon, topics, title, summary, href }) => (
+            <article
               key={href}
-              href={href}
-              prefetch={false}
-              className="group rounded-xl border border-fd-border bg-fd-card p-5 shadow-sm transition-colors hover:border-emerald-600 focus-visible:outline-2 focus-visible:outline-offset-4 md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0 lg:p-6"
+              className="group relative rounded-xl border border-fd-border bg-fd-card p-5 shadow-sm transition-colors hover:border-emerald-600 md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0 lg:p-6"
             >
               <div className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
                 <Icon className="size-5 shrink-0" aria-hidden="true" />
-                {topic}
+                <div className="flex flex-wrap items-center gap-x-1.5">
+                  {topics.map((topic, index) => (
+                    <Fragment key={topic}>
+                      {index > 0 && <span aria-hidden="true">·</span>}
+                      <SearchLink
+                        preset={topicSearch(topic)}
+                        className="relative z-10 inline-flex min-h-7 items-center rounded-sm underline decoration-current/40 underline-offset-4 hover:decoration-current"
+                      >
+                        {topic}
+                      </SearchLink>
+                    </Fragment>
+                  ))}
+                </div>
                 <ArrowRight
                   className="ms-auto size-4 shrink-0 transition-transform motion-safe:group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </div>
               <h3 className="mt-4 text-lg font-semibold tracking-tight text-balance lg:text-xl">
-                {title}
+                <Link href={href} prefetch={false} className="rounded-sm after:absolute after:inset-0">
+                  {title}
+                </Link>
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-pretty text-fd-muted-foreground lg:text-base">
                 {summary}
               </p>
-            </Link>
+            </article>
           ))}
         </div>
       </div>

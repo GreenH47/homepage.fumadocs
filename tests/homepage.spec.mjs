@@ -25,36 +25,72 @@ test('work history, recommendations and skills work at both widths', async ({ pa
 
   const skills = page.locator('#Skills');
   await expect(skills.getByRole('listitem')).toHaveCount(8);
-  await expect(skills.getByRole('link')).toHaveCount(8);
+  await expect(skills.getByRole('link', { name: /related notes$/ })).toHaveCount(8);
+  await expect(skills.getByRole('link')).toHaveCount(16);
   await expect(skills.locator('a[href^="http"]')).toHaveCount(0);
   await skills.getByText('Show more skills').click();
   await expect(skills.getByRole('listitem')).toHaveCount(24);
-  await expect(skills.getByRole('link', { name: /^PC repair / })).toHaveAttribute(
+  await expect(skills.getByRole('link', { name: /related notes$/ })).toHaveCount(23);
+  await expect(skills.getByRole('link', { name: /Testing RAM/ })).toHaveAttribute(
     'href',
     '/docs/homelab/hardware/workstation-memory-restarts',
   );
-  await expect(skills.getByRole('link', { name: /^WordPress / })).toHaveAttribute(
+  await expect(skills.getByRole('link', { name: /Diagnosing failed media uploads/ })).toHaveAttribute(
     'href',
     '/docs/homelab/self-hosted/wordpress-upload-temp-storage',
   );
   await checkWidth(page);
   await skills.getByText('Show fewer skills').click();
   await expect(skills.getByRole('listitem')).toHaveCount(8);
-  await skills.getByRole('link', { name: /^Windows Domain sign-in/ }).click();
+  await skills.getByRole('link', { name: /^Domain sign-in/ }).click();
   await expect(page).toHaveURL(/windows_lab#join-win-11-to-ad$/);
   await expect(page.locator('#join-win-11-to-ad')).toBeInViewport();
   await checkWidth(page);
 });
 
-test('Networking opens the outage guide and links to the Wi-Fi checks', async ({ page }) => {
-  const networking = page.locator('#Skills').getByRole('link', { name: /^Networking / });
-  await expect(networking).toContainText('Troubleshooting wired and Wi-Fi outages');
+test('Networking finds related notes and keeps a direct link to the Wi-Fi checks', async ({ page }) => {
+  const skills = page.locator('#Skills');
+  const networking = skills.getByRole('link', { name: 'Networking related notes' });
+  await expect(networking).toHaveAttribute('href', '/docs/tags?tag=Networking');
   await networking.click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('combobox', { name: 'Filter by tag' })).toHaveValue('Networking');
+  await expect(dialog.getByRole('listbox')).toContainText('Trace a network outage');
+  await expect(dialog.getByRole('listbox')).toContainText('VoIP');
+  await page.keyboard.press('Escape');
+  await expect(networking).toBeFocused();
+  await expect(page).toHaveURL('/');
+  await skills.getByRole('link', { name: 'Troubleshooting wired and Wi-Fi outages' }).click();
   await expect(page).toHaveURL(/\/docs\/homelab\/networking\/office-network-outages-and-wifi$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Trace a network outage');
   await page.getByRole('link', { name: 'Compare wired and wireless transfers' }).click();
   await expect(page.locator('#measure-the-wireless-path-separately')).toBeInViewport();
   await checkWidth(page);
+});
+
+test('project topics open the same search in place and from a shared link', async ({ page }) => {
+  const projects = page.locator('#projects');
+  const dialog = page.getByRole('dialog');
+  const input = dialog.getByRole('combobox', { name: 'Search', exact: true });
+  const results = dialog.getByRole('listbox');
+  const cloud = projects.getByRole('link', { name: 'cloud-init related notes' });
+  await expect(cloud).toHaveAttribute('href', '/docs/tags?query=cloud-init');
+  const shared = await cloud.getAttribute('href');
+  const docker = await projects.getByRole('link', { name: 'Docker related notes' }).getAttribute('href');
+  await cloud.click();
+  await expect(input).toHaveValue('cloud-init');
+  await expect(results).toContainText('Provision Proxmox VMs');
+  await expect(page).toHaveURL('/');
+  await page.keyboard.press('Escape');
+  await expect(cloud).toBeFocused();
+  await page.goto(shared, { waitUntil: 'domcontentloaded' });
+  await expect(input).toHaveValue('cloud-init');
+  await expect(results).toContainText('Provision Proxmox VMs');
+  await page.goto(docker, { waitUntil: 'domcontentloaded' });
+  await expect(dialog.getByRole('combobox', { name: 'Filter by tag' })).toHaveValue('Docker');
+  await expect(results).toContainText('Bitwarden Lite');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('textbox', { name: 'Filter tags and keywords' })).toBeVisible();
 });
 
 test('search opens from the header and navigates to the tenant guide', async ({ page, isMobile }) => {

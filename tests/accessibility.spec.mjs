@@ -41,6 +41,14 @@ test('skip navigation and open the extra skills using the keyboard', async ({ pa
   await expect(remoteSupport).toBeInViewport();
   await checkAccessibility(page);
   await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('combobox', { name: 'Search' })).toHaveValue('remote support');
+  await expect(dialog.getByRole('listbox')).toContainText('GLPI');
+  await page.keyboard.press('Escape');
+  await expect(remoteSupport).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(skills.getByRole('link', { name: /^Remote support with Atera/ })).toBeFocused();
+  await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/install-and-setup-GLPI#remote-support-with-atera-and-splashtop$/);
   await expect(page.getByRole('heading', { name: /Remote support with Atera/ })).toBeInViewport();
 });
@@ -53,4 +61,27 @@ test('skip the docs sidebar and reach the note in dark mode', async ({ page }) =
   await skipNavigation(page, page.locator('#nd-page'));
   await expect(page.locator('html')).toHaveClass(/\bdark\b/);
   await checkAccessibility(page);
+});
+
+test('browse the topic directory with the keyboard', async ({ page }) => {
+  await page.goto('/docs/tags', { waitUntil: 'domcontentloaded' });
+  await checkAccessibility(page);
+  const filter = page.getByRole('textbox', { name: 'Filter tags and keywords' });
+  await filter.fill('no matching topic');
+  await expect(page.getByText(/No matching tags or keywords/)).toBeVisible();
+  await filter.press('Tab');
+  const clear = page.getByRole('button', { name: 'Clear filter' });
+  await expect(clear).toBeFocused();
+  await clear.press('Enter');
+  await expect(filter).toBeFocused();
+  await expect(filter).toHaveValue('');
+  await filter.fill('VAULT REC');
+  await expect(page.locator('#tag-list')).toBeHidden();
+  const keyword = page.getByRole('button', { name: 'vault recovery' });
+  await keyword.press('Enter');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('combobox', { name: 'Search' })).toHaveValue('vault recovery');
+  await expect(dialog.getByRole('listbox')).toContainText('Bitwarden Lite');
+  await page.keyboard.press('Escape');
+  await expect(keyword).toBeFocused();
 });

@@ -11,6 +11,7 @@ export type TechDetails = {
   label: string;
   description: string;
   url?: string;
+  searchTerm?: string;
   invertInDarkMode?: boolean;
 };
 

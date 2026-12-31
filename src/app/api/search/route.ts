@@ -1,4 +1,5 @@
 import { getPublishedPages, source } from '@/lib/source';
+import { expandQuery, tagKey } from '@/lib/search-terms';
 import { PORTFOLIO_LINKS } from '@/lib/portfolio';
 import type { SortedResult } from 'fumadocs-core/search';
 import { createFromSource } from 'fumadocs-core/search/server';
@@ -18,10 +19,6 @@ const notes = getPublishedPages().map(({ url, data }) => {
   const phrases = keywords.map((tokens) => tokens.join(' '));
   return { page, tags, topics, keywords, phrases, title, labels };
 });
-
-function tagKey(tag: string) {
-  return expandQuery(tag).toLowerCase();
-}
 
 // Compare the original query before the support-question rewrites. Exact
 // title, keyword and tag matches outrank even the strongest partial title.
@@ -119,32 +116,6 @@ function supportQuery(query: string) {
   }
 
   return query;
-}
-
-function expandQuery(query: string) {
-  return query
-    .trim()
-    .normalize('NFKC')
-    .replace(/\s+/g, ' ')
-    .replace(/[‐‑‒–—]/g, '-')
-    .replace(/^how (?:to|do i|can i) (?=\S)/i, '')
-    .replace(/\bcloud[\s-]?init\b/gi, 'cloud-init')
-    .replace(/\bbit[\s-]?warden\b/gi, 'Bitwarden')
-    .replace(/\bpower[\s-]?shell\b/gi, 'PowerShell')
-    .replace(/\bpostgres\b/gi, 'PostgreSQL')
-    .replace(/\bexo\b/gi, 'Exchange Online')
-    .replace(/\bazure ad\b/gi, 'Entra ID')
-    .replace(/\bvirtual machines?\b/gi, 'VM')
-    .replace(/\bwin(?:dows)?\s*(10|11)\b/gi, 'Windows $1')
-    .replace(/\bWindows (10|11) (?:to (?:a )?)?domain\b/gi, 'Windows $1 Active Directory')
-    .replace(/\bwi[\s-]?fi\b/gi, 'Wi-Fi')
-    .replace(/\b(?:oof|ooo)\b/gi, 'out of office')
-    .replace(/\b(?:ms?|microsoft|office|o)\s?365\b/gi, 'Microsoft 365')
-    .replace(/\bad\b/gi, 'Active Directory')
-    .replace(/\bk8s\b/gi, 'Kubernetes')
-    .replace(/\bpve\b/gi, 'Proxmox VE')
-    .replace(/\bpbs\b/gi, 'Proxmox Backup Server')
-    .replace(/\bsc\s?300\b/gi, 'SC-300');
 }
 
 function words(text: string): string[] {
@@ -254,7 +225,8 @@ export async function GET(request: Request) {
       .filter((note) => tags.every((tag) => note.tags.includes(tag)))
       .map((note) => note.page)
       .sort((a, b) => a.content.localeCompare(b.content, 'en'));
-    return Response.json(matches.slice(0, limit));
+    // Tag counts promise the full list when browsing without a query.
+    return Response.json(params.has('limit') ? matches.slice(0, limit) : matches);
   }
   if (!terms.length) return Response.json([]);
 

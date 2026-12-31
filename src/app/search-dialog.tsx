@@ -13,7 +13,8 @@ import {
   SearchDialogOverlay,
 } from 'fumadocs-ui/components/dialog/search';
 import type { DefaultSearchDialogProps } from 'fumadocs-ui/components/dialog/search-default';
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
+import { usePendingSearch } from './search-preset';
 
 const shortcuts = PORTFOLIO_LINKS.map(({ label, url }) => ({
   type: 'page' as const,
@@ -29,16 +30,22 @@ export default function NoteSearch({
   tags,
 }: DefaultSearchDialogProps) {
   const [tag, setTag] = useState('');
+  const pending = usePendingSearch();
   const search = useFetchSearch({ tag, allowEmpty: Boolean(tag) });
   const { onSearchChange } = search;
 
   // Ctrl+K can close the provider directly, bypassing the dialog's close event.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) {
       setTag('');
       onSearchChange('');
+    } else if (pending.current) {
+      const preset = pending.current;
+      pending.current = null;
+      setTag('tag' in preset ? preset.tag : '');
+      onSearchChange('query' in preset ? preset.query : '');
     }
-  }, [open, onSearchChange]);
+  }, [open, onSearchChange, pending]);
 
   return (
     <SearchDialog

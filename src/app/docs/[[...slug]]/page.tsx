@@ -1,6 +1,8 @@
 import { isWorkNote, source } from '@/lib/source';
 import { NoteActions } from '@/app/docs/note-actions';
 import { NoteDates } from '@/app/docs/note-dates';
+import { NoteTopics } from '@/app/docs/note-topics';
+import Footer from '@/app/homepage/footer';
 import { getNoteDates } from '@/lib/note-dates';
 import { pageMetadata } from '@/app/metadata';
 import { NoteSchema } from '@/app/structured-data';
@@ -24,7 +26,13 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
   const { body: MDXContent, toc } = await page.data.load();
 
   return (
-    <DocsPage toc={toc} full={page.data.full} tabIndex={-1} className="scroll-mt-28">
+    <DocsPage
+      toc={toc}
+      full={page.data.full}
+      tabIndex={-1}
+      className="scroll-mt-28"
+      footer={{ children: <Footer /> }}
+    >
       {!local && (
         <NoteSchema
           path={page.url}
@@ -40,10 +48,13 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
         <DocsDescription className="mt-3 mb-0 text-base leading-relaxed text-pretty md:text-lg">
           {page.data.description}
         </DocsDescription>
-        <div className="mt-3 flex items-center gap-3">
-          <NoteDates path={page.path} />
-          <NoteActions path={page.path} url={page.url} />
-        </div>
+        {page.url !== '/docs/tags' && (
+          <div className="mt-3 flex items-center gap-3">
+            <NoteDates path={page.path} />
+            <NoteActions path={page.path} url={page.url} />
+          </div>
+        )}
+        {!local && <NoteTopics names={page.data.tags} phrases={page.data.keywords} />}
       </header>
       <DocsBody>
         <MDXContent
@@ -53,12 +64,12 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
           })}
         />
       </DocsBody>
-      <footer className="mt-4 flex justify-end border-t pt-2 text-sm font-medium text-fd-muted-foreground">
+      <div className="mt-4 flex justify-end border-t pt-2 text-sm font-medium text-fd-muted-foreground">
         <a href="#nd-page" className="inline-flex min-h-11 items-center gap-2 hover:text-fd-foreground">
           Back to top
           <ArrowUp aria-hidden="true" size={16} />
         </a>
-      </footer>
+      </div>
     </DocsPage>
   );
 }

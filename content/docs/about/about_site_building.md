@@ -55,7 +55,11 @@ keywords: ["employee leaving", "mailbox full", "transfer group ownership"]
 
 Reuse an existing tag where possible. Each list accepts non-empty strings and rejects duplicates. Keep each tag free of commas. The API uses commas to combine filters, so `/api/search?tag=Docker,Backups` lists notes with both tags.
 
-Choose a tag in the search dialog. Leave the search box empty to browse the tagged notes or type a phrase to narrow the list. **All tags** includes notes without tags. Only published notes contribute tags and results.
+Tags appear below the note description with a count of matching public notes. Select a tag to open the search dialog. Leave the search box empty to browse the tagged notes or type a phrase to narrow the list. Choose **All tags** in the dialog to include notes without tags.
+
+Expand **Related searches** to try a keyword. Each keyword opens a new search across all public notes. The [tag and keyword directory](../tags.mdx) reads the same front matter, so adding a topic to a published note also adds it to the directory.
+
+On the homepage, skill names and project technologies open search in place. Copy a link to share the same search, such as `/docs/tags?tag=Networking` or `/docs/tags?query=cloud-init`. The skill description or featured project title opens the guide directly, including any section anchor.
 
 ### Keep work notes local
 
@@ -180,11 +184,13 @@ pnpm sync:images
 | `skills.tsx` | Shows what each of eight IT support skills is used for and links to the relevant notes. **Show more skills** reveals the remaining skills. |
 | `social-icons.tsx` | Renders the same set of links in the introduction and contact section. |
 | `contact.tsx` | Displays the email address as a `mailto:` link and includes a copy button. |
-| `footer.tsx` | Shows the Melbourne build time and links the version number to the exact commit on GitHub. |
+| `footer.tsx` | Shows the Melbourne build time and version on the homepage and below the previous and next links on docs pages. |
 
-The sections render on the server. Only `components/copy-email-button.tsx` needs client-side JavaScript to write to the clipboard and show feedback. Headings, paragraphs and links use standard HTML.
+The homepage looks for a matching public tag and falls back to a text search. Set `searchTerm` in a skill’s `data.ts` entry when the guide uses different wording. For example, **RMM** searches for `remote support`.
 
-Select the version in the homepage footer to open the commit used for that build. [`src/lib/site-version.mjs`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/lib/site-version.mjs) uses a release tag such as `v5.0` when it points to that commit. For an untagged commit, it reads the first version heading in the [changelog](./about_changelog.md).
+The sections render on the server. Headings, paragraphs and links use standard HTML. In the browser, `SearchLink` opens related notes in the search dialog, and `components/copy-email-button.tsx` copies the email address to the clipboard and shows feedback.
+
+Select the version in the shared footer to open the commit used for that build. [`src/lib/site-version.mjs`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/lib/site-version.mjs) uses a release tag such as `v5.0` when it points to that commit. For an untagged commit, it reads the first version heading in the [changelog](./about_changelog.md).
 
 For a local build, `next.config.mjs` reads the current commit from Git and flags changes to tracked files. Docker excludes `.git`, so GitHub Actions supplies the full commit ID through `BUILD_COMMIT` and the label through `BUILD_VERSION`. If the commit ID is unavailable, the version appears as plain text.
 

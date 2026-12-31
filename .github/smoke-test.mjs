@@ -154,7 +154,8 @@ function checkPortfolio(html, paths) {
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
     if (href.startsWith('#')) assert(html.includes(`id="${href.slice(1)}"`), href);
     if (href.startsWith('/docs/')) {
-      const [path, anchor] = href.split('#');
+      const { pathname: path, hash } = new URL(href, origin);
+      const anchor = hash.slice(1);
       assert(paths.includes(path), `Portfolio link missing from sitemap: ${href}`);
       if (anchor) {
         if (!anchors.has(path)) anchors.set(path, new Set());
@@ -170,9 +171,23 @@ function checkPortfolio(html, paths) {
   ]) {
     assert(projects?.includes(`href="${path}"`), `Missing featured note: ${path}`);
   }
+  return anchors;
+}
 
+async function checkRelatedNotes(html) {
+  const links = new Set(Array.from(html.matchAll(/<a\b[^>]*\shref="(\/docs\/tags\?[^"]+)"/g), ([, href]) => href));
+  assert(links.size, 'Missing homepage searches');
+  for (const href of links) {
+    const params = new URL(href, origin).searchParams;
+    const results = await search(params.get('query') ?? '', 1, params.get('tag'));
+    assert(results[0]?.url.startsWith('/docs/') && !isLocalNote(results[0].url), href);
+  }
+  console.log(`${links.size} homepage searches returned public notes`);
+}
+
+function checkFooter(html, path) {
   const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
-  assert(footer, 'Missing homepage footer');
+  assert(footer, `Missing footer on ${path}`);
   const builtAt = footer.match(/<time\b[^>]*dateTime="([^"]+)"/i)?.[1];
   assert(Number.isFinite(Date.parse(builtAt)), 'Missing or invalid build date');
   const commit = process.env.EXPECTED_COMMIT;
@@ -184,7 +199,6 @@ function checkPortfolio(html, paths) {
     assert.equal(link?.[1], url, 'Footer links to the wrong commit');
     assert.equal(link?.[2], version, 'Incorrect release version in footer');
   }
-  return anchors;
 }
 
 async function checkImageOptimisation(html) {
@@ -226,7 +240,7 @@ for (const path of ['/docs', '/robots.txt', '/sitemap.xml']) {
     const paths = urls.map((url) => url.pathname);
     assert(urls.every((url) => url.origin === 'https://greenhuang.com'));
     assert.equal(new Set(paths).size, paths.length, 'Duplicate sitemap paths');
-    assert(paths.includes('/') && paths.includes('/docs'));
+    assert(paths.includes('/') && paths.includes('/docs') && paths.includes('/docs/tags'));
     assert(!paths.some((path) => isLocalNote(path) || path.endsWith('.draft')), 'Local note or draft in sitemap');
     assert(paths.some((p) => p.startsWith('/docs/')));
 
@@ -239,8 +253,10 @@ for (const path of ['/docs', '/robots.txt', '/sitemap.xml']) {
       });
       assert.equal(page.status, 200, url.pathname);
       const html = await page.text();
+      checkFooter(html, url.pathname);
       if (url.pathname === '/') {
         anchors = checkPortfolio(html, paths);
+        await checkRelatedNotes(html);
         await checkImageOptimisation(html);
       }
       for (const anchor of anchors.get(url.pathname) ?? []) {
