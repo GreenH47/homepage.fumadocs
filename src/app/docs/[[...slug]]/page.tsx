@@ -12,6 +12,10 @@ import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/mdx-components';
 import { ArrowUp } from 'lucide-react';
 
+// Every local and published note has a static route. Send unknown slugs to
+// the same pre-rendered 404 as other missing URLs, even without JavaScript.
+export const dynamicParams = false;
+
 function getDoc(slug?: string[]) {
   const page = source.getPage(slug);
   if (!page) notFound();

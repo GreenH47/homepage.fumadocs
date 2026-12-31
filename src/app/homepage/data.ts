@@ -1,4 +1,4 @@
-import { PhoneCall } from 'lucide-react';
+import { BookOpen, House, Mail, Monitor, PhoneCall, Tags, WifiOff } from 'lucide-react';
 import type { ExperienceDetails, ProjectDetails, TechDetails, TestimonialDetails } from './types';
 import { RESUME_URL, S3_URL } from '@/lib/portfolio';
 
@@ -16,7 +16,9 @@ function thumbnail(path: string) {
   return sizedImage(path, 96, 96);
 }
 
-// Shared site URLs
+// Shared site labels and URLs
+export const SITE_NAME = 'Green Huang';
+export const SKIP_TO_CONTENT = 'Skip to content';
 export const SITE_URL = 'https://greenhuang.com';
 export const FAVICON_URL = `${S3_URL}/favicon.ico`;
 export const OPEN_GRAPH_IMAGE_URL = `${S3_URL}/green-opengraph.png`;
@@ -30,14 +32,64 @@ export const HERO_IMAGE = sizedImage('green-full-pose.jpg?v=20261227', 1024, 153
 export const ABOUT_IMAGE = sizedImage('green-pose.jpg?v=20261227', 1024, 1536);
 export const WECHAT_ICON_URL = imageUrl('logos/wechat.svg?v=20261227');
 
+export const BLOG_LINK = { text: 'Blog', url: '/docs', active: 'nested-url', on: 'nav' } as const;
 export const HOME_LINKS = [
-  { text: 'Blog', url: '/docs', active: 'nested-url' as const, on: 'nav' as const },
+  BLOG_LINK,
   { text: 'About', url: '#about' },
   { text: 'Employment', url: '#employment' },
   { text: 'Projects', url: '#projects' },
   { text: 'Resume', url: RESUME_URL },
   { text: 'Contact', url: '#contact' },
 ];
+
+export const FOOTER_TEXT = {
+  credit: 'Blog powered by',
+  framework: 'Fumadocs',
+  built: 'Built',
+  version: 'Version',
+  commit: 'Commit',
+  localChanges: '+ local changes',
+  commitTitle: (sha: string) => `View commit ${sha} on GitHub`,
+};
+
+// The 404 shortcuts and the homepage skills open the same guides.
+const networkNote = '/docs/homelab/networking/office-network-outages-and-wifi';
+const restartNote = '/docs/homelab/hardware/workstation-memory-restarts';
+const tagDirectory = '/docs/tags';
+
+// 404 page. The order of links and tags here is their display order.
+export const NOT_FOUND_PAGE = {
+  title: `404 · Page not found | ${SITE_NAME}`,
+  status: 'HTTP 404',
+  heading: 'Page not found',
+  description:
+    'The cat swears that cable was already unplugged. Try searching my lab notes for a topic or symptom.',
+  image: {
+    ...sizedImage('server-cat.svg', 500, 370),
+    alt: 'A ginger cat napping on a homelab server beside an unplugged network cable',
+  },
+  search: {
+    action: tagDirectory,
+    prompt: 'Search lab notes',
+    submitLabel: 'Search',
+  },
+  navigationLabel: 'Find another page',
+  links: [
+    { href: '/', label: 'Home', icon: House },
+    { href: BLOG_LINK.url, label: 'Lab notes', icon: BookOpen },
+    { href: tagDirectory, label: 'Browse tags', icon: Tags },
+  ],
+  tagsHeading: 'IT fixes for 2 am',
+  tags: [
+    { label: 'No internet or Wi-Fi', href: networkNote, icon: WifiOff },
+    {
+      label: 'Missing Outlook email',
+      href: '/docs/M365/exchange-mail-delivery-and-replies',
+      icon: Mail,
+    },
+    { label: 'PC keeps restarting', href: restartNote, icon: Monitor },
+  ],
+};
 
 export const CONTACT_EMAIL = 'inbox@greenhuang.com';
 export const EMAIL_URL = `mailto:${CONTACT_EMAIL}`;
@@ -75,7 +127,7 @@ export const SUPPORT_SKILLS: TechDetails[] = [
     label: 'Networking',
     description: 'Troubleshooting wired and Wi-Fi outages',
     logo: imageUrl('skills-logo/logo-networking.svg'),
-    url: '/docs/homelab/networking/office-network-outages-and-wifi',
+    url: networkNote,
   },
   {
     label: 'Windows Server',
@@ -131,7 +183,7 @@ export const MORE_SKILLS: TechDetails[] = [
     searchTerm: 'Hardware',
     description: 'Testing RAM after random restarts',
     logo: imageUrl('skills-logo/logo-pc-repair.png'),
-    url: '/docs/homelab/hardware/workstation-memory-restarts',
+    url: restartNote,
   },
   {
     label: 'Linux',

@@ -10,6 +10,7 @@ Thumbs.db
 /content/docs/worknotes/
 /content/docs/test/
 /content/docs/img/
+/content/site/img/
 
 # Dependencies
 node_modules/

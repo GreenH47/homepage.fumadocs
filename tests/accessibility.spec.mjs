@@ -63,6 +63,32 @@ test('skip the docs sidebar and reach the note in dark mode', async ({ page }) =
   await checkAccessibility(page);
 });
 
+test('recover from a broken link with keyboard search', async ({ page, isMobile }) => {
+  const path = isMobile ? '/docs/homelab/missing-note' : '/missing-page';
+  await page.emulateMedia({ colorScheme: isMobile ? 'dark' : 'light' });
+  const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
+  expect(response.status()).toBe(404);
+  const content = page.locator('#missing-page');
+  await skipNavigation(page, content);
+  await expect(page).toHaveTitle(/404.*Green Huang/);
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/);
+  await checkAccessibility(page);
+
+  await page.keyboard.press('Tab');
+  const input = content.getByRole('searchbox');
+  await expect(input).toHaveAccessibleName(/\S/);
+  await expect(input).toBeFocused();
+  await input.fill('no internet');
+  await input.press('Enter');
+  const dialog = page.getByRole('dialog');
+  const query = dialog.getByRole('combobox', { name: 'Search', exact: true });
+  await expect(query).toHaveValue('no internet');
+  await expect(dialog.getByRole('listbox').getByRole('option').first()).toContainText('Trace a network outage');
+  await query.press('Enter');
+  await expect(page).toHaveURL(/\/office-network-outages-and-wifi$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Trace a network outage');
+});
+
 test('browse the topic directory with the keyboard', async ({ page }) => {
   await page.goto('/docs/tags', { waitUntil: 'domcontentloaded' });
   await checkAccessibility(page);

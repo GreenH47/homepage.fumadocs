@@ -1,4 +1,4 @@
-import { FUMADOCS_URL, REPOSITORY_URL } from './data';
+import { FOOTER_TEXT as text, FUMADOCS_URL, REPOSITORY_URL, SITE_NAME } from './data';
 
 const builtAt = new Date(process.env.SITE_BUILT_AT!);
 const [commit, dirty] = (process.env.SITE_REVISION ?? '').split('-');
@@ -19,38 +19,38 @@ export default function Footer() {
   return (
     <footer className="w-full px-4 py-6 text-center text-fd-muted-foreground">
       <p className="flex flex-col items-center justify-center gap-1 sm:flex-row sm:gap-2">
-        <span>© {builtAt.toLocaleDateString('en-AU', { timeZone, year: 'numeric' })} Green Huang</span>
+        <span>© {builtAt.toLocaleDateString('en-AU', { timeZone, year: 'numeric' })} {SITE_NAME}</span>
         <span aria-hidden="true" className="hidden sm:inline">|</span>
         <span>
-          Blog powered by{' '}
+          {text.credit}{' '}
           <a
             href={FUMADOCS_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-4 hover:text-fd-foreground"
           >
-            Fumadocs
+            {text.framework}
           </a>
         </span>
       </p>
       <p className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
         <span>
-          Built <time dateTime={builtAt.toISOString()}>{buildDate.format(builtAt)}</time>
+          {text.built} <time dateTime={builtAt.toISOString()}>{buildDate.format(builtAt)}</time>
         </span>
         {commit ? (
           <span>
-            {version ? 'Version' : 'Commit'}{' '}
+            {version ? text.version : text.commit}{' '}
             <a
               href={`${REPOSITORY_URL}/commit/${commit}`}
-              title={`View commit ${commit} on GitHub`}
+              title={text.commitTitle(commit)}
               className="font-mono underline underline-offset-4 hover:text-fd-foreground"
             >
               {version || commit.slice(0, 7)}
             </a>
-            {dirty && ' + local changes'}
+            {dirty && ` ${text.localChanges}`}
           </span>
         ) : (
-          version && <span>Version {version}</span>
+          version && <span>{text.version} {version}</span>
         )}
       </p>
     </footer>

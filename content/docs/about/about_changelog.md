@@ -10,6 +10,10 @@ description: Dated changes to Green Huang’s homepage and blog, from MkDocs on 
 - Select a tag below a note’s description to see all notes with that tag. The number shows how many notes you’ll find. Expand **Related searches** to search for a phrase without typing it.
 - The homepage and docs now share a footer with the Melbourne build time and a version link to the exact commit. **Back to top** and the previous and next note links are still available.
 - Searching for `RMM` now puts the [GLPI guide](../homelab/linux/install-and-setup-GLPI.md#remote-support-with-atera-and-splashtop) first. Automated checks cover shared search links, keyboard navigation and the footer on every public page.
+- Broken links across the site now return a [custom 404 page](./about_site_building.md#edit-the-404-page) with the server cat and a search box. Even with JavaScript off, readers can jump straight to the guides for [Wi-Fi outages](../homelab/networking/office-network-outages-and-wifi.md), [missing Outlook mail](../M365/exchange-mail-delivery-and-replies.md) and [PC restarts](../homelab/hardware/workstation-memory-restarts.md).
+- The 404 page loads its illustration directly from S3. Its text, search labels, links and shortcuts now live in `NOT_FOUND_PAGE` in `src/app/homepage/data.ts`, alongside the shared footer labels. Browser tests cover keyboard search and the links on desktop and mobile.
+- Updated the maintenance instructions to record every change here, document significant features in the [site-building guide](./about_site_building.md) and manage text and image URLs outside the docs in `src/app/homepage/data.ts`.
+- New notes get a [tag and keyword review](./about_site_building.md#help-readers-find-a-note). Docs and other pages have separate [folders for manual image uploads](./about_site_building.md#prepare-images-for-manual-upload). Git and Docker ignore both folders.
 
 ## v5.0 · 2026-12-30 · Search by topic or symptom
 

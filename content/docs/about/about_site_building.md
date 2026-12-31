@@ -42,7 +42,7 @@ Visit [localhost:3000](http://localhost:3000) to check the built site. Run `pnpm
 
 ### Help readers find a note
 
-Use optional `tags` for topics that readers can browse and `keywords` for phrases they might type. For example, a reader who searches for `employee leaving` can find the [offboarding guide](../M365/m365-user-handover-and-mailbox-storage.md) without knowing its title.
+Give each new note `tags` for topics that readers can browse and `keywords` for phrases they might type. Check both lists when importing a note. Older notes without either field still build. For example, a reader who searches for `employee leaving` can find the [offboarding guide](../M365/m365-user-handover-and-mailbox-storage.md) without knowing its title.
 
 ```yaml
 ---
@@ -159,6 +159,17 @@ CI checks out the full history and generates the file before Docker copies the s
 
 The `getNoteDates()` function in [`src/lib/note-dates.ts`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/lib/note-dates.ts) looks up both hashes in `commits`. [`NoteDates`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/app/docs/note-dates.tsx) shows the dates in Melbourne time. Hover over a date to see the time or select it to view the commit on GitHub. The **Open** menu stays available even if a note has no dates.
 
+### Prepare images for manual upload
+
+Keep the original files in the local folder for their page type. Create the folder if it is missing after cloning the repository. Git and Docker ignore both folders, so these files stay on your machine.
+
+| Image use | Local folder | S3 URL prefix |
+| --- | --- | --- |
+| Docs and screenshots | `content/docs/img/` | `https://s3.greenhuang.com/docs/` |
+| Homepage, 404 and other pages | `content/site/img/` | `https://s3.greenhuang.com/public/images/` |
+
+Upload each image manually, keeping the filename and any subfolders below the local folder. For example, `content/site/img/server-cat.svg` maps to `https://s3.greenhuang.com/public/images/server-cat.svg`. Open the final URL to verify the upload. Use that URL in the note or pass the relative path to `sizedImage` or `imageUrl` in `src/app/homepage/data.ts` for other pages.
+
 ### Responsive screenshots
 
 I use standard Markdown image syntax so the notes stay portable. After adding or removing screenshots, I run the following command from the project root.
@@ -194,7 +205,17 @@ Select the version in the shared footer to open the commit used for that build. 
 
 For a local build, `next.config.mjs` reads the current commit from Git and flags changes to tracked files. Docker excludes `.git`, so GitHub Actions supplies the full commit ID through `BUILD_COMMIT` and the label through `BUILD_VERSION`. If the commit ID is unavailable, the version appears as plain text.
 
+### Edit the 404 page
+
+Missing pages and unknown docs URLs return HTTP 404. `src/app/not-found.tsx` loads the layout from `src/app/missing-page.tsx` only when needed. The server renders the navigation and troubleshooting links so readers can follow them even with JavaScript disabled.
+
+Edit `NOT_FOUND_PAGE` in `src/app/homepage/data.ts` to change the title, message, search labels and server cat illustration. The `image` entry sets the S3 filename, dimensions and alt text. Reorder `links` to change the navigation and `tags` to change the troubleshooting shortcuts. Each shortcut has a label, destination and icon. The shared footer labels live in `FOOTER_TEXT`.
+
+To check the page locally, open `/404` and `/docs/missing-note`. Confirm that both return status 404 and show the same page. Submit a symptom in the search box to open the usual search dialog, then check that each shortcut opens its intended guide.
+
 ## Shared links and images
+
+For pages outside the docs, keep user-facing text and image URLs in `src/app/homepage/data.ts`. Docs authors can continue to write the text and image links in the Markdown or MDX file for each note.
 
 The **Resume** link in the navigation and **Download Resume** in the introduction open [the same PDF](https://s3.greenhuang.com/GreenHuang-IT-Support.pdf). Both read `RESUME_URL` from `src/lib/portfolio.ts`. The search dialog imports its shortcuts from that small file, so the browser can load them without the homepage image definitions. I keep the GitHub, contact and footer links in `src/app/homepage/data.ts`.
 

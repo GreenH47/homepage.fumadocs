@@ -2,6 +2,7 @@ import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { pageMetadata } from './metadata';
 import { ProfileSchema } from './structured-data';
 import { homeLinks, MobileBlogLink } from './layout.config';
+import { SITE_NAME, SKIP_TO_CONTENT } from './homepage/data';
 import HeroSection from './homepage/hero';
 import AboutMeSection from './homepage/about-me';
 import ExperienceSection from './homepage/experiences';
@@ -24,10 +25,10 @@ export default function HomePage() {
         href="#hero"
         className="fixed start-2 top-2 z-50 rounded-lg bg-fd-primary px-4 py-3 text-fd-primary-foreground shadow-lg not-focus-visible:sr-only"
       >
-        Skip to content
+        {SKIP_TO_CONTENT}
       </a>
       <HomeLayout
-        nav={{ title: 'Green Huang', children: <MobileBlogLink className="sm:hidden" /> }}
+        nav={{ title: SITE_NAME, children: <MobileBlogLink className="sm:hidden" /> }}
         links={homeLinks}
         themeSwitch={{ mode: 'light-dark-system' }}
       >
