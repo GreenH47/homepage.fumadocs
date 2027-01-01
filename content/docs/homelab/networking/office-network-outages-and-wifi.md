@@ -2,7 +2,7 @@
 title: Trace a network outage through a PoE switch and Wi-Fi uplink
 description: Use a local printer and a file transfer to find out whether an outage affects a switch, a Wi-Fi uplink or the internet connection.
 tags: [Networking, Troubleshooting]
-keywords: ["networking", "no internet", "slow wireless", "switch failure", "wifi keeps dropping", "wired devices offline"]
+keywords: ["networking", "no internet", "slow wireless", "switch failure", "wifi keeps dropping", "wired devices offline", "POS", "POS printer offline", "point of sale"]
 ---
 
 When the internet appears to be down, try a task that stays on the local network. Can a wired computer still print to a nearby printer? Comparing that result with access to an external page helps narrow down which part of the connection has failed.

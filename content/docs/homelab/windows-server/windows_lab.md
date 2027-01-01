@@ -4,7 +4,8 @@ description: Set up a domain, shared folders and printing, then check Group Poli
 tags: [Windows, Active Directory]
 keywords: ["windows server", "domain lab", "join windows 11", "gpo results"]
 ---
-[IT: Entry Level Helpdesk (Installing Virtualbox and Server 2016) New Techs Part 1 - YouTube](https://www.youtube.com/watch?v=h7XwFtM938I&list=PLdh13bXVc6-k_u2RPqYAp8R8HtYT_ONht)  
+[IT: Entry Level Helpdesk (Installing Virtualbox and Server 2016) New Techs Part 1 - YouTube](https://www.youtube.com/watch?v=h7XwFtM938I&list=PLdh13bXVc6-k_u2RPqYAp8R8HtYT_ONht)
+
 [GitHub - massgravel/Microsoft-Activation-Scripts: Open-source Windows and Office activator featuring HWID, Ohook, TSforge, KMS38, and Online KMS activation methods, along with advanced troubleshooting.](https://github.com/massgravel/Microsoft-Activation-Scripts)   
 
 [GitHub - abbodi1406/KMS\_VL\_ALL\_AIO: Smart Activation Script](https://github.com/abbodi1406/KMS_VL_ALL_AIO)  
@@ -27,7 +28,9 @@ password(all account is the same): 123qwe!@#QWE
 
 ## install winserver 2022
 [Windows Server 2022 | Microsoft Evaluation Center](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022?utm_source=chatgpt.com)   
-[Activate Windows Server 2022 Datacenter using DISM | How to activate Windows Server 2022 for Free - YouTube](https://www.youtube.com/watch?v=y4oQvkWH9IU)  
+
+[Activate Windows Server 2022 Datacenter using DISM | How to activate Windows Server 2022 for Free - YouTube](https://www.youtube.com/watch?v=y4oQvkWH9IU)
+
 [Windows 2022 guest best practices - Proxmox VE](https://pve.proxmox.com/wiki/Windows_2022_guest_best_practices?utm_source=chatgpt.com)   
 
 ```shell
@@ -57,7 +60,9 @@ After that, you have to install the qemu-guest-agent:
     双击运行安装程序（ **qemu-ga-x86_64.msi** （64 位）或 **qemu-ga-i386.msi** （32 位））。
 ## setup active directory
 [How to set up Active Directory on a Windows Server - VPSBG.eu](https://www.vpsbg.eu/docs/how-to-set-up-active-directory-on-a-windows-server) 
-[IT: Entry Level Helpdesk (Renaming Server 2016 and Installing Active Directory) New Techs Part 2 - YouTube](https://www.youtube.com/watch?v=n43Qcj6m5cE&list=PLdh13bXVc6-k_u2RPqYAp8R8HtYT_ONht&index=2)  
+
+[IT: Entry Level Helpdesk (Renaming Server 2016 and Installing Active Directory) New Techs Part 2 - YouTube](https://www.youtube.com/watch?v=n43Qcj6m5cE&list=PLdh13bXVc6-k_u2RPqYAp8R8HtYT_ONht&index=2)
+
 ![windows lab 20250512](https://s3.greenhuang.com/docs/windows_lab-20250512.png)
 
 ## create shared folder between host and vm
@@ -96,11 +101,14 @@ we can ping the AD in other device inside the local network
 ## Install Windows 11 on Proxmox [#install-win-11-on-proxmox]
 [Download Windows 11](https://www.microsoft.com/en-au/software-download/windows11)  
 [Windows 11 guest best practices - Proxmox VE](https://pve.proxmox.com/wiki/Windows_11_guest_best_practices)  
-[Run WINDOWS 11 on Proxmox Made EASY! - YouTube](https://www.youtube.com/watch?v=YhNH2GpMvBM)  
+
+[Run WINDOWS 11 on Proxmox Made EASY! - YouTube](https://www.youtube.com/watch?v=YhNH2GpMvBM)
 
 ## Join Windows 11 to Active Directory [#join-win-11-to-ad]
-[How to Join Windows 11 PC to Windows Server 2022 Domain - YouTube](https://www.youtube.com/watch?v=K7thNKB7v5c)  
-[IT: Entry Level Helpdesk (Windows 10, Join PC To domain, RSAT tool, Server Manager) New Techs Part 4 - YouTube](https://www.youtube.com/watch?v=Yoju609xENI&list=PLdh13bXVc6-k_u2RPqYAp8R8HtYT_ONht&index=8)  
+[How to Join Windows 11 PC to Windows Server 2022 Domain - YouTube](https://www.youtube.com/watch?v=K7thNKB7v5c)
+
+[IT: Entry Level Helpdesk (Windows 10, Join PC To domain, RSAT tool, Server Manager) New Techs Part 4 - YouTube](https://www.youtube.com/watch?v=Yoju609xENI&list=PLdh13bXVc6-k_u2RPqYAp8R8HtYT_ONht&index=8)
+
 [Join a computer to a domain | Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/join-a-computer-to-a-domain)  
 [Create Active Directory Test Environment (Complete Guide) - Active Directory Pro](https://activedirectorypro.com/create-active-directory-test-environment/#lesson-2)  
 RSAT simply gives you the **admin consoles** (AD Users & Computers, DNS Manager, DHCP, Group Policy Management, etc.) that normally live on a Windows Server. Installing them on your workstation lets you do day-to-day management from the comfort of a client VM instead of RDP-ing to the DC.RSAT 只是为您提供了通常位于 Windows Server 上的**管理控制台** （AD 用户和计算机、DNS 管理器、DHCP、组策略管理等）。将它们安装在您的工作站上，可以让您轻松地从客户端虚拟机进行日常管理，而无需通过 RDP 连接到 DC。
@@ -222,7 +230,9 @@ Remote Procedure Call (RPC) Locator
 # use PDQ deploy to install software
 [PDQ: Software Deployment & Inventory Management done right](https://www.pdq.com/)  
 ![windows lab 20250526](https://s3.greenhuang.com/docs/windows_lab-20250526.png)
-[Installing PDQ Deploy and Your First Deployment - YouTube](https://www.youtube.com/watch?v=i1vi0--iHT0)  
+
+[Installing PDQ Deploy and Your First Deployment - YouTube](https://www.youtube.com/watch?v=i1vi0--iHT0)
+
 ![windows lab 20250526 1](https://s3.greenhuang.com/docs/windows_lab-20250526-1.png)
 ![windows lab 20250526 2](https://s3.greenhuang.com/docs/windows_lab-20250526-2.png)
 ![windows lab 20250526 3](https://s3.greenhuang.com/docs/windows_lab-20250526-3.png)

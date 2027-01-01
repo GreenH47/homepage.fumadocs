@@ -1,8 +1,8 @@
 import type { getNoteDates } from '@/lib/note-dates';
-import { HERO_IMAGE, SITE_URL, SOCIAL_LINKS } from './homepage/data';
+import { HERO_IMAGE, INTRO, SITE_NAME, SITE_URL, SOCIAL_LINKS } from './homepage/data';
 import { isCollection, previewPath } from './metadata';
 
-const author = { '@type': 'Person', name: 'Green Huang', url: SITE_URL };
+const author = { '@type': 'Person', name: SITE_NAME, url: SITE_URL };
 
 function JsonLd({ data }: { data: object }) {
   const json = JSON.stringify({ '@context': 'https://schema.org', ...data });
@@ -22,7 +22,7 @@ export function ProfileSchema() {
         url: SITE_URL,
         mainEntity: {
           ...author,
-          jobTitle: 'IT Support Engineer',
+          jobTitle: INTRO.role,
           image: HERO_IMAGE.src,
           sameAs: SOCIAL_LINKS.filter(
             ({ label }) => label === 'LinkedIn' || label === 'GitHub',

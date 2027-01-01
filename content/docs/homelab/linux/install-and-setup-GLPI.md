@@ -126,7 +126,9 @@ xVK3UhFrc2jzsFj
 ![GLPI 20250528 2](https://s3.greenhuang.com/docs/GLPI-20250528-2.png)
 ![GLPI 20250528 3](https://s3.greenhuang.com/docs/GLPI-20250528-3.png)
 follow this video setup  
-[GLPI - How to Import / Synchronize User Accounts from Active Directory to GLPI - YouTube](https://www.youtube.com/watch?v=iYvkrIeJ-z0)   
+
+[GLPI - How to Import / Synchronize User Accounts from Active Directory to GLPI - YouTube](https://www.youtube.com/watch?v=iYvkrIeJ-z0)
+
 ```
 Note: Replace the highlighted orange information with your own details
 

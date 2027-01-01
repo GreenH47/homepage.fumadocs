@@ -7,7 +7,8 @@ keywords: ["netplan static ip"]
 
 [Create a Ubuntu VM in Proxmox and setup networking | Snel.com](https://www.snel.com/support/ubuntu-vm-in-proxmox-and-networking-setup/)  
 
-[Installing ubuntu server 24 04LTS on Proxmox 8 - YouTube](https://www.youtube.com/watch?v=wMtSGAVxQ9o)  
+[Installing ubuntu server 24 04LTS on Proxmox 8 - YouTube](https://www.youtube.com/watch?v=wMtSGAVxQ9o)
+
 ![ubuntu 20250528](https://s3.greenhuang.com/docs/ubuntu-20250528.png)
 ![ubuntu 20250528 1](https://s3.greenhuang.com/docs/ubuntu-20250528-1.png)
 ```

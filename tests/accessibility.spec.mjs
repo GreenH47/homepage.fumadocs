@@ -47,7 +47,7 @@ test('skip navigation and open the extra skills using the keyboard', async ({ pa
   await page.keyboard.press('Escape');
   await expect(remoteSupport).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(skills.getByRole('link', { name: /^Remote support with Atera/ })).toBeFocused();
+  await expect(skills.getByRole('link', { name: /^Remote monitoring and management/ })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/install-and-setup-GLPI#remote-support-with-atera-and-splashtop$/);
   await expect(page.getByRole('heading', { name: /Remote support with Atera/ })).toBeInViewport();

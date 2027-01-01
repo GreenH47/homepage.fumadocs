@@ -1,9 +1,9 @@
 import { socialIcons } from '../layout.config';
-import { SOCIAL_LINKS } from './data';
+import { INTRO, SOCIAL_LINKS } from './data';
 
 export default function SocialIcons() {
   return (
-    <ul aria-label="Social links" className="flex gap-2">
+    <ul aria-label={INTRO.socialLinks} className="flex gap-2">
       {SOCIAL_LINKS.map(({ label, url }) => (
         <li key={url}>
           <a

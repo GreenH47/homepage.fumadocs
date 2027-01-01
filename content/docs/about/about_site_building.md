@@ -61,6 +61,14 @@ Expand **Related searches** to try a keyword. Each keyword opens a new search ac
 
 On the homepage, skill names and project technologies open search in place. Copy a link to share the same search, such as `/docs/tags?tag=Networking` or `/docs/tags?query=cloud-init`. The skill description or featured project title opens the guide directly, including any section anchor.
 
+### Embed a YouTube video
+
+Put a Markdown link such as `[Video title](https://youtu.be/wMtSGAVxQ9o)` in its own paragraph. Leave a blank line on either side, including between two videos. Use a descriptive title so readers can identify the player. Links inside a sentence stay inline.
+
+`src/mdx-components.tsx` renders the player in both Markdown and MDX notes. It uses YouTube’s [privacy-enhanced player](https://support.google.com/youtube/answer/171780) with lazy loading. The caption links to the original video if playback is blocked. The raw Markdown keeps the same link.
+
+Open the [Windows lab](../homelab/windows-server/windows_lab.md) at phone width to check that the players fit the page. For a link with a start time such as `t=775s`, check that the player URL includes `start=775`.
+
 ### Keep work notes local
 
 Use `content/docs/worknotes/` for new notes and `content/docs/test/` for copies under review. Keep each note’s title and description in its front matter. Run `pnpm dev` to preview the folders at `/docs/worknotes` and `/docs/test` when they contain an `index.md`.
@@ -190,14 +198,18 @@ pnpm sync:images
 | --- | --- |
 | `hero.tsx` | Displays the introduction, portrait, **Work history** and **Download Resume** links. |
 | `work.tsx` | Pairs three lab notes with the problems they cover, followed by my Dell PowerEdge homelab. |
-| `data.ts` | Holds navigation and shared links alongside skills, employment history, projects and recommendations. |
+| `data.ts` | Holds the profile, homepage metadata, navigation, shared links, skills, employment history, projects and recommendations. |
 | `experiences.tsx` | Shows the three most recent roles after **About me**, links to recommendations and uses HTML `<details>` and `<summary>` to reveal older roles. |
 | `skills.tsx` | Shows what each of eight IT support skills is used for and links to the relevant notes. **Show more skills** reveals the remaining skills. |
 | `social-icons.tsx` | Renders the same set of links in the introduction and contact section. |
 | `contact.tsx` | Displays the email address as a `mailto:` link and includes a copy button. |
 | `footer.tsx` | Shows the Melbourne build time and version on the homepage and below the previous and next links on docs pages. |
 
-The homepage looks for a matching public tag and falls back to a text search. Set `searchTerm` in a skill’s `data.ts` entry when the guide uses different wording. For example, **RMM** searches for `remote support`.
+Edit `INTRO` and `ABOUT` in `data.ts` to change the introduction and troubleshooting examples. Keep the work history in `EXPERIENCES` and the page title and description in `HOME_METADATA`.
+
+Put the eight main skills in `SUPPORT_SKILLS` and the rest in `MORE_SKILLS`. Each description should briefly explain what the skill does. For example, **RMM** means remote monitoring and management of IT devices. Add a public guide’s `url` to make the description clickable. Leave it out if there’s no matching public guide.
+
+The skill name opens a matching public tag or a text search. Set `searchTerm` when the guide uses different wording. For example, **RMM** searches for `remote support`. To check both links, expand **Show more skills**, select the name, close search and follow the underlined description.
 
 The sections render on the server. Headings, paragraphs and links use standard HTML. In the browser, `SearchLink` opens related notes in the search dialog, and `components/copy-email-button.tsx` copies the email address to the clipboard and shows feedback.
 

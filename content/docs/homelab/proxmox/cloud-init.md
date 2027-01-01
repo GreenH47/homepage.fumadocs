@@ -372,5 +372,6 @@ After fixing first-boot user data, test a fresh clone. Rebooting an existing gue
 
 - [Proxmox VE cloud-init support](https://pve.proxmox.com/wiki/Cloud-Init_Support)
 - [Automating VM provisioning with Proxmox cloud-init](https://www.virtualizationhowto.com/2025/10/proxmox-cloud-init-made-easy-automating-vm-provisioning-like-the-cloud/)
-- [Proxmox cloud-init setup and troubleshooting video](https://www.youtube.com/watch?v=09Zp0247F0U)
+
+[Proxmox cloud-init setup and troubleshooting video](https://www.youtube.com/watch?v=09Zp0247F0U)
 

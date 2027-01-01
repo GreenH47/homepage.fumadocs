@@ -2,7 +2,7 @@ import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { pageMetadata } from './metadata';
 import { ProfileSchema } from './structured-data';
 import { homeLinks, MobileBlogLink } from './layout.config';
-import { SITE_NAME, SKIP_TO_CONTENT } from './homepage/data';
+import { HOME_METADATA, SITE_NAME, SKIP_TO_CONTENT } from './homepage/data';
 import HeroSection from './homepage/hero';
 import AboutMeSection from './homepage/about-me';
 import ExperienceSection from './homepage/experiences';
@@ -12,11 +12,7 @@ import TestimonialsSection from './homepage/testimonials';
 import ContactSection from './homepage/contact';
 import Footer from './homepage/footer';
 
-export const metadata = pageMetadata(
-  '/',
-  'Green Huang | IT Support Engineer in Melbourne',
-  'Green Huang provides Level 1 and 2 IT support in Melbourne. Explore his work history, Microsoft 365 and networking experience, and personal homelab projects.',
-);
+export const metadata = pageMetadata('/', HOME_METADATA.title, HOME_METADATA.description);
 
 export default function HomePage() {
   return (

@@ -3,6 +3,19 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## 2027-01-01 · Homepage profile and skills
+
+- The [introduction](/#hero) and [employment history](/#employment) now cover IT reviews and maintenance for small and medium-sized businesses, Microsoft 365 migrations, retail point-of-sale installations and remote support for store networks.
+- [About me](/#about) describes how a spare switch restored receipt printing and links to the [build timings](../homelab/linux/faster-secure-arm64-docker-builds.md#where-the-time-went) behind an 85% reduction in this site’s Docker build and push time.
+- Added ten [skills](/#Skills) and rewrote all 34 descriptions to explain what each skill does. Select a name with a search icon to find related notes or follow an underlined description to open a guide.
+- Searches for `POS`, `POS printer offline` and `point of sale` now put the [network recovery guide](../homelab/networking/office-network-outages-and-wifi.md#recover-the-wired-devices-first) first. Automated checks cover these rankings, keyboard navigation and skill links on desktop and mobile.
+- The profile text, section labels and homepage metadata now live in [`src/app/homepage/data.ts`](./about_site_building.md#how-the-homepage-works).
+
+## 2027-01-01 · YouTube videos in notes
+
+- [Video blocks](./about_site_building.md#embed-a-youtube-video) now display 19 videos across 13 notes. The players load as readers scroll and keep playlist positions and start times. Captions and raw Markdown retain the original YouTube links.
+- New desktop and mobile checks verify that the players fit the page and match their source links.
+
 ## v5.1 · 2026-12-31 · Browse related notes
 
 - Select a skill name or project technology to search for related notes without leaving the homepage. Copy the link to share the same results. Skill descriptions and featured project titles still open the original guides.
@@ -14,6 +27,7 @@ description: Dated changes to Green Huang’s homepage and blog, from MkDocs on 
 - The 404 page loads its illustration directly from S3. Its text, search labels, links and shortcuts now live in `NOT_FOUND_PAGE` in `src/app/homepage/data.ts`, alongside the shared footer labels. Browser tests cover keyboard search and the links on desktop and mobile.
 - Updated the maintenance instructions to record every change here, document significant features in the [site-building guide](./about_site_building.md) and manage text and image URLs outside the docs in `src/app/homepage/data.ts`.
 - New notes get a [tag and keyword review](./about_site_building.md#help-readers-find-a-note). Docs and other pages have separate [folders for manual image uploads](./about_site_building.md#prepare-images-for-manual-upload). Git and Docker ignore both folders.
+- Removed the unused ESLint packages, configuration and `pnpm lint` script. The lockfile now lists 290 packages, down from 609. Content checks, production builds and browser tests remain in place.
 
 ## v5.0 · 2026-12-30 · Search by topic or symptom
 

@@ -1,4 +1,7 @@
-import { BookOpen, House, Mail, Monitor, PhoneCall, Tags, WifiOff } from 'lucide-react';
+import {
+  BookOpen, Cctv, FolderOpen, House, Mail, MailCheck, Monitor, PhoneCall,
+  Printer, Router, Settings2, Shield, ShieldCheck, Store, Tags, Video, WifiOff,
+} from 'lucide-react';
 import type { ExperienceDetails, ProjectDetails, TechDetails, TestimonialDetails } from './types';
 import { RESUME_URL, S3_URL } from '@/lib/portfolio';
 
@@ -103,55 +106,115 @@ export const CONTACT_LINKS = [
 
 export const SOCIAL_LINKS = [{ label: 'GitHub', url: GITHUB_URL }, ...CONTACT_LINKS] as const;
 
+export const INTRO = {
+  role: 'IT Support Engineer',
+  greeting: `Hi, I’m ${SITE_NAME}`,
+  wave: '👋',
+  summary:
+    'I review and maintain IT infrastructure for small and medium-sized businesses, from Microsoft 365 and Windows Server to network security. ' +
+    'For retailers, I deploy point-of-sale (POS) systems and store networks, then troubleshoot faults remotely to keep checkouts running.',
+  portraitAlt: 'Green Huang at his computer with a cat beside him',
+  location: 'Melbourne, Australia',
+  availability: 'Available for new projects',
+  workHistory: 'Work history',
+  download: 'Download',
+  resume: 'Resume',
+  socialLinks: 'Social links',
+};
+
+export const HOME_METADATA = {
+  title: `${SITE_NAME} | ${INTRO.role} in Melbourne`,
+  description:
+    'Melbourne IT Support Engineer Green Huang helps small and medium-sized businesses maintain their IT infrastructure and supports retail POS systems and networks.',
+};
+
+export const ABOUT = {
+  label: 'About me',
+  heading: 'From the server room to the checkout',
+  portraitAlt: 'Green Huang connecting network cables in a server rack',
+  paragraphs: [
+    'My IT reviews cover workstations, VoIP phones, CCTV and network security. I also maintain servers, websites and email services, ' +
+      'manage access across client sites and support cross-tenant Microsoft 365 mailbox migrations.',
+    'I install and configure POS terminals, switches and Wi-Fi access points for retailers. When a PoE switch failed at one store, ' +
+      'I helped restore receipt printing with a spare and flagged the faulty switch for replacement.',
+    'I troubleshoot remotely with Atera and Splashtop and coordinate on-site work with technicians and cablers. ' +
+      'For a missing shared drive, I check the VPN, Active Directory groups, Group Policy and file permissions.',
+  ],
+  lab: 'In my homelab, I run a three-node Kubernetes cluster on Proxmox and automate deployments with Jenkins. ' +
+    'I also rebuilt this site’s Docker pipeline and ',
+  result: 'cut build and push time by 85%',
+  resultUrl: '/docs/homelab/linux/faster-secure-arm64-docker-builds#where-the-time-went',
+  timing: ', from 11m 29s to 1m 42s.',
+};
+
+export const EMPLOYMENT_TEXT = {
+  heading: 'Employment',
+  show: 'Show earlier roles',
+  hide: 'Hide earlier roles',
+  recommendations: 'Read recommendations',
+  present: 'Present',
+  unknownDate: 'NA',
+};
+
+export const SKILLS_TEXT = {
+  heading: 'Skills',
+  help: 'Select a name with a search icon to find related notes. Underlined descriptions open guides.',
+  show: 'Show more skills',
+  hide: 'Show fewer skills',
+};
+
+const windowsLab = '/docs/homelab/windows-server/windows_lab';
+const callsNote = '/docs/homelab/networking/teams-and-voip-troubleshooting';
+
 // Skill logos. References: https://www.svgrepo.com/vectors/bash/ and https://worldvectorlogo.com/
 export const SUPPORT_SKILLS: TechDetails[] = [
   {
     label: 'Windows',
-    description: 'Domain sign-in on Windows\u00a011 PCs',
+    description: 'Microsoft’s operating system for desktop and laptop PCs',
     logo: imageUrl('skills-logo/logo-windows.svg'),
-    url: '/docs/homelab/windows-server/windows_lab#join-win-11-to-ad',
+    url: `${windowsLab}#join-win-11-to-ad`,
   },
   {
     label: 'Microsoft 365',
-    description: 'Account access and email security',
+    description: 'Cloud apps for email, documents and teamwork',
     logo: imageUrl('skills-logo/logo-m365.svg'),
     url: '/docs/M365/m365-tenant-security',
   },
   {
     label: 'Active Directory',
-    description: 'Reliable sign-in with two domain controllers',
+    description: 'Central sign-in and access control for Windows domains',
     logo: imageUrl('skills-logo/logo-active-directory.svg'),
     url: '/docs/homelab/windows-server/join-second-dc',
   },
   {
     label: 'Networking',
-    description: 'Troubleshooting wired and Wi-Fi outages',
+    description: 'Connecting devices over Ethernet and Wi-Fi',
     logo: imageUrl('skills-logo/logo-networking.svg'),
     url: networkNote,
   },
   {
     label: 'Windows Server',
     searchTerm: 'file server',
-    description: 'Shared folders and file permissions',
+    description: 'An operating system for apps and network services',
     logo: imageUrl('skills-logo/logo-winserver.svg'),
     url: '/docs/homelab/windows-server/setup-fileserver',
   },
   {
     label: 'Microsoft Entra ID',
-    description: 'Single sign-on for Cloudflare Access',
+    description: 'Cloud identity and access management for users and apps',
     logo: imageUrl('skills-logo/logo-entra.svg'),
     url: '/docs/homelab/self-hosted/entraid-cloudflare-access',
   },
   {
     label: 'Exchange Online',
-    description: 'Mailboxes and delegated access',
+    description: 'Microsoft’s hosted email and calendar service',
     logo: imageUrl('skills-logo/logo-exchange.svg'),
     url: '/docs/M365/setup-m365-tenant#use-powershell-to-create-mailbox-and-grant-access',
   },
   {
     label: 'IT ticketing',
     searchTerm: 'ticketing system',
-    description: 'Assigning and closing GLPI support tickets',
+    description: 'Recording, assigning and tracking support requests',
     logo: imageUrl('skills-logo/logo-ticketing.svg'),
     url: '/docs/homelab/linux/install-and-setup-GLPI#ticketing-system',
   },
@@ -161,103 +224,167 @@ export const MORE_SKILLS: TechDetails[] = [
   {
     label: 'RMM',
     searchTerm: 'remote support',
-    description: 'Remote support with Atera and Splashtop',
+    description: 'Remote monitoring and management of IT devices',
     logo: imageUrl('skills-logo/logo-rmm.svg'),
     url: '/docs/homelab/linux/install-and-setup-GLPI#remote-support-with-atera-and-splashtop',
   },
   {
     label: 'IT documentation',
     searchTerm: 'Fumadocs',
-    description: 'Step-by-step fixes and lab guides',
+    description: 'Keeping records of systems, procedures and fixes',
     logo: imageUrl('skills-logo/logo-documentation.svg'),
     url: '/docs',
   },
   {
     label: 'VoIP',
-    description: 'Diagnosing missed calls and one-way audio',
+    description: 'Voice over Internet Protocol for calls over data networks',
     logo: PhoneCall,
-    url: '/docs/homelab/networking/teams-and-voip-troubleshooting#the-phone-can-call-out-but-incoming-calls-do-not-ring',
+    url: `${callsNote}#the-phone-can-call-out-but-incoming-calls-do-not-ring`,
   },
   {
     label: 'PC repair',
     searchTerm: 'Hardware',
-    description: 'Testing RAM after random restarts',
+    description: 'Finding hardware faults and replacing failed parts',
     logo: imageUrl('skills-logo/logo-pc-repair.png'),
     url: restartNote,
   },
   {
+    label: 'Group Policy',
+    description: 'Central control of Windows user and computer settings',
+    logo: Settings2,
+    url: `${windowsLab}#implement-group-policy-objects`,
+  },
+  {
+    label: 'File services',
+    searchTerm: 'file share',
+    description: 'Shared network storage with permissions for users and groups',
+    logo: FolderOpen,
+    url: '/docs/homelab/windows-server/windows-file-server-migration',
+  },
+  {
+    label: 'Mailbox migration',
+    description: 'Moving email, contacts and calendars between mail systems',
+    logo: MailCheck,
+    url: '/docs/M365/microsoft-365-mailbox-migration',
+  },
+  {
+    label: 'Microsoft Teams',
+    searchTerm: 'Teams',
+    description: 'Workplace chat, meetings, calls and screen sharing',
+    logo: Video,
+    url: `${callsNote}#teams-starts-normally-and-then-sharing-stalls`,
+  },
+  {
+    label: 'VPN',
+    description: 'A virtual private network for encrypted remote access',
+    logo: ShieldCheck,
+    url: '/docs/homelab/self-hosted/WGDashboard#verifying-the-vpn',
+  },
+  {
+    label: 'UniFi',
+    description: 'Central management of Wi-Fi and wired networks',
+    logo: Router,
+    url: `${networkNote}#validate-a-temporary-unifi-mesh-and-the-final-cable`,
+  },
+  {
+    label: 'Network security',
+    searchTerm: 'firewall',
+    description: 'Protecting networks with firewalls and access controls',
+    logo: Shield,
+    url: '/docs/homelab/proxmox/OPNsense',
+  },
+  {
+    label: 'POS systems',
+    searchTerm: 'POS',
+    description: 'Point-of-sale hardware and software for retail checkouts',
+    logo: Store,
+    url: `${networkNote}#recover-the-wired-devices-first`,
+  },
+  {
+    label: 'Label printers',
+    searchTerm: 'label printer',
+    description: 'Printing barcodes, stock tags and shipping labels',
+    logo: Printer,
+    url: '/docs/homelab/hardware/label-printer-skips-labels',
+  },
+  {
+    label: 'CCTV & NVRs',
+    description: 'Closed-circuit TV cameras and network video recorders',
+    logo: Cctv,
+  },
+  {
     label: 'Linux',
-    description: 'Remote access with SSH keys',
+    description: 'Open-source operating systems for servers and desktops',
     logo: imageUrl('skills-logo/logo-linux.svg'),
     url: '/docs/homelab/linux/setup-ssh',
   },
   {
     label: 'Proxmox VE',
-    description: 'Automated Ubuntu VM setup with cloud-init',
+    description: 'A platform for running virtual machines and containers',
     logo: imageUrl('skills-logo/logo-proxmox.svg?v=20261227'),
     invertInDarkMode: true,
     url: '/docs/homelab/proxmox/cloud-init',
   },
   {
     label: 'Docker',
-    description: 'Self-hosted password storage with Bitwarden Lite',
+    description: 'Tools for packaging and running apps in containers',
     logo: imageUrl('skills-logo/logo-docker.svg'),
     url: '/docs/homelab/self-hosted/Bitwarden-Lite',
   },
   {
     label: 'Kubernetes',
-    description: 'Managing applications across a cluster',
+    description: 'Automated deployment and scaling of containerised apps',
     logo: imageUrl('skills-logo/logo-kubernetes.svg'),
     url: '/docs/certification/K8s/CKA_learning_note',
   },
   {
     label: 'PostgreSQL',
-    description: 'Database hosting with Pigsty',
+    description: 'A relational database for storing and querying structured data',
     logo: imageUrl('logos/icon-postgresql.svg'),
     url: '/docs/homelab/postgresql/pigsty-dbaas',
   },
   {
     label: 'AWS',
-    description: 'Cloud architecture for the SAA exam',
+    description: 'Amazon Web Services for cloud computing and storage',
     logo: imageUrl('skills-logo/logo-aws.svg'),
     invertInDarkMode: true,
     url: '/docs/certification/aws/saa_c03',
   },
   {
     label: 'n8n',
-    description: 'Automated Bitwarden backups',
+    description: 'Workflow automation that connects apps and services',
     logo: imageUrl('skills-logo/logo-n8n.svg'),
     url: '/docs/homelab/self-hosted/Bitwarden-Lite#n8n-workflow',
   },
   {
     label: 'Bash',
     searchTerm: 'Ubuntu',
-    description: 'Ubuntu package and kernel updates',
+    description: 'A command shell for running scripts and automating tasks',
     logo: imageUrl('skills-logo/logo-bash.svg'),
     url: '/docs/homelab/linux/update-ubuntu',
   },
   {
     label: 'Python',
     searchTerm: 'backup scripts',
-    description: 'Database and file backup scripts',
+    description: 'A programming language for automation, data and web apps',
     logo: imageUrl('skills-logo/logo-python.svg'),
     url: '/docs/homelab/self-hosted/Bitwarden-Lite#backup-flows',
   },
   {
     label: 'Next.js',
-    description: 'Publishing documentation with Fumadocs',
+    description: 'A React framework for building websites and web apps',
     logo: imageUrl('logos/icon-nextjs.svg'),
     url: '/docs/about/about_site_building',
   },
   {
     label: 'WordPress',
-    description: 'Diagnosing failed media uploads',
+    description: 'A content management system for websites and blogs',
     logo: imageUrl('skills-logo/logo-wordpress.svg'),
     url: '/docs/homelab/self-hosted/wordpress-upload-temp-storage',
   },
   {
     label: 'Shopify',
-    description: 'Online store management',
+    description: 'An e-commerce platform for online stores and payments',
     logo: imageUrl('skills-logo/logo-shopify.svg'),
   },
 ];
@@ -271,10 +398,14 @@ export const EXPERIENCES: ExperienceDetails[] = [
     startDate: new Date(2025, 7, 14),
     currentlyWorkHere: true,
     summary: [
-      'Provide Level 1 and 2 support across client sites. Track SLAs, document fixes and escalate incidents in ServiceNow and Jira.',
-      'Manage Active Directory group policies and Entra ID access. Resolve Microsoft 365 sign-in, mail and sync issues.',
-      'Deploy Windows 10 and 11 devices and support Windows Server and Dell hardware.',
-      'Install UniFi equipment and troubleshoot Wi-Fi, DNS, DHCP, VPN, NBN and VoIP issues.',
+      'Review and maintain IT environments for small and medium-sized businesses, covering endpoints, VoIP, CCTV, servers, websites, email and network security.',
+      'Install, configure and test retail POS terminals, receipt printers and UniFi networks. Troubleshoot checkout faults remotely with store staff.',
+      'Provide Level 1 and 2 support across client sites. Track SLAs and record fixes and escalations in ServiceNow and Jira.',
+      'Onboard and offboard staff in Active Directory and Microsoft Entra ID. Manage shared mailboxes and troubleshoot Microsoft 365 sign-in, mail delivery and Outlook sync.',
+      'Check Group Policy and NTFS permissions when mapped drives fail. Help plan file share migrations to Windows Server.',
+      'Deploy Windows 10 and 11 PCs and diagnose Dell hardware faults, including random restarts caused by faulty RAM.',
+      'Coordinate service recovery during outages and troubleshoot Wi-Fi, DNS, DHCP, VPN and NBN connections.',
+      'Investigate Teams screen sharing and incoming VoIP calls. Support Zebra label printers.',
     ],
   },
 
@@ -300,10 +431,10 @@ export const EXPERIENCES: ExperienceDetails[] = [
     startDate: new Date(2025, 1),
     endDate: new Date(2025, 4),
     summary: [
-      'Helped migrate Microsoft 365 mailboxes and resolved Outlook issues after cutover.',
-      'Set up Entra ID accounts, registered devices and moved files to OneDrive and SharePoint.',
-      'Reimaged Windows 11 devices and verified drivers and updates.',
-      'Supported office and warehouse staff on site and remotely, documenting fixes for Windows, Microsoft 365 and network issues.',
+      'Prepared Microsoft Entra ID accounts and helped move mailboxes to Microsoft 365. Configured Outlook and resolved access issues after cutover.',
+      'Registered devices, moved staff files to OneDrive and SharePoint and helped users access them.',
+      'Reimaged Windows 11 PCs, set up user profiles and verified drivers and updates before handover.',
+      'Supported office and warehouse staff on site and remotely. Documented fixes for Windows, Microsoft 365 and network issues.',
     ],
   },
 
@@ -319,7 +450,7 @@ export const EXPERIENCES: ExperienceDetails[] = [
       'Prepared invoices and weekly budget reports with no discrepancies for a year.',
       'Maintained the company website and monitored daily records.',
       'Managed daily stock movements with forklifts and improved stock accuracy.',
-      'Fixed the security camera recorder, repositioned Wi-Fi access points and updated PoE switch firmware to eliminate weekly camera dropouts.',
+      'Stopped weekly CCTV dropouts by fixing the camera recorder, repositioning Wi-Fi access points and updating PoE switch firmware.',
     ],
   },
 ];

@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react';
-import { MORE_SKILLS, SUPPORT_SKILLS } from './data';
+import { MORE_SKILLS, SKILLS_TEXT, SUPPORT_SKILLS } from './data';
 import type { TechDetails as Skill } from './types';
 import Tag from './components/tag';
 import TechDetails from './components/tech-details';
@@ -21,16 +21,16 @@ export default function SkillsSection() {
   return (
     <Container id="Skills" className="py-8 md:py-12">
       <div className="space-y-3 text-center">
-        <h2><Tag label="Skills" /></h2>
+        <h2><Tag label={SKILLS_TEXT.heading} /></h2>
         <p className="text-sm text-balance text-fd-muted-foreground">
-          Select a skill to find related notes or its description to open the guide.
+          {SKILLS_TEXT.help}
         </p>
       </div>
       <SkillList skills={SUPPORT_SKILLS} />
       <details className="group/skills">
         <summary className="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-lg px-4 text-sm font-medium hover:bg-fd-accent [&::-webkit-details-marker]:hidden">
-          <span className="group-open/skills:hidden">Show more skills</span>
-          <span className="hidden group-open/skills:inline">Show fewer skills</span>
+          <span className="group-open/skills:hidden">{SKILLS_TEXT.show}</span>
+          <span className="hidden group-open/skills:inline">{SKILLS_TEXT.hide}</span>
           <ChevronDown aria-hidden="true" className="size-4 group-open/skills:rotate-180" />
         </summary>
         <div className="mt-6">

@@ -1,5 +1,6 @@
 import Image, { getImageProps } from 'next/image';
 import Card from './card';
+import { EMPLOYMENT_TEXT } from '../data';
 import type { ExperienceDetails as ExperienceDetailsProps } from '../types';
 
 const monthYear = new Intl.DateTimeFormat('en-US', {
@@ -43,7 +44,7 @@ export default function ExperienceDetails({
         </h3>
         <p className="shrink-0 text-sm text-fd-muted-foreground md:text-base">
           {monthYear.format(startDate)} –{' '}
-          {currentlyWorkHere ? 'Present' : endDate ? monthYear.format(endDate) : 'NA'}
+          {currentlyWorkHere ? EMPLOYMENT_TEXT.present : endDate ? monthYear.format(endDate) : EMPLOYMENT_TEXT.unknownDate}
         </p>
       </div>
       <ul className="col-span-full flex list-disc flex-col gap-2 ps-5 text-fd-muted-foreground md:col-start-2 md:gap-1">

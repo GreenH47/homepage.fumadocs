@@ -5,7 +5,9 @@ tags: [Proxmox, Backups]
 keywords: ["vm recovery", "restore virtual machine", "iso backup"]
 ---
 # configure PBS node
-use this script in PBS node [Proxmox VE Helper-Scripts](https://community-scripts.github.io/ProxmoxVE/scripts?id=post-pbs-install&category=Proxmox+%26+Virtualization) and follow this video [Proxmox Backup Server: A Game Changer for HomeLabs! - YouTube](https://www.youtube.com/watch?v=sOUgzPocqFM)  
+Use this script from [Proxmox VE Helper-Scripts](https://community-scripts.github.io/ProxmoxVE/scripts?id=post-pbs-install&category=Proxmox+%26+Virtualization) on the PBS node and follow this video.
+
+[Proxmox Backup Server: A Game Changer for HomeLabs! - YouTube](https://www.youtube.com/watch?v=sOUgzPocqFM)
 
 ```
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/pve/post-pbs-install.sh)"

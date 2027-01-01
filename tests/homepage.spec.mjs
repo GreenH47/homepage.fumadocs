@@ -13,10 +13,24 @@ test.beforeEach(async ({ page }) => {
 test('work history, recommendations and skills work at both widths', async ({ page }) => {
   await checkWidth(page);
   const hero = page.locator('#hero');
+  await expect(hero).toContainText('Microsoft 365');
+  await expect(hero).toContainText('Windows Server');
+  await expect(hero).toContainText('small and medium-sized businesses');
+  await expect(hero).toContainText('point-of-sale (POS)');
+  const about = page.locator('#about');
+  const pipeline = about.getByRole('link', { name: /build and push time/ });
+  await expect(pipeline).toHaveAttribute(
+    'href',
+    '/docs/homelab/linux/faster-secure-arm64-docker-builds#where-the-time-went',
+  );
   await expect(hero.getByRole('link', { name: /Resume/ })).toHaveAttribute('href', /IT-Support\.pdf$/);
   await hero.getByRole('link', { name: 'Work history' }).click();
   await expect(page.locator('#employment h2')).toBeInViewport();
   const employment = page.locator('#employment');
+  await expect(employment).toContainText('Level 1 and 2');
+  await expect(employment).toContainText('Group Policy');
+  await expect(employment).toContainText('Microsoft Entra ID');
+  await expect(employment).toContainText('retail POS terminals');
   await employment.locator('summary').click();
   await expect(employment.getByText(/Warehouse Assistant/)).toBeVisible();
   await employment.locator('summary').click();
@@ -29,20 +43,37 @@ test('work history, recommendations and skills work at both widths', async ({ pa
   await expect(skills.getByRole('link')).toHaveCount(16);
   await expect(skills.locator('a[href^="http"]')).toHaveCount(0);
   await skills.getByText('Show more skills').click();
-  await expect(skills.getByRole('listitem')).toHaveCount(24);
-  await expect(skills.getByRole('link', { name: /related notes$/ })).toHaveCount(23);
-  await expect(skills.getByRole('link', { name: /Testing RAM/ })).toHaveAttribute(
+  await expect(skills.getByRole('listitem')).toHaveCount(34);
+  await expect(skills.getByRole('link', { name: /related notes$/ })).toHaveCount(32);
+  await expect(skills.getByRole('link', { name: /Point-of-sale hardware/ })).toHaveAttribute(
+    'href',
+    '/docs/homelab/networking/office-network-outages-and-wifi#recover-the-wired-devices-first',
+  );
+  await expect(skills.getByRole('link', { name: /Protecting networks/ })).toHaveAttribute(
+    'href',
+    '/docs/homelab/proxmox/OPNsense',
+  );
+  await expect(skills.getByRole('link', { name: /Finding hardware faults/ })).toHaveAttribute(
     'href',
     '/docs/homelab/hardware/workstation-memory-restarts',
   );
-  await expect(skills.getByRole('link', { name: /Diagnosing failed media uploads/ })).toHaveAttribute(
+  await expect(skills.getByRole('link', { name: /content management system/ })).toHaveAttribute(
     'href',
     '/docs/homelab/self-hosted/wordpress-upload-temp-storage',
   );
+  await expect(skills.getByRole('link', { name: /virtual private network/ })).toHaveAttribute(
+    'href',
+    '/docs/homelab/self-hosted/WGDashboard#verifying-the-vpn',
+  );
+  await expect(skills.getByRole('link', { name: /Moving email/ })).toHaveAttribute(
+    'href',
+    '/docs/M365/microsoft-365-mailbox-migration',
+  );
+  await expect(skills.locator('a[href^="/docs/test"], a[href^="/docs/worknotes"]')).toHaveCount(0);
   await checkWidth(page);
   await skills.getByText('Show fewer skills').click();
   await expect(skills.getByRole('listitem')).toHaveCount(8);
-  await skills.getByRole('link', { name: /^Domain sign-in/ }).click();
+  await skills.getByRole('link', { name: /desktop and laptop PCs/ }).click();
   await expect(page).toHaveURL(/windows_lab#join-win-11-to-ad$/);
   await expect(page.locator('#join-win-11-to-ad')).toBeInViewport();
   await checkWidth(page);
@@ -60,7 +91,7 @@ test('Networking finds related notes and keeps a direct link to the Wi-Fi checks
   await page.keyboard.press('Escape');
   await expect(networking).toBeFocused();
   await expect(page).toHaveURL('/');
-  await skills.getByRole('link', { name: 'Troubleshooting wired and Wi-Fi outages' }).click();
+  await skills.getByRole('link', { name: /Ethernet and Wi-Fi/ }).click();
   await expect(page).toHaveURL(/\/docs\/homelab\/networking\/office-network-outages-and-wifi$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Trace a network outage');
   await page.getByRole('link', { name: 'Compare wired and wireless transfers' }).click();

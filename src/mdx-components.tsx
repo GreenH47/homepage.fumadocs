@@ -9,7 +9,55 @@ const dimensions: Record<string, number[]> = imageSizes;
 // The viewer mounts on open. Let the browser defer offscreen originals.
 const zoomInProps = { loading: 'lazy', unoptimized: true } as const;
 
+function youtubeEmbedUrl(href: string) {
+  const url = URL.parse(href);
+  if (!url || !['https:', 'http:'].includes(url.protocol)) return;
+
+  const host = url.hostname.replace(/^(www|m)\./, '');
+  const params = url.searchParams;
+  let id;
+  if (host === 'youtu.be') id = url.pathname.slice(1);
+  if (host === 'youtube.com') {
+    id = url.pathname === '/watch'
+      ? params.get('v')
+      : url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)$/)?.[1];
+  }
+  if (!id || !/^[\w-]{11}$/.test(id)) return;
+
+  const player = new URL(`https://www.youtube-nocookie.com/embed/${id}`);
+  const start = params.get('t') || params.get('start');
+  if (start && /^\d+s?$/.test(start)) player.searchParams.set('start', start.replace(/s$/, ''));
+  const list = params.get('list');
+  if (list && /^[\w-]+$/.test(list)) {
+    player.searchParams.set('list', list);
+    const index = params.get('index');
+    if (index && /^\d+$/.test(index)) player.searchParams.set('index', index);
+  }
+  return player.href;
+}
+
 function NoteParagraph({ children, ...props }: ComponentProps<'p'>) {
+  // A link in its own paragraph doubles as a portable Markdown video block.
+  if (isValidElement<ComponentProps<'a'>>(children) && children.props.href) {
+    const src = youtubeEmbedUrl(children.props.href);
+    if (src) {
+      const label = children.props.children;
+      return (
+        <figure className="my-6">
+          <iframe
+            className="block aspect-video min-h-[200px] w-full rounded-xl border bg-black"
+            src={src}
+            title={typeof label === 'string' && label ? label : 'YouTube video'}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; web-share"
+            allowFullScreen
+          />
+          <figcaption className="mt-2 text-sm leading-relaxed">{children}</figcaption>
+        </figure>
+      );
+    }
+  }
   // Omit the old date line from rendered course notes. Preserve any byline
   // in the same paragraph and leave the original Markdown intact.
   if (typeof children === 'string' && children.startsWith('Create time:')) {
