@@ -190,6 +190,10 @@ pnpm sync:images
 
 [`NoteImage`](https://github.com/GreenH47/homepage.fumadocs/blob/master/src/mdx-components.tsx) uses the saved width and height to reserve space while a screenshot loads. The browser can choose a smaller image on mobile and defer offscreen images. A screenshot without saved dimensions still loads and supports zoom. The build can run without fetching screenshots from S3.
 
+In `next.config.mjs`, `images.deviceSizes` caps optimised images at 1920px. The 750px and 1200px widths suit high-density phone screens, and 1280px gives browsers another choice before 1920px. Select a screenshot to zoom in on the original file.
+
+To verify a production build, open a note with a PNG screenshot and inspect its `srcset` in the browser. The largest candidate should be `1920w`. In the Network panel, check that the `/_next/image` response has a `Cache-Control` max-age of at least 604800 seconds. That’s the seven-day minimum set by `images.minimumCacheTTL`. The Compose service stores its cache in a 128 MB temporary filesystem that clears when the container restarts.
+
 ## How the homepage works
 
 `src/app/page.tsx` defines the metadata and section order for `/`. I keep the sections in `src/app/homepage/` so I can change their layout without changing the public URL.
@@ -237,7 +241,7 @@ The root layout uses `FAVICON_URL` from the same file for the browser tab and Ap
 
 `src/app/layout.config.tsx` pairs the social links with their icons. Selecting the WeChat icon on the homepage or in the docs opens the WeChat contact card.
 
-The LeetCode and SC-300 notes reference images under `https://s3.greenhuang.com/docs/others/`. Keep the filename and capitalisation consistent with the uploaded file. When replacing an image at the same URL, clear the CDN cache or add a version query such as `?v=20261227`. Next.js checks the query string against `images.remotePatterns` in `next.config.mjs` before optimising a remote image.
+The LeetCode and SC-300 notes reference images under `https://s3.greenhuang.com/docs/others/`. Keep the filename and capitalisation consistent with the uploaded file. Give replacements a new filename so browsers and Next.js can pick them up immediately. Clearing the CDN cache alone can leave a cached copy in Next.js. For homepage images, a version query such as `?v=20261227` also works when `images.remotePatterns` in `next.config.mjs` allows that exact query.
 
 ## Search and sitemap
 

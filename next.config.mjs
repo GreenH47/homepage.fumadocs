@@ -35,8 +35,11 @@ const config = {
   },
 
   images: {
+    // Keep phone widths and cap inline images at 1920px. Zoom loads the original.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1280, 1920],
     // Include 1x and 2x widths for the homepage portraits, logos and avatars.
     imageSizes: [32, 48, 64, 96, 128, 192, 256, 320, 384, 512],
+    minimumCacheTTL: 604800, // Seven days
     remotePatterns: [
       new URL('https://s3.greenhuang.com/docs/**'),
       new URL('https://s3.greenhuang.com/public/images/**'),

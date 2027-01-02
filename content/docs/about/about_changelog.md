@@ -3,6 +3,11 @@ title: Homepage changelog
 description: Dated changes to Green Huang’s homepage and blog, from MkDocs on GitHub Pages to Next.js and Fumadocs.
 ---
 
+## 2027-01-02 · Responsive images and caching
+
+- Capped optimised images at 1920px, added a 1280px option and kept the 750px and 1200px options for phones. Readers can still [zoom in on the original screenshot](./about_site_building.md#responsive-screenshots).
+- Raised the minimum cache lifetime for optimised images from four hours to seven days. The Docker cache remains temporary.
+
 ## 2027-01-01 · Homepage profile and skills
 
 - The [introduction](/#hero) and [employment history](/#employment) now cover IT reviews and maintenance for small and medium-sized businesses, Microsoft 365 migrations, retail point-of-sale installations and remote support for store networks.
